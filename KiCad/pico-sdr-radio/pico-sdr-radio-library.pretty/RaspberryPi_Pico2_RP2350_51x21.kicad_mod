@@ -1,0 +1,1196 @@
+(footprint "RaspberryPi_Pico2_RP2350_51x21"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Raspberry Pi Pico 2 (RP2350) Red USB-C Clone, 51x21mm, 40-pin 2.54mm pitch")
+	(tags "Raspberry Pi Pico 2 RP2350 Red USB-C 51x21")
+	(property "Reference" "A1"
+		(at 0 -27.5 0)
+		(layer "F.SilkS")
+		(uuid "4b4c5684-f955-458d-b3b6-44332183e00c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RaspberryPi_Pico2_RP2350"
+		(at 0 27.5 0)
+		(layer "F.Fab")
+		(uuid "97502844-4076-4c7b-ba56-a1cbecf6deea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a1495507-749e-4b63-a4dd-8e4763e38fa0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f227dfff-fe74-46e7-a110-0f4f18d40ffc")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -11.4 -24.13)
+		(end -10.8 -24.63)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c648a16e-8910-4511-b4ef-b274525c0012")
+	)
+	(fp_line
+		(start -10.8 -24.63)
+		(end -10.8 -23.63)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eff111e6-6d6c-4946-bb9a-7bc0c3a9ab96")
+	)
+	(fp_line
+		(start -10.8 -23.63)
+		(end -11.4 -24.13)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d6523666-25ec-49e3-ae35-86977a85df4e")
+	)
+	(fp_line
+		(start -10.5 -25.5)
+		(end 10.5 -25.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cc9bab36-970c-45a3-b021-ccdb05b8a9a4")
+	)
+	(fp_line
+		(start -10.5 25.5)
+		(end -10.5 -25.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "08a1205b-d14f-410d-b1c1-adbeab44ae4e")
+	)
+	(fp_line
+		(start -4.5 -26.8)
+		(end -4.5 -19.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0125261f-e014-4e1d-a33e-dff79a57777f")
+	)
+	(fp_line
+		(start -4.5 -26.8)
+		(end 4.5 -26.8)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ee8b22d9-009c-463e-a092-fe83afbbbc02")
+	)
+	(fp_line
+		(start -4.5 -19.5)
+		(end 4.5 -19.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7e3fb2e8-3ee2-4770-b21c-f3f7e4ef9e52")
+	)
+	(fp_line
+		(start 4.5 -26.8)
+		(end 4.5 -19.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f45a1f29-3b1d-4108-9b84-b84a1af40a0e")
+	)
+	(fp_line
+		(start 10.5 -25.5)
+		(end 10.5 25.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b535b53f-d930-4217-a234-88a97768dfd5")
+	)
+	(fp_line
+		(start 10.5 25.5)
+		(end -10.5 25.5)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "109fc2e3-82bc-42e6-ab83-51fe8c4811c8")
+	)
+	(fp_line
+		(start -10.75 -27)
+		(end 10.75 -27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "96616581-749e-48bf-b596-09ddcd79af04")
+	)
+	(fp_line
+		(start -10.75 25.75)
+		(end -10.75 -27)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "83364612-9274-4e86-bfdc-0a7330141a20")
+	)
+	(fp_line
+		(start 10.75 -27)
+		(end 10.75 25.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d02b1999-8981-456b-85b2-00f056ee367e")
+	)
+	(fp_line
+		(start 10.75 25.75)
+		(end -10.75 25.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "39234bd6-af32-4902-a083-75d5875e0cac")
+	)
+	(fp_line
+		(start -10.5 -25.5)
+		(end 10.5 -25.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a6df9c91-45f5-4960-85ca-833936f9291c")
+	)
+	(fp_line
+		(start -10.5 25.5)
+		(end -10.5 -25.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "949c74d2-f267-4254-815e-9f37282abf68")
+	)
+	(fp_line
+		(start 10.5 -25.5)
+		(end 10.5 25.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c1f44e1d-719a-4f3d-aba8-4be0c23fdd54")
+	)
+	(fp_line
+		(start 10.5 25.5)
+		(end -10.5 25.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b1d6b643-58fa-4a05-acb7-fd3932c5b026")
+	)
+	(fp_text user "GP0"
+		(at -6.2 -24.13 0)
+		(layer "F.SilkS")
+		(uuid "6dfe2a3c-88c7-41d6-8ee7-a2ec840f68e4")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP1"
+		(at -6.2 -21.59 0)
+		(layer "F.SilkS")
+		(uuid "0df5726b-808e-4461-8ba4-1bc6f4dd3d8a")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at -6.2 -19.05 0)
+		(layer "F.SilkS")
+		(uuid "e6676015-375f-45a1-852b-5f0f68ec59e2")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP2"
+		(at -6.2 -16.51 0)
+		(layer "F.SilkS")
+		(uuid "150599b2-31c6-4cb9-b460-bca5eaf97b09")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP3"
+		(at -6.2 -13.97 0)
+		(layer "F.SilkS")
+		(uuid "698a07a9-76d9-429f-9569-798c98db713a")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP4"
+		(at -6.2 -11.43 0)
+		(layer "F.SilkS")
+		(uuid "7d98c8fb-6724-4e3b-8f8b-4726f1f43697")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP5"
+		(at -6.2 -8.89 0)
+		(layer "F.SilkS")
+		(uuid "d76c0cd2-f6bf-4a0d-bc57-ce24f8e48e04")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at -6.2 -6.35 0)
+		(layer "F.SilkS")
+		(uuid "dee3ad46-bbd0-4975-9f36-d8a0eb8f35a3")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP6"
+		(at -6.2 -3.81 0)
+		(layer "F.SilkS")
+		(uuid "752134ad-bc77-4e1c-b1e8-51e874df9b35")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP7"
+		(at -6.2 -1.27 0)
+		(layer "F.SilkS")
+		(uuid "463855f0-7162-4cd0-af47-392be4dcb921")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP8"
+		(at -6.2 1.27 0)
+		(layer "F.SilkS")
+		(uuid "a3df4679-51a5-494e-93dc-7a6f09a78993")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP9"
+		(at -6.2 3.81 0)
+		(layer "F.SilkS")
+		(uuid "7e4740be-57d6-449a-9471-95dfff098956")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at -6.2 6.35 0)
+		(layer "F.SilkS")
+		(uuid "50e0ebf0-8976-4b77-b1f6-3fd0802b78aa")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP10"
+		(at -6.2 8.89 0)
+		(layer "F.SilkS")
+		(uuid "62f9e25a-f4f5-4a2f-a0ce-6c9292daa6c1")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP11"
+		(at -6.2 11.43 0)
+		(layer "F.SilkS")
+		(uuid "5944475e-b455-426d-b5ea-d506df6fa2fd")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP12"
+		(at -6.2 13.97 0)
+		(layer "F.SilkS")
+		(uuid "fb881a85-6cd9-4cf7-b162-382283404da8")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP13"
+		(at -6.2 16.51 0)
+		(layer "F.SilkS")
+		(uuid "c9399cd2-87bd-44cc-b94c-716cda235f75")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at -6.2 19.05 0)
+		(layer "F.SilkS")
+		(uuid "f47b765f-4c24-4e5c-a475-8b5b4c6c4bd6")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP14"
+		(at -6.2 21.59 0)
+		(layer "F.SilkS")
+		(uuid "7f02abfa-e169-4597-91f5-6fffe15d8b89")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP15"
+		(at -6.2 24.13 0)
+		(layer "F.SilkS")
+		(uuid "7a1ae3d6-10c7-47b5-b22b-840dfad4a6e8")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "USB-C"
+		(at 0 -23 0)
+		(layer "F.SilkS")
+		(uuid "4cf08936-0974-4585-a5cd-1a989e8a23b6")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "VBUS"
+		(at 6 -24.13 0)
+		(layer "F.SilkS")
+		(uuid "9abc656c-5e66-4f1b-9158-2009690d32e9")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "VSYS"
+		(at 6 -21.59 0)
+		(layer "F.SilkS")
+		(uuid "f621691d-2c58-4112-8e18-11d31260b829")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 6 -19.05 0)
+		(layer "F.SilkS")
+		(uuid "dc3dd40f-0c1b-45ca-bbab-da746174d66c")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3V3_EN"
+		(at 6 -16.51 0)
+		(layer "F.SilkS")
+		(uuid "3bdd8219-27c0-4471-9642-a41ebbc5f546")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "3V3"
+		(at 6 -13.97 0)
+		(layer "F.SilkS")
+		(uuid "a615b792-430a-492a-94b4-13a8826971ad")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "ADC_VREF"
+		(at 6 -11.43 0)
+		(layer "F.SilkS")
+		(uuid "db4d4c27-1577-4dee-8206-5b4a6d7dba9e")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP28"
+		(at 6 -8.89 0)
+		(layer "F.SilkS")
+		(uuid "1aad6603-5d10-4df7-8e05-a4235ff2b11f")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "AGND"
+		(at 6 -6.35 0)
+		(layer "F.SilkS")
+		(uuid "9d0f1155-fa30-480f-90a6-b7227a5f07ef")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP27"
+		(at 6 -3.81 0)
+		(layer "F.SilkS")
+		(uuid "01e7921b-ddbd-453c-bfd6-4e0c4953fa83")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP26"
+		(at 6 -1.27 0)
+		(layer "F.SilkS")
+		(uuid "9bc59c41-8f74-4eaf-9fd9-421bcaca3786")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "RUN"
+		(at 6 1.27 0)
+		(layer "F.SilkS")
+		(uuid "2661fc1a-182e-43ed-a543-e4a589304758")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP22"
+		(at 6 3.81 0)
+		(layer "F.SilkS")
+		(uuid "4dd61473-dfdc-4da1-b65a-15ae43c4ea64")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 6 6.35 0)
+		(layer "F.SilkS")
+		(uuid "368a2fe0-41e3-4d77-bf9c-121af12477aa")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP21"
+		(at 6 8.89 0)
+		(layer "F.SilkS")
+		(uuid "d500bc0a-1230-498c-9fa4-d1f261bc42d8")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP20"
+		(at 6 11.43 0)
+		(layer "F.SilkS")
+		(uuid "b6f9b7d3-d422-4152-a34f-9242a77648a0")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP19"
+		(at 6 13.97 0)
+		(layer "F.SilkS")
+		(uuid "603f4a62-2157-46f2-ab9d-7035f82aa9cd")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP18"
+		(at 6 16.51 0)
+		(layer "F.SilkS")
+		(uuid "e2a2f7c0-b7cd-421e-8d11-31f0224d351e")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 6 19.05 0)
+		(layer "F.SilkS")
+		(uuid "c9f3387a-3570-4848-bc7d-cc77a5bea569")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP17"
+		(at 6 21.59 0)
+		(layer "F.SilkS")
+		(uuid "0de73530-39ef-47d2-83b3-5370ba1abca5")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GP16"
+		(at 6 24.13 0)
+		(layer "F.SilkS")
+		(uuid "723eda38-f9ab-4853-8dc0-a85f108d4fd2")
+		(effects
+			(font
+				(size 0.68 0.68)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -8.89 -24.13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7263df2a-40e3-45da-910f-5637d9d4cb44")
+	)
+	(pad "2" thru_hole oval
+		(at -8.89 -21.59)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6ed8c2ce-e30f-46bc-8a01-8b14825d6afc")
+	)
+	(pad "3" thru_hole oval
+		(at -8.89 -19.05)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6425670f-244c-4131-92c4-77dd11db9049")
+	)
+	(pad "4" thru_hole oval
+		(at -8.89 -16.51)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f3e15fa9-e80f-46e8-8745-5917d040e91b")
+	)
+	(pad "5" thru_hole oval
+		(at -8.89 -13.97)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "086bbd30-37db-4a2f-bcf0-7a830e7709b2")
+	)
+	(pad "6" thru_hole oval
+		(at -8.89 -11.43)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "66603728-da45-463f-8b79-1faa584c18bf")
+	)
+	(pad "7" thru_hole oval
+		(at -8.89 -8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "117f9f55-140d-4054-86aa-ab06ce0b822c")
+	)
+	(pad "8" thru_hole oval
+		(at -8.89 -6.35)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9aaa9b03-c63d-4272-850c-f03d81021b5f")
+	)
+	(pad "9" thru_hole oval
+		(at -8.89 -3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0d38dbb0-b8a8-4c34-96a3-168438528bba")
+	)
+	(pad "10" thru_hole oval
+		(at -8.89 -1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4e712109-07d0-4ed4-890a-f3905a67c66d")
+	)
+	(pad "11" thru_hole oval
+		(at -8.89 1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "15eca2be-98e1-4e82-acba-e768974e3e23")
+	)
+	(pad "12" thru_hole oval
+		(at -8.89 3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "98761d06-40ab-4b80-8558-54cdb66af82e")
+	)
+	(pad "13" thru_hole oval
+		(at -8.89 6.35)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6a6415cb-e3ec-4e28-957c-ae1e709331d6")
+	)
+	(pad "14" thru_hole oval
+		(at -8.89 8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ed7bec14-cbac-472e-a206-9671e5f603f3")
+	)
+	(pad "15" thru_hole oval
+		(at -8.89 11.43)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "6a9a342e-6c47-458d-86f6-aad1e0a3b03e")
+	)
+	(pad "16" thru_hole oval
+		(at -8.89 13.97)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f5f0a845-3fd7-44a2-8f45-f10d3b55bb10")
+	)
+	(pad "17" thru_hole oval
+		(at -8.89 16.51)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "87da0dd5-b892-4806-b237-68a77048d7e0")
+	)
+	(pad "18" thru_hole oval
+		(at -8.89 19.05)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2b426e9b-1212-41fb-aed0-7149190e93bf")
+	)
+	(pad "19" thru_hole oval
+		(at -8.89 21.59)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8effbc61-6740-4949-90c1-83e77f8205fc")
+	)
+	(pad "20" thru_hole oval
+		(at -8.89 24.13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "50dc38e5-f783-4c11-bdd0-abf2f8449a59")
+	)
+	(pad "21" thru_hole oval
+		(at 8.89 24.13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "be03c53f-c8ad-40ec-bb8c-89594a72fce6")
+	)
+	(pad "22" thru_hole oval
+		(at 8.89 21.59)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "37b6b48a-a580-4f88-b925-c3bc1439c82f")
+	)
+	(pad "23" thru_hole oval
+		(at 8.89 19.05)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "baf7d17b-d7f0-41b5-80ea-f9d47292fe74")
+	)
+	(pad "24" thru_hole oval
+		(at 8.89 16.51)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "68124411-1bc0-4cd8-b658-0035cc78998b")
+	)
+	(pad "25" thru_hole oval
+		(at 8.89 13.97)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "db023fa8-a0a7-4afc-8941-9f0ac13eadcf")
+	)
+	(pad "26" thru_hole oval
+		(at 8.89 11.43)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "51a3c9fc-724f-432b-97bd-0201800200c8")
+	)
+	(pad "27" thru_hole oval
+		(at 8.89 8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7ede1d9a-f1b1-4160-95f7-b27bb0a19ae6")
+	)
+	(pad "28" thru_hole oval
+		(at 8.89 6.35)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4fdf3750-5698-41a6-b519-fc2c077df45d")
+	)
+	(pad "29" thru_hole oval
+		(at 8.89 3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "51b12c86-777a-4720-bd38-a4f04b2541d9")
+	)
+	(pad "30" thru_hole oval
+		(at 8.89 1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3ae3742b-f4ee-46f0-b904-c42ad2ccdb99")
+	)
+	(pad "31" thru_hole oval
+		(at 8.89 -1.27)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "39dddbcf-b689-4d66-85b7-fd948274284c")
+	)
+	(pad "32" thru_hole oval
+		(at 8.89 -3.81)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e9a40cc4-ffc9-4def-9761-7c5bf5577208")
+	)
+	(pad "33" thru_hole oval
+		(at 8.89 -6.35)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "90b708ef-37fb-4a97-80d6-411b819d64f0")
+	)
+	(pad "34" thru_hole oval
+		(at 8.89 -8.89)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "721c5e60-db6b-45e6-a494-0c40ce6d0daa")
+	)
+	(pad "35" thru_hole oval
+		(at 8.89 -11.43)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "28868094-b801-479f-be93-ff9983e55ba4")
+	)
+	(pad "36" thru_hole oval
+		(at 8.89 -13.97)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3e72670f-bcee-4532-baab-f15a4a1ea76b")
+	)
+	(pad "37" thru_hole oval
+		(at 8.89 -16.51)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "50076df5-4885-40f4-9253-ed2287174251")
+	)
+	(pad "38" thru_hole oval
+		(at 8.89 -19.05)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "853658c7-750f-4d46-aa82-124a757cf666")
+	)
+	(pad "39" thru_hole oval
+		(at 8.89 -21.59)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b0bde48d-5ecc-4e0c-bc8c-f33dbb149413")
+	)
+	(pad "40" thru_hole oval
+		(at 8.89 -24.13)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3242925b-67b1-4353-8e95-e9ce39436e18")
+	)
+	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "RaspberryPi_Pico2_RP2350_Red_50x21.wrl")
+			(type model)
+			(data |KLUv/aDPXAUA1GgA+oY4ESQgT5R0U6UGfWPEj2qiVuCT0qThwCGRSaaUkn1SEbg6ACoDAAFwAfkA
+				4wDcyyos7sTSlM7o/Y2fY6oUxzSV6v95nilGd9CQcZCqu0bajh4s7lEOGtPHOk6Zo/gd02M+JEUh
+				KY6RokaKjxQ0Unik6EjBkWIjxYwUZaQ4hhQ1pPiQgkqR4iBFGVLMkGJDCg4pOqTw2KVGOejolHEc
+				Rzne45xvNw5y7KfLyDjIlKOsmJopRjkgpZRi4yAtrjGYWICAIYAEBELi4Z1RyEFGIVQXOFBIQZqv
+				pHA5KYgUJkXngBRDipGCpCgOnAcPilJKKUYh58FilDkgVOQYPSCkARLBoNDgQEgEAoNCwkNDgwAk
+				4aGhocEACyCgAElQWGiAiEgkkGiAQEBCgoJEAkMBpIKHiIQEDQkIGFxgoxAIiASDAoNCBGMUMkYh
+				5gPCwgQNEg4QVYxCqBiF7EYhDw0LDQIkICZ44AGFBEIOIAsICg+JCAQJCCGEgQUBkEQDBoQHhISD
+				AwIhDCwgCQeECBJgUA9ETECKMQaIAQcgwAAAAURERPT/////////////////////////////////
+				////////////////////////////////////////////////////////////////f1VVVVVVVVVV
+				VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+				VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVFSGEEEIIIYRQOVzm1R2iMspGK/3hkUsp
+				nAPyeinGQTg7DoPzzNjl8FHT3KWUGwfpfDpDF5VUq+M4ZrCsFbmMQlZGIfSDRjGVDG3btm3btm3b
+				tm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3b1rZt27Zt27Zt
+				27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt
+				27Zt27Zt27ZtIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIi
+				IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIKMzMzMzMzMzMz
+				MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMz27Zt27Zt27Zt27Zt27Zt27Zt
+				27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27aR
+				JEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS
+				JEmSJEmSJEmSJEmSJEmSJNm2bdu2bdu2bdu2bdu2bdu2bQOI7ai0aTyBIgAAAQAAASAA4xwAYLBh
+				jCF4ABQAAAkSDBgMDAAMGBgMEAAUDBQYCCQQAAAADAgIJLzhTU4sAIgAAgjWAzB66O5s4/6AwLUJ
+				XK1/DU9BxfwQmgNkvr1d3wai8GkFrCojCH3vMrXQm3tw1vOX3oFa9PSIXIkhsRekQCEziYDAsnuX
+				LXpJCSgih8SnnnUc9TEeG7bGg8ho8SzTC2hDuyXXWJEdVR5t24Es6btIGzpTmBOIM+NsKG5C8TI4
+				eM6MzIVyaEeXxyV1ZjhXunPFN2T7/pLtUZiri/VcD9BPc6601bns7qr6N5atKxWLC3QHkshR22Ch
+				Yicwv6AeFIpRCEh4uzz54hPU9B2CEYpMPf6SO2ke2RK1eO9BBJHD4uH+VsIeZo+pY1+Cu3Sv5QrY
+				g+QQ9dQb+J/uNWmJFFyUyZaY6Q210DhZsosFwoBDqEYgawE98u+MTaW+2tCHfK8f+BeHuLbw3KsJ
+				+sTmmjs+1+xdq33WuK1LYHDJ7iCCnGo3FjrkAuMs1IJCMzQJgbVmkS/8gE68JyhCkVmdW7ol1TA7
+				IzHffUgwdUx+5N8aekpooPr0C5oL3TWuQV9InVSf7gV3ob2WNtGApbImBRNeoSyKZkv38KEZcAxt
+				zmYtuJf6znCj9OorW4D3/QPewyFXH8+ovaC97K1hJm+1ravzW5nelhYdPtAKYKJzbYNNxL1gzgI6
+				KARGIZAwtvKkxS9Qk1sERSjz4jhLt6Q5NitE4fUXGGSPlKf9WyE/mB4mjXoj79GshivgF9FT4tmv
+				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
+				hBBCCEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmSJEmS
+				JEmSJEmSJEmSJEmSJEmSJEmSJEmS/P///////////////////////////////38DkiRJkiRJkiRJ
+				kiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJ
+				kiRJkiRJkqT/////////////////////////////////////////////////////////PyRJkiRJ
+				kiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJ
+				kiTJbdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2bdu2
+				bdu2bdu2bdu2bdu2bdu2bdu2bdsUERERERERERERERERERERERERERERERERERERERERERERERER
+				ERERERERERERERERERERERERERERERERERERERERERERERERERHRtm3btm3btm3btm3btm3btm3b
+				tm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3btm3bti1J
+				kiRJkiRJkiQDiFCoxMn/cx1GDSJGVB8UAAAACAAAGAhgIAAAgIIABgYCAAgI4QDAwGDAAGBApc+q
+				U4N42wO7iI0U/HZXp2XiQjDJofdinZFa31ZyNYR/NFZ0n+XEyOS79JCM6OQ/EVOy5vKRp6Vrx+C/
+				09SjkypyV7JUCFZiAqqA+WBIMmMd7rVSFfjPDsIItGaZCQBWRdlyyAgMuiJMfEIPv7KlpqIfGUFC
+				fU6SpZyhOzJBSjVrb4TgO8rGLwAhNK4fCEBIAjLm/5Q3cdfrZz9E5v/vUts0Xm3o8Ba51vgUX5Qo
+				dMr0/HD2UE70xHuBaap39RTn0kLFgD9b6kV5d3NXqnZMziGFrYB5YEQaMw3vdco0uOsGYggyY4xF
+				CEah2XJqHE1ZkMz+oUcH8lLlgpyZwKH+v/JlyRE+mUFKG+09EGIbTNWZIARprpshTEhAIs99uhNj
+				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
+				eRP1pY64JqvmTdSXeq4Vfgy+/Zo=|
+			)
+			(checksum "96214A0D5897F9E2F0D22A5390AB3510")
+		)
+	)
+	(model "kicad-embed://RaspberryPi_Pico2_RP2350_Red_50x21.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

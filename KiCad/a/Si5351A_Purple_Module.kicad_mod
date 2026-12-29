@@ -1,0 +1,300 @@
+(footprint "Si5351A_Purple_Module"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Purple Si5351A Clock Generator Module - Vertical Upright Mount (7-pin 2.54mm header)")
+	(tags "Si5351A vertical upright clock generator")
+	(property "Reference" "U**"
+		(at 0 -3.2 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ba82bfb6-f59b-4dc4-bc44-e9cb11a00931")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Si5351A_Vertical"
+		(at 0 3.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "608148e1-3fac-4559-8198-d2e4f5e77249")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ce978668-b4b3-4729-9ec4-c690e55af7a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07a53574-a620-426e-8724-60e5a5faf16a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -15.35 -1.4)
+		(end 15.35 1.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "fcde5b30-409d-4a74-bc27-5e499fbb9209")
+	)
+	(fp_rect
+		(start -15.6 -1.65)
+		(end 15.6 1.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "4aedb989-a075-43c9-92a0-28f7d125165b")
+	)
+	(fp_rect
+		(start -15.35 -1.4)
+		(end 15.35 1.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "edb6c882-7913-40d0-9858-f9c908f9002b")
+	)
+	(fp_text user "0"
+		(at -7.62 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "d7e53959-32f5-463f-b604-a9e9474fb54f")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "1"
+		(at -5.08 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "abe63d82-28dc-4806-b92e-30158df43738")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "2"
+		(at -2.54 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "ecf79b12-caef-462d-bd5f-cc8ea4812314")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "SCL"
+		(at 0 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "827a03e6-0443-46f5-a8b0-6f51513e7a8d")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "SDA"
+		(at 2.54 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "f5936699-bb8a-4913-b666-7d7f2fd9c74c")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 5.08 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "ff7ced2a-0ff6-4895-ad91-ea5abfa68363")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "VIN"
+		(at 7.62 -2.1 0)
+		(layer "F.SilkS")
+		(uuid "c2316e07-20db-48bb-8a4a-f274bbf2a060")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at -7.62 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0476fd03-1b58-4148-b74f-60714b72a358")
+	)
+	(pad "2" thru_hole oval
+		(at -5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ca9db39f-9c8e-4fbc-91fc-2d7dc140a1a6")
+	)
+	(pad "3" thru_hole oval
+		(at -2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "000ac449-a6b0-4cbd-b86d-17ed65bba257")
+	)
+	(pad "4" thru_hole oval
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "16b50fb3-8fd8-4ce9-a436-89e1ffe82fa3")
+	)
+	(pad "5" thru_hole oval
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "186f6807-7fc0-4aae-b880-802b9230940a")
+	)
+	(pad "6" thru_hole oval
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "62e2be5e-203f-4141-9921-5122a1b8e396")
+	)
+	(pad "7" thru_hole rect
+		(at 7.62 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f8d0b450-29a9-491e-b7a0-8070d474ccf2")
+	)
+	(embedded_fonts no)
+	(embedded_files
+		(file
+			(name "Si5351A_Purple.wrl")
+			(type model)
+			(data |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|
+			)
+			(checksum "8450BA1B3BE5EAC1E9AD66E31F437B2B")
+		)
+	)
+	(model "kicad-embed://Si5351A_Purple.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
