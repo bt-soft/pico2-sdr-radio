@@ -97,7 +97,7 @@
 			)
 			(rectangle
 				(start -19.05 -12.7)
-				(end -17.78 -20.32)
+				(end -19.0246 -20.32)
 				(stroke
 					(width 0)
 					(type default)
@@ -118,7 +118,7 @@
 				)
 			)
 			(rectangle
-				(start -19.05 -19.4818)
+				(start -19.05 -20.2946)
 				(end 19.05 -20.32)
 				(stroke
 					(width 0)
@@ -129,7 +129,7 @@
 				)
 			)
 			(rectangle
-				(start 17.78 -12.7)
+				(start 19.0246 -12.7)
 				(end 19.05 -20.32)
 				(stroke
 					(width 0)

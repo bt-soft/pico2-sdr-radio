@@ -3,7 +3,7 @@
 A firmware a PicoRX átdolgozása a projekt kapcsolásához. Arduino-Pico
 környezetben fut: az Arduino `setup()` és `loop()` függvényei kezelik az első
 magot, a jelfeldolgozás a `setup1()` útján a második magon indul. A pontos
-ADC–DMA-mintavételezéshez, a PIO-s forgójeladóhoz és a flash-kezeléshez a
+ADC–DMA-mintavételezéshez, a forgójeladó időzítéséhez és a flash-kezeléshez a
 Pico SDK megfelelő alacsony szintű függvényeit is használja.
 
 Az Arduino belépési pontjai szándékosan rövidek: a `RadioApplication`
@@ -20,7 +20,7 @@ szervezése nem változtat azon, hogy a projekt Arduino-alapú.
 | `src/radio`, `include/radio` | ADC–DMA, vevő, Si5351, hangkimenet és lábkiosztás |
 | `src/dsp`, `include/dsp` | FFT, szűrés, demoduláció és zajcsökkentés |
 | `src/display`, `include/display` | OLED, TFT és felhasználói felület |
-| `src/input`, `include/input` | Gombok, forgójeladó és generált PIO-fejléc |
+| `src/input`, `include/input` | Gombok és forgójeladó |
 | `src/settings`, `include/settings` | Csatornák, mentés és helyreállítás |
 | `src/usb`, `include/usb` | TinyUSB-audió, CAT-parancsok és adatpufferek |
 | `src/codecs`, `include/codecs` | SSTV-dekódolás |
@@ -32,18 +32,21 @@ Az önálló komponensek saját PlatformIO-könyvtárba kerültek:
 |---|---|
 | `lib/RingBuffer` | Kétmagos körpuffer az USB-mintákhoz |
 | `lib/UsbAudio` | A projekthez igazított USB-audió és kompozit USB-leírók |
-| `lib/Ssd1306` | OLED-képpuffer és SSD1306-kezelés |
 | `lib/IliDisplay` | SPI-s TFT-illesztő |
 | `lib/FixedFft` | Fixpontos Fourier-transzformáció |
 | `lib/Cordic` | Komplex minta CORDIC amplitúdó- és fázisszámítása |
 
 Az USB konfigurációját továbbra is az `include/usb/tusb_config.h` adja:
-a TinyUSB saját forrásainak is el kell érniük. A `lib/UsbAudio` közvetlenül
+a TinyUSB saját forrásainak ezt és a `lib/UsbAudio/src` alatt található
+USB-leírófejlécet is el kell érniük, ezért mindkettő szerepel a fordítási
+keresési útvonalak között. A `lib/UsbAudio` közvetlenül
 linkelődik, nem statikus archívumként, mert a TinyUSB több visszahívása
 gyenge alapértelmezéssel rendelkezik; különben a saját leírók és visszahívások
 kimaradhatnának a végeredményből. A külső eredetű kódrészek eredeti
 licencszövege a forrásokban megmaradt.
 
+Az SH1106 OLED vezérlését az U8g2 végzi; a `src/display/oled_graphics.c`
+vezérlőfüggetlen rajzolósegédei az U8g2 képpufferét használják.
 Az OLED-felület megvalósítása külön fájlokban tartalmazza a rajzolást,
 adatbevitelt, memóriakezelést és menüket. Az `include` könyvtár osztályfejlécei
 magyar nyelvű leírásokat tartalmaznak. Az átvett algoritmusok megjegyzéseinek
@@ -70,14 +73,23 @@ találhatók.
 
 | Funkció | GPIO |
 |---|---|
-| ILI9488 MISO, háttérvilágítás, SCK, MOSI | 0, 1, 2, 3 |
-| ILI9488 DC, reset, CS; érintő CS | 4, 5, 6, 7 |
+| TFT háttérvilágítás, DC, SCK, MOSI | 0, 1, 2, 3 |
+| Érintő MISO, TFT reset, TFT CS, érintő CS | 4, 5, 6, 7 |
 | OLED és Si5351 SDA, SCL | 8, 9 |
-| Sávválasztás | 13, 14, 15 |
-| PWM hang | 16 |
-| Forgójeladó A, B, nyomógomb | 20, 21, 22 |
-| Menü, vissza | 23, 24 |
+| Sávválasztás | 11, 12, 13 |
+| PWM hang, buzzer | 16, 18 |
+| Forgójeladó A, B, nyomógomb | 19, 20, 21 |
+| Menü, vissza | 15, 14 |
 | I, Q ADC | 26, 27 |
+
+A GPIO18-ra kötött PWM-es hangjelző bekapcsoláskor egyszer, a három kezelőgomb
+lenyomásakor röviden csippan. A hangjelzés nem blokkolja a főciklust, és a
+rádió hangkimenetétől külön PWM-szeletet használ.
+
+Az I²C-címeket a `include/pinouts.h` hétbites alakban tartalmazza: az Si5351
+címe `0x60`, az SH1106-é `0x3C` (a panelen ennek nyolcbites írási címe,
+`0x78` szerepel). Az OLED illesztője az U8g2 által elvárt alakra, majd a Pico
+I²C-függvénye számára ismét hétbites címre alakítja a kijelző címét.
 
 Az érintés kezelése még nincs megvalósítva. A TFT háttérvilágításának bemeneti
 áramát és aktív szintjét a konkrét modulon ellenőrizni kell; nem feltételezhető,
@@ -86,6 +98,33 @@ hogy egy LED közvetlenül GPIO-ról meghajtható. Az I²C-buszon ellenőrizni k
 felhúzókat is figyelembe kell venni.
 
 ## Hangolás és kijelzés
+
+A forgójeladó két fázisát egy 1 ms-os időzítő mintavételezi. A menüben
+beállítható az irány és a lépésenkénti 2 vagy 4 fázisátmenetes felbontás;
+a megfelelő érték az alkalmazott jeladótól függ. A gyorsítás a korábbi
+hangolási viselkedés megtartásához ki van kapcsolva. A jeladó nyomógombját
+külön gombkezelő figyeli, így a rövid és a 250 ms-os hosszú nyomás a korábbi
+módon működik. Az irányt és a felbontást a tényleges hardveren kell ellenőrizni.
+Az időzítő megszakítása más megszakítások és flashműveletek miatt késhet,
+ezért gyors forgatásnál a lépésérzékelést is szükséges a hardveren kipróbálni.
+
+### Belső I/Q-tesztjel
+
+A főmenü **IQ Test** pontjában kapcsolható be és ki a belső tesztjel.
+Bekapcsolva az OLED főképernyőjén `IQ TEST` látható; újraindításkor a teszt
+mindig kikapcsolt állapotból indul. A megerősítés alkalmazza a választást,
+a visszalépés megtartja a korábbi állapotot.
+
+A generátor a CIC-decimátor után, a további I/Q-feldolgozás és FFT-szűrés előtt
+1500 Hz-es komplex vivőt és arra 1000 Hz-es amplitúdómodulációt ad. A teszt
+az Si5351 frekvenciaeltolását megkerüli, ezért a jel a helyi oszcillátor nélkül
+is használható; az Si5351 hiányát jelző hibaüzenet ettől még megmarad.
+AM módban, normál vagy szélesebb sávszélességgel és nyitott zajzárral
+1000 Hz-es hang várható a PWM- és USB-hangkimeneten. Az automatikus
+bevágószűrő vagy a zajcsökkentés gyengítheti a tesztjelet.
+Az ADC, az analóg bemenet, a keverő és maga a CIC-decimátor ezzel nem
+ellenőrizhető; a vétel visszaállításához kapcsoljuk ki az **IQ Test** pontot.
+A tesztjel és a kimenetek működését valódi hardveren még ellenőrizni kell.
 
 Az LO-t kizárólag a 25 MHz-es kvarccal működő Si5351A szolgáltatja. Az elfogadott
 **LO-frekvencia** 50 kHz és 30,020 MHz között van, beleértve a határokat. Ez
@@ -127,6 +166,9 @@ Az ékezetes üzenetekhez UTF-8-as terminál szükséges; a port naplókimenet,
 az ide beírt adatokat a firmware nem dolgozza fel.
 Az új USB-összeállítás az előzőtől eltérő termékazonosítót használ, ezért
 az operációs rendszer más COM-számot is rendelhet a CAT-porthoz.
+A két CDC-port bármelyikén a 1200 bps-es portnyitás és -bezárás BOOTSEL
+módba indítja a Pico 2-t, így a PlatformIO a szokásos USB-s feltöltési
+folyamatot használhatja.
 
 A `DiagnosticLog` osztály a C szabványos kimenetét és hibakimenetét is
 összegyűjti, így a meglévő `printf()` üzenetek erre a portra kerülnek,
@@ -167,10 +209,6 @@ az USB-audió, a CAT és a flashmemória hardveres tesztelését.
 
 Az Arduino mag saját USB-indítása ki van kapcsolva, mert a rádió külön TinyUSB
 USB-audió- és CDC-kompozit eszközt használ. A TinyUSB 0.19 audió-visszahívása
-be van kötve, de az USB-működés nincs tényleges hardveren igazolva.
+be van kötve.
 
-A platform verziója jelenleg nincs rögzítve. Az ellenőrzött gépen a PlatformIO
-platformmetaadata `1.16.0+sha.a4b555a`, az Arduino-csomagé
-`1.50201.0+sha.ded8a8a` volt, miközben az Arduino-csomag Git HEAD-je
-`fad0bbfae81f1ff3b91a5d60fe12c7662a4890b9`. Emiatt másik gépen a fordítás
-azonossága még nem garantált; a globális csomagokat a projekt nem módosítja.
+

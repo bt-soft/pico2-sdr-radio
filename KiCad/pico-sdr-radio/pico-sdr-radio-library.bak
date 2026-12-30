@@ -1387,7 +1387,7 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin power_out line
 				(at -5.08 33.02 270)
 				(length 5.08)
 				(name "VSYS"
@@ -1405,9 +1405,9 @@
 					)
 				)
 			)
-			(pin power_out line
-				(at 0 31.75 270)
-				(length 3.81)
+			(pin power_in line
+				(at 0 33.02 270)
+				(length 5.08)
 				(name "VBUS"
 					(effects
 						(font
@@ -1422,7 +1422,6 @@
 						)
 					)
 				)
-				(alternate "VBUS_IN" power_in line)
 			)
 		)
 		(embedded_fonts no)
