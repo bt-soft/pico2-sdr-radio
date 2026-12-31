@@ -1,3 +1,8 @@
+https://github.com/Dizzerin/Software-Defined-Radio
+https://github.com/dawsonjon/PicoRX
+https://github.com/dawsonjon/PicoRX/wiki/Hardware-Design  <-- RF szűrők
+
+
 Alkatrészek:
 	
 
@@ -12,5 +17,3 @@ MCP6022-I/SN - 2x műveleti erősítő
 		https://shop.ret.hu/aktiv-alkatreszek-integralt-aramkorok-modulok/analog-integralt-aramkorok/muveleti-erositok/76-05-64
 
 
-https://github.com/Dizzerin/Software-Defined-Radio
-https://github.com/dawsonjon/PicoRX

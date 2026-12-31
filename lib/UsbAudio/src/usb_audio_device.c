@@ -58,11 +58,12 @@ audio_control_range_4_n_t(1) sampleFreqRng; 						// A mintavételi frekvencia t
 static usb_audio_device_tx_ready_handler_t usb_audio_device_tx_ready_handler = NULL;
 static usb_audio_device_mutevol_handler_t usb_audio_device_mutevol_handler = NULL;
 
-/** Elindítja a TinyUSB-t és előkészíti az audióórához tartozó válaszokat. */
-void usb_audio_device_init()
+/**
+ * Elindítja a TinyUSB-t és előkészíti az audióórához tartozó válaszokat.
+ * @return Igaz, ha a TinyUSB elindult.
+ */
+bool usb_audio_device_init(void)
 {
-  tusb_init();
-
   // Az alapértelmezett órajel- és tartományértékek beállítása.
   sampFreq = USB_A_SAMPLE_RATE;
   clkValid = 1;
@@ -71,6 +72,7 @@ void usb_audio_device_init()
   sampleFreqRng.subrange[0].bMin = USB_A_SAMPLE_RATE;
   sampleFreqRng.subrange[0].bMax = USB_A_SAMPLE_RATE;
   sampleFreqRng.subrange[0].bRes = 0;
+  return tusb_init();
 }
 
 /**

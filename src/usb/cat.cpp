@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <hardware/sync.h>
 #include <pico/stdlib.h>
 #include <tusb.h>
 
@@ -50,8 +51,11 @@ void cat_reply(const char *format, ...) {
  */
 bool flush_cat_response() {
     if (cat_response_sent < cat_response_length) {
+        // A TinyUSB időzítős kiszolgálása nem szakíthatja meg a CDC-műveletet.
+        const uint32_t interrupts = save_and_disable_interrupts();
         cat_response_sent += tud_cdc_write(cat_response + cat_response_sent, cat_response_length - cat_response_sent);
         tud_cdc_write_flush();
+        restore_interrupts(interrupts);
     }
     if (cat_response_sent < cat_response_length) {
         return false;
@@ -74,7 +78,9 @@ class CatInputBuffer {
         const uint32_t free_bytes = CAT_BUFFER_CAPACITY - items_;
         const uint32_t bytes_to_end = std::min(CAT_BUFFER_CAPACITY - write_index_, free_bytes);
         if (bytes_to_end > 0) {
+            const uint32_t interrupts = save_and_disable_interrupts();
             const uint32_t bytes_read = tud_cdc_read(buffer_ + write_index_, bytes_to_end);
+            restore_interrupts(interrupts);
             items_ += bytes_read;
             write_index_ = (write_index_ + bytes_read) % CAT_BUFFER_CAPACITY;
         }

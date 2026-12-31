@@ -117,7 +117,7 @@ class rx {
     // A feldolgozás mért ideje a terhelés kijelzéséhez.
     uint32_t busy_time;
 
-    alarm_pool_t *pool = NULL;
+    repeating_timer_t usb_timer_{};
 
     // A hangkimenet skálázásához használt erősítési számláló.
     int16_t gain_numerator = 0;
@@ -145,7 +145,7 @@ class rx {
     void apply_settings();
     /**
      * A második magon folyamatosan futtatja a mintavételezést és a DSP-t.
-     * A set_alarm_pool() metódust az indítás előtt meg kell hívni.
+     * Az initialize_usb() metódust az első magon előzetesen meg kell hívni.
      */
     void run();
     /**
@@ -168,10 +168,11 @@ class rx {
     void get_audio(uint8_t audio[]);
 
     /**
-     * Megadja az USB kiszolgálásához használt időzítőkészletet.
-     * @param p A már inicializált időzítőkészlet; a vevő futása alatt érvényes marad.
+     * Az első magon inicializálja az USB-t és elindítja a kiszolgáló időzítőjét.
+     * @param pool Az első magon létrehozott időzítőkészlet; a vevő futása alatt érvényes marad.
+     * @return Igaz, ha az USB és az időzítő is elindult.
      */
-    void set_alarm_pool(alarm_pool_t *p);
+    bool initialize_usb(alarm_pool_t *pool);
 
     rx_settings &settings_to_apply; // A vevő élettartamáig érvényes, felülettel közös beállítások.
     rx_status &status;              // A vevő élettartamáig érvényes, felülettel közös állapot.

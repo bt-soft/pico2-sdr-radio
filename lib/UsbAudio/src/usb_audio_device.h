@@ -28,8 +28,11 @@ extern "C"
      */
     typedef void (*usb_audio_device_mutevol_handler_t)(bool, int16_t);
 
-    /** Inicializálja a TinyUSB-t és a rögzített mintavételi frekvencia adatait. */
-    void usb_audio_device_init();
+    /**
+     * Inicializálja a TinyUSB-t és a rögzített mintavételi frekvencia adatait.
+     * @return Igaz, ha a TinyUSB inicializálása sikerült.
+     */
+    bool usb_audio_device_init(void);
     /**
      * Beállítja a következő hangcsomagot előkészítő visszahívást.
      * @param handler A visszahívandó függvény; nullával törölhető.

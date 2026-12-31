@@ -97,9 +97,6 @@ void setup() {
         panic("Nem hozható létre a Pico SDK alarm pool");
     }
 
-    // Beállítjuk a vevőhöz az időzítő poolt, visszaállítjuk a felület állapotát és engedélyezzük a watchdogot.
-    receiver_->set_alarm_pool(pool);
-
     // Visszaállítjuk a felület állapotát.
     user_interface_->autorestore();
     buzzer_startup();
@@ -107,6 +104,11 @@ void setup() {
     // A főciklustól függetlenül, az első mag időzítőjével történik a mintavételezés.
     if (!alarm_pool_add_repeating_timer_ms(pool, -ROTARY_ENCODER_RECOMMENDED_SERVICE_INTERVAL_MSEC, encoder_timer_callback, user_interface_, &encoder_timer_)) {
         panic("Nem indítható az enkóder időzítője");
+    }
+
+    // A TinyUSB megszakítása és kiszolgáló időzítője ugyanazon a magon fusson.
+    if (!receiver_->initialize_usb(pool)) {
+        panic("Nem indítható az USB vagy annak időzítője");
     }
 
     // Engedélyezzük a watchdogot.

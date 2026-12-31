@@ -5,6 +5,7 @@
 
 #include "DiagnosticLog.h"
 
+#include <hardware/sync.h>
 #include <sys/types.h>
 #include <tusb.h>
 
@@ -87,7 +88,14 @@ size_t DiagnosticLog::write(const __FlashStringHelper *text) {
 void DiagnosticLog::update() {
 
     // Ellenőrizzük, hogy a napló készen áll-e, és a második USB CDC interfész csatlakoztatva van-e.
-    if (!ready_.load(std::memory_order_acquire) || !tud_inited() || !tud_cdc_n_connected(CDC_INTERFACE)) {
+    if (!ready_.load(std::memory_order_acquire) || !tud_inited()) {
+        return;
+    }
+    // A CDC állapotát és műveleteit az ugyanazon magon futó USB-időzítőtől védjük.
+    const uint32_t connection_interrupts = save_and_disable_interrupts();
+    const bool connected = tud_cdc_n_connected(CDC_INTERFACE);
+    restore_interrupts(connection_interrupts);
+    if (!connected) {
         return;
     }
 
@@ -113,8 +121,10 @@ void DiagnosticLog::update() {
 
     // Ha van még elküldésre váró adat, próbáljuk meg elküldeni.
     if (transfer_sent_ < transfer_length_) {
+        const uint32_t interrupts = save_and_disable_interrupts();
         transfer_sent_ += tud_cdc_n_write(CDC_INTERFACE, transfer_ + transfer_sent_, transfer_length_ - transfer_sent_);
         tud_cdc_n_write_flush(CDC_INTERFACE);
+        restore_interrupts(interrupts);
     }
 }
 

@@ -380,12 +380,6 @@ static bool __not_in_flash_func(usb_callback)(repeating_timer_t *rt) {
     return true;
 }
 
-/**
- * Eltárolja az USB időzítőjének létrehozásához használandó időzítőkészletet.
- * @param p Az inicializált készlet, amelynek a vevő futása alatt érvényesnek kell maradnia.
- */
-void rx::set_alarm_pool(alarm_pool_t *p) { pool = p; }
-
 critical_section_t usb_volumute;
 static int16_t usb_volume = 32767; // Lineáris USB-hangerő, egységnyi erősítésnél 32767.
 static bool usb_mute = false;      // A gazdagép által kért némítás.
@@ -410,6 +404,24 @@ static void on_usb_audio_tx_ready() {
 
     ring_buffer_pop(&usb_ring_buffer, (uint8_t *)usb_buf, sizeof(usb_buf));
     usb_audio_device_write(usb_buf, sizeof(usb_buf));
+}
+
+/**
+ * Az első magon inicializálja a TinyUSB-t és annak ugyanazon magon futó időzítőjét.
+ * @param pool Az első magon létrehozott, a vevő futása alatt érvényes időzítőkészlet.
+ * @return Igaz, ha az USB és az időzítő sikeresen elindult.
+ */
+bool rx::initialize_usb(alarm_pool_t *pool) {
+    critical_section_init(&usb_volumute);
+    usb_audio_device_set_tx_ready_handler(on_usb_audio_tx_ready);
+    usb_audio_device_set_mutevol_handler(on_usb_set_mutevol);
+    if (!usb_audio_device_init()) {
+        return false;
+    }
+
+    // Az USB és az időzítő megszakítása alapértelmezés szerint azonos prioritású.
+    // A 15 kHz-es hangfolyam mellett körülbelül 533 µs-onként szolgáljuk ki az USB-t.
+    return alarm_pool_add_repeating_timer_us(pool, 1067 / 2, usb_callback, NULL, &usb_timer_);
 }
 
 /**
@@ -467,33 +479,12 @@ void __not_in_flash_func(rx::process_block)(uint16_t adc_samples[], int16_t audi
 }
 
 /**
- * A második magon inicializálja az USB-audiót és annak időzítőjét, majd
- * folyamatosan indítja a kettős ADC-DMA mintavételezést és a PWM-hangkimenetet.
+ * A második magon folyamatosan indítja a kettős ADC-DMA mintavételezést és a PWM-hangkimenetet.
  * A szünetekben hőmérőt olvas, a módosított beállításokat alkalmazza, és
  * felfüggesztés közben is frissíti a megosztott állapotot.
- * A set_alarm_pool() előzetes meghívása szükséges; normál esetben nem tér vissza.
+ * Az initialize_usb() előzetes meghívása szükséges; normál esetben nem tér vissza.
  */
 void rx::run() {
-
-    // Inicializáljuk az USB-audiót és a hozzá tartozó időzítőt.
-    usb_audio_device_init();
-
-    // Inicializáljuk a kritikus szekciót az USB-hangerő védelmére.
-    critical_section_init(&usb_volumute);
-
-    // Beállítjuk az USB-audió TX-kész állapotának és hangerő/némítás kezelőit.
-    usb_audio_device_set_tx_ready_handler(on_usb_audio_tx_ready);
-
-    // Beállítjuk az USB-audió némítási és hangerő kezelőjét.
-    usb_audio_device_set_mutevol_handler(on_usb_set_mutevol);
-
-    repeating_timer_t usb_timer;
-    hard_assert(pool);
-
-    // Az USB-feladatokat a 15 kHz-es hangfolyam mellett körülbelül
-    // 533 µs-onként szolgáljuk ki; a 1067 µs-os időköz felét használjuk.
-    bool ret = alarm_pool_add_repeating_timer_us(pool, 1067 / 2, usb_callback, NULL, &usb_timer);
-    hard_assert(ret);
 
     // A második magon folyamatosan futó fő ciklus.
     while (true) {
