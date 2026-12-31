@@ -94,7 +94,7 @@ void setup() {
     // A vevő időzített feladataihoz külön Pico SDK alarm poolt foglal.
     alarm_pool_t *pool = alarm_pool_create(ALARM_POOL_NUMBER, ALARM_POOL_COUNT);
     if (pool == nullptr) {
-        panic("Nem hozható létre az USB-időzítő");
+        panic("Nem hozható létre a Pico SDK alarm pool");
     }
 
     // Beállítjuk a vevőhöz az időzítő poolt, visszaállítjuk a felület állapotát és engedélyezzük a watchdogot.

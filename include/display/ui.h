@@ -53,19 +53,22 @@ class ui {
   private:
     // Kezelőfelületi beállítások és a megjelenítéshez használt táblázatok.
     s_settings settings;
+
     // A kijelző időtúllépési értékei mikroszekundumban; a nulla kikapcsolja az időzítést.
     const uint32_t timeout_lookup[8] = {0, 5000000, 10000000, 15000000, 30000000, 60000000, 120000000, 240000000};
+
     // A vételi üzemmódok megjelenített rövidítései.
     const char modes[6][4] = {" AM", "AMS", "LSB", "USB", " FM", " CW"};
+
     // Örökölt S-mérő-feliratok; a jelenlegi megjelenítő külön táblázatot használ.
     const char smeter[13][12] = {"S0",        "S1|",        "S2-|",        "S3--|",       "S4---|",      "S5----|",    "S6-----|",
                                  "S7------|", "S8-------|", "S9--------|", "S9+10dB---|", "S9+20dB---|", "S9+30dB---|"};
 
     // Kezelőszervek.
-    RotaryEncoder main_encoder; // A hangolást és a menük léptetését végző forgójeladó.
+    RotaryEncoder main_encoder; // A hangolást és a menük léptetését végző rotary.
+    button encoder_button;      // A rotary nyomógombja.
     button menu_button;         // Menü- és megerősítő gomb.
     button back_button;         // Visszalépő gomb.
-    button encoder_button;      // A forgójeladóba épített nyomógomb.
 
     // Az OLED rajzolási állapota és inaktivitási időzítése.
     oled_graphics_t disp;             // Az U8g2 képpufferét használó grafikus felület.
@@ -85,7 +88,7 @@ class ui {
     uint32_t regmode = 1;           // Örökölt, jelenleg nem használt regmode állapot.
     rx_settings &settings_to_apply; // A vevőnek továbbítandó beállítások.
     rx_status &status;              // A vevő megosztott állapota.
-    rx &receiver;                   // A vezérelt vevő.
+    rx &receiver;                   // A vevő.
     uint8_t const *const spectrum;  // A kijelzett spektrum mintái.
     uint8_t const *const audio;     // A kijelzett hanghullámforma mintái.
     uint8_t &dB10;                  // A spektrum függőleges skálája.
@@ -93,14 +96,15 @@ class ui {
     waterfall &waterfall_inst;      // A kiegészítő TFT megjelenítője.
     u8g2_t u8g2;                    // Az OLED vezérlője és képpufferének tulajdonosa.
 
-    // Forgójeladó.
+    // Rotary.
     /**
-     * Kiolvassa az összegyűlt elmozdulást a beállított felbontással és iránnyal.
+     * Kiolvassa az összegyűlt elmozdulást a rotary beállított felbontásával és irányával.
      * @return Az előjeles lépésszám.
      */
     int32_t get_encoder_change();
+
     /**
-     * A jeladóval módosít egy értéket, a határokon a másik oldalra lépve.
+     * A rotaryval módosít egy értéket, a határokon a másik oldalra lépve.
      * @param value A módosítandó érték.
      * @param min A legkisebb megengedett érték.
      * @param max A legnagyobb megengedett érték.
@@ -111,6 +115,7 @@ class ui {
     // Kijelzőkezelés.
     /** Inicializálja a közös OLED-pufferhez tartozó kijelzőleírót. */
     void setup_display();
+
     /**
      * Törli az OLED képpufferét, és a kurzort a bal felső sarokba állítja.
      * @param colour A törléshez használt pixelszín.
@@ -122,23 +127,27 @@ class ui {
      * @param line Az új kurzorsor egytől számozva.
      */
     void display_linen(uint8_t line);
+
     /**
      * A megadott pixelkoordinátákra állítja a szövegkurzort.
      * @param x Az új vízszintes pozíció pixelben.
      * @param y Az új függőleges pozíció pixelben.
      */
     void display_set_xy(int16_t x, int16_t y);
+
     /**
      * A jelenlegi pozícióhoz képest eltolja a szövegkurzort.
      * @param x A vízszintes eltolás pixelben.
      * @param y A függőleges eltolás pixelben.
      */
     void display_add_xy(int16_t x, int16_t y);
+
     /**
      * Lekérdezi a szövegkurzor vízszintes pozícióját.
      * @return A vízszintes pozíció pixelben.
      */
     uint16_t display_get_x();
+
     /**
      * Lekérdezi a szövegkurzor függőleges pozícióját.
      * @return A függőleges pozíció pixelben.
@@ -152,12 +161,14 @@ class ui {
      * @param style A rajzolási stílusjelzők.
      */
     void display_print_char(char x, uint32_t scale = 1, uint32_t style = 0);
+
     /**
      * Törli a kurzor aktuális szövegsorát.
      * @param scale A sor magasságát meghatározó méretszorzó.
      * @param colour A törlés színe.
      */
     void display_clear_str(uint32_t scale, bool colour = 0);
+
     /**
      * A megadott stílusban szöveget rajzol az aktuális kurzorpozícióba.
      * @param str A nullával lezárt szöveg.
@@ -165,6 +176,7 @@ class ui {
      * @param style A rajzolási stílusjelzők.
      */
     void display_print_str(const char str[], uint32_t scale = 1, uint32_t style = 0);
+
     /**
      * Formázott egész értéket rajzol.
      * @param format A printf-szintaxisú formátum.
@@ -173,6 +185,7 @@ class ui {
      * @param style A rajzolási stílusjelzők.
      */
     void display_print_num(const char format[], int16_t num, uint32_t scale = 1, uint32_t style = 0);
+
     /**
      * Tagolt frekvenciát rajzol.
      * @param separator A frekvenciacsoportok közötti karakter.
@@ -181,6 +194,7 @@ class ui {
      * @param style A rajzolási stílusjelzők.
      */
     void display_print_freq(char separator, uint32_t frequency, uint32_t scale = 1, uint32_t style = 0);
+
     /**
      * Megjeleníti a pásztázás sebességét.
      * @param x A vízszintes pozíció.
@@ -189,6 +203,7 @@ class ui {
      * @param speed A megjelenítendő sebesség beállítása.
      */
     void display_print_speed(int16_t x, int16_t y, uint32_t scale, int speed);
+
     /**
      * Egyszínű ikont rajzol a képpufferbe.
      * @param x Az ikon bal széle.
@@ -198,6 +213,7 @@ class ui {
      * @param pixels Az ikon soronkénti bitmintái.
      */
     void display_draw_icon(uint8_t x, uint8_t y, uint8_t w, uint8_t h, const uint16_t pixels[]);
+
     /**
      * Hangerőjelzést vagy némítási ikont rajzol a kijelző felső sorába.
      * @param v A hangerő értéke; nulla esetén némítási ikon jelenik meg.
@@ -215,6 +231,7 @@ class ui {
 
     /** Az OLED képpufferét elküldi a kijelzőnek. */
     void display_show();
+
     /**
      * Megkeresi egy karakter első előfordulását.
      * @param str A vizsgált nullával lezárt szöveg.
@@ -359,6 +376,7 @@ class ui {
      */
     void draw_analogmeter(uint16_t startx, uint16_t starty, uint16_t width, int16_t height, float needle_pct, int numticks = 0, const char *legend = 0,
                           const char labels[][5] = NULL);
+
     /**
      * Egy lépést végrehajt a frekvenciapásztázás állapotgépéből.
      * @param ok A felhasználói megerősítés kimenete.

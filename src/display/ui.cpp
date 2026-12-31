@@ -41,10 +41,14 @@ static uint8_t wrap_setting(uint8_t value, int32_t change, int32_t count) {
  * @return Az előjeles jeladóváltozás.
  */
 int32_t ui::get_encoder_change() {
+
     const uint8_t transitions = settings.global.encoder_resolution ? ENCODER_HIGH_RESOLUTION_TRANSITIONS : ENCODER_LOW_RESOLUTION_TRANSITIONS;
+
+    // Beállítjuk az enkóder lépésenkénti átmeneteinek számát a felbontásnak megfelelően.
     if (!main_encoder.setStepsPerNotch(transitions)) {
         panic("Érvénytelen enkóderfelbontás");
     }
+
     // A PIO-s elődhöz viszonyított előjel megtartja a korábbi alapirányt.
     const int32_t change = -static_cast<int32_t>(main_encoder.read().value);
     return settings.global.reverse_encoder ? -change : change;
@@ -69,6 +73,10 @@ int32_t ui::control_encoder(int32_t &value, int32_t min, int32_t max) {
     return change;
 }
 
+/**
+ * Megjeleníti az indítóképernyőt és kezeli az animáció lépéseit.
+ * @return Igaz, ha az indítóanimáció befejeződött.
+ */
 bool ui::do_splash() {
     static int step = 0;
     if (step++ >= 20) { // Az indítóanimáció befejeződött.
@@ -80,14 +88,7 @@ bool ui::do_splash() {
     oled_graphics_bmp_show_image(&disp, crystal, sizeof(crystal));
 
     int i = -1;
-#if 0
-// Alternatív, nagyító animáció.
-       if (step <= 5) { i=0; }
-  else if (step <= 7) { i=step-5; }
-  else if (step <= 12) { i=3; }
-  else if (step <= 18) { i=step-7; }
 
-#else
     // Kicsinyítő animáció.
     if (step <= 6) {
         i = 10 - step;
@@ -98,8 +99,6 @@ bool ui::do_splash() {
     } else if (step <= 18) {
         i = 0;
     }
-
-#endif
 
     if (i == 0) {
         // A bitképet változatlanul hagyjuk.
@@ -117,47 +116,52 @@ bool ui::do_splash() {
 // A kezelőfelület állapotgépét másodpercenként körülbelül tízszer kell futtatni.
 ////////////////////////////////////////////////////////////////////////////////
 void ui::do_ui() {
+
+    // A kezelőfelület állapotai.
+    enum e_ui_state { SPLASH, IDLE, MENU, RECALL, SLEEP, MEMORY_SCANNER, FREQUENCY_SCANNER };
+    static e_ui_state ui_state = SPLASH;
+
     bool update_settings = false;
-    enum e_ui_state { splash, idle, menu, recall, sleep, memory_scanner, frequency_scanner };
-    static e_ui_state ui_state = splash;
-    const uint8_t num_display_options = 8;
     static bool view_changed = false;
 
-    if (ui_state != idle) {
+    // A kijelzőn megjeleníthető opciók száma.
+    const uint8_t NUM_DISPLAY_OPTIONS = 8;
+
+    if (ui_state != IDLE) {
         view_changed = true;
     }
 
     // Az indítóképernyő gombnyomással is átugorható.
-    if (ui_state == splash) {
+    if (ui_state == SPLASH) {
         if (do_splash()) {
-            ui_state = idle;
+            ui_state = IDLE;
         }
         if (menu_button.is_pressed() || encoder_button.is_pressed() || back_button.is_pressed()) {
-            ui_state = idle;
+            ui_state = IDLE;
         }
     }
 
     // Alapállapotban a kezelőszerveket és az aktuális nézetet frissítjük.
-    else if (ui_state == idle) {
+    else if (ui_state == IDLE) {
 
         // Menü, memória-visszahívás vagy következő nézet.
         if (menu_button.is_pressed()) {
-            ui_state = menu;
+            ui_state = MENU;
             display_time = time_us_32();
         } else if (encoder_button.is_pressed()) {
-            ui_state = recall;
+            ui_state = RECALL;
             display_time = time_us_32();
         } else if (back_button.is_pressed()) {
             view_changed = true;
             settings.global.view++;
-            if (settings.global.view == num_display_options) {
+            if (settings.global.view == NUM_DISPLAY_OPTIONS) {
                 settings.global.view = 0;
-                ui_state = memory_scanner;
+                ui_state = MEMORY_SCANNER;
             }
             autosave();
         }
 
-        // A forgójeladóval frekvencia vagy gombkombinációval beállítás módosítható.
+        // A rotary-val frekvencia vagy gombkombinációval beállítás módosítható.
         int32_t encoder_change = get_encoder_change();
         if (encoder_change != 0) {
             display_time = time_us_32();
@@ -227,56 +231,56 @@ void ui::do_ui() {
     }
 
     // A menü bezárásakor az elfogadott beállításokat alkalmazzuk.
-    else if (ui_state == menu) {
+    else if (ui_state == MENU) {
         bool ok = false;
         if (main_menu(ok)) {
-            ui_state = idle;
+            ui_state = IDLE;
             update_settings = ok;
             display_time = time_us_32();
         }
     }
 
     // A forgójeladó gombjával közvetlenül elérhető a memória-visszahívás.
-    else if (ui_state == recall) {
+    else if (ui_state == RECALL) {
         bool ok = false;
         if (ui::memory_recall(ok)) {
-            ui_state = idle;
+            ui_state = IDLE;
             update_settings = ok;
             display_time = time_us_32();
         }
     }
 
     // A memóriapásztázást a frekvenciapásztázás követi.
-    else if (ui_state == memory_scanner) {
+    else if (ui_state == MEMORY_SCANNER) {
         bool ok = false;
         if (memory_scan(ok)) {
-            ui_state = frequency_scanner;
+            ui_state = FREQUENCY_SCANNER;
             display_time = time_us_32();
         }
     }
 
     // A frekvenciapásztázás végén visszatérünk az alapképernyőre.
-    else if (ui_state == frequency_scanner) {
+    else if (ui_state == FREQUENCY_SCANNER) {
         bool ok = false;
         if (frequency_scan(ok)) {
-            ui_state = idle;
+            ui_state = IDLE;
             display_time = time_us_32();
         }
     }
 
     // Bármely kezelőszerv felébreszti az elsötétített kijelzőket.
-    else if (ui_state == sleep) {
+    else if (ui_state == SLEEP) {
         if (menu_button.is_pressed() || encoder_button.is_pressed() || back_button.is_pressed() || get_encoder_change()) {
             display_time = time_us_32();
             u8g2_SetPowerSave(&u8g2, 0);
             waterfall_inst.powerOn(1);
-            ui_state = idle;
+            ui_state = IDLE;
         }
     }
 
     // Inaktivitás esetén az OLED-et és a TFT-t is elsötétítjük.
-    if (ui_state == idle && display_timeout_max && (time_us_32() - display_time) > display_timeout_max) {
-        ui_state = sleep;
+    if (ui_state == IDLE && display_timeout_max && (time_us_32() - display_time) > display_timeout_max) {
+        ui_state = SLEEP;
         u8g2_SetPowerSave(&u8g2, 1);
         waterfall_inst.powerOn(0);
     }
@@ -287,12 +291,13 @@ void ui::do_ui() {
         autosave();
     }
 
-    receiver.access(false);
+    receiver.access(false); // Hozzáférés a vevőhöz írási módban.
     const bool lo_out_of_range = status.lo_out_of_range;
     const bool lo_i2c_error = status.lo_i2c_error;
-    receiver.release();
+    receiver.release(); // Hozzáférés feloldása a vevőhöz.
+
     bool overlay_changed = false;
-    if (iq_test_enabled && ui_state == idle) {
+    if (iq_test_enabled && ui_state == IDLE) {
         constexpr uint8_t TEST_LABEL_X = 83;
         constexpr uint8_t TEST_LABEL_WIDTH = 45;
         constexpr uint8_t TEST_LABEL_HEIGHT = 10;
@@ -304,7 +309,7 @@ void ui::do_ui() {
         u8g2_DrawStr(&u8g2, TEST_LABEL_X, TEST_LABEL_BASELINE, "IQ TEST");
         overlay_changed = true;
     }
-    if ((lo_out_of_range || lo_i2c_error) && ui_state != sleep) {
+    if ((lo_out_of_range || lo_i2c_error) && ui_state != SLEEP) {
         u8g2_SetDrawColor(&u8g2, 0);
         u8g2_DrawBox(&u8g2, 0, 54, 128, 10);
         u8g2_SetDrawColor(&u8g2, 1);
@@ -442,8 +447,14 @@ ui::ui(rx_settings &settings_to_apply, rx_status &status, rx &receiver, uint8_t 
     : settings(default_settings), main_encoder(PIN_AB, PIN_B), menu_button(PIN_MENU), back_button(PIN_BACK), encoder_button(PIN_ENCODER_PUSH),
       settings_to_apply(settings_to_apply), status(status), receiver(receiver), spectrum(spectrum), audio(audio), dB10(dB10), zoom(zoom),
       waterfall_inst(waterfall_inst) {
+
+    // A rotary enkóder gyorsítását letiltjuk.
     main_encoder.setAccelerationEnabled(false);
+
+    // Inicializáljuk az OLED kijelzőt I2C-n keresztül.
     u8g2_Setup_sh1106_i2c_128x64_noname_f(&u8g2, U8G2_R0, u8x8_byte_pico_hw_i2c, u8x8_gpio_and_delay_pico);
+
+    // Beállítjuk a kijelzőt.
     setup_display();
 
     // Az U8g2 az I2C-címet az írási bittel együtt tárolja.
@@ -451,5 +462,6 @@ ui::ui(rx_settings &settings_to_apply, rx_status &status, rx &receiver, uint8_t 
     u8g2_InitDisplay(&u8g2);
     u8g2_SetPowerSave(&u8g2, 0);
 
+    // Töröljük a kijelző puffert, hogy az indítóképernyő tiszta legyen.
     u8g2_ClearBuffer(&u8g2);
 }
