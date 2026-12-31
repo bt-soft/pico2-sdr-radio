@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "pico-sdr-radio-library") (type "KiCad") (uri "F:/Elektro/Pico/PlatformIO/pico-sdr-radio/KiCad/pico-sdr-radio-library.pretty/pico-sdr-radio-library.kicad_sym") (options "") (descr ""))
+)

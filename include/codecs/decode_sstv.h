@@ -42,20 +42,6 @@ class c_sstv_decoder {
     uint32_t confirmed_sync_sample = 0;
     e_state state = detect_sync;
     e_sync_state sync_state = detect;
-    /**
-     * Képmintából koordinátát és színcsatornát számít.
-     * @param x A vízszintes koordináta kimenete.
-     * @param y A függőleges koordináta kimenete.
-     * @param colour A színcsatorna kimenete.
-     * @param image_sample A képen belüli mintasorszám.
-     */
-    void sample_to_pixel(uint16_t &x, uint16_t &y, uint8_t &colour, int32_t image_sample);
-    /**
-     * A demodulált frekvenciát képpont-fényességgé alakítja.
-     * @param x A demodulált frekvenciaminta.
-     * @return A számított fényesség.
-     */
-    uint8_t frequency_to_brightness(uint16_t x);
     uint32_t mean_samples_per_line;
     uint32_t sync_timeout = 0;
     uint32_t confirm_count;
@@ -67,6 +53,22 @@ class c_sstv_decoder {
     s_sstv_mode modes[num_modes];
     bool m_auto_slant_correction;
     uint32_t m_timeout;
+
+    /**
+     * Képmintából koordinátát és színcsatornát számít.
+     * @param x A vízszintes koordináta kimenete.
+     * @param y A függőleges koordináta kimenete.
+     * @param colour A színcsatorna kimenete.
+     * @param image_sample A képen belüli mintasorszám.
+     */
+    void sample_to_pixel(uint16_t &x, uint16_t &y, uint8_t &colour, int32_t image_sample);
+
+    /**
+     * A demodulált frekvenciát képpont-fényességgé alakítja.
+     * @param x A demodulált frekvenciaminta.
+     * @return A számított fényesség.
+     */
+    uint8_t frequency_to_brightness(uint16_t x);
 
   public:
     /**

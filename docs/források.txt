@@ -5,6 +5,11 @@ Alkatrészek:
 		GRM31CR61H106KA12L - 10uF 50V ±10% X5R 1206 kerámia kondenzátor - MURATA	https://shop.ret.hu/passziv-alkatreszek/kondenzatorok/keramia-kondenzatorok/93-05-61?srsltid=AY6E963EWVj0cAweTR0pq--vsncWx8vhPHnZ-Im_A0fszT00hdwH_-hF
 
 
+FST3257MX - 4x2/1 MUX TTL/CMOS-kompatibilis SMD SO16-Reel logikai IC - ONSEMI
+		https://shop.ret.hu/aktiv-alkatreszek-integralt-aramkorok-modulok/logikai-integralt-aramkorok/cmos-logikai-aramkorok/egyeb-logikai-aramkorok/43-05-70
+
+MCP6022-I/SN - 2x műveleti erősítő
+		https://shop.ret.hu/aktiv-alkatreszek-integralt-aramkorok-modulok/analog-integralt-aramkorok/muveleti-erositok/76-05-64
 
 
 https://github.com/Dizzerin/Software-Defined-Radio

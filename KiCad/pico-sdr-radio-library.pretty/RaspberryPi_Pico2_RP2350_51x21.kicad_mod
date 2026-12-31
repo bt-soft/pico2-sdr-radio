@@ -8,7 +8,7 @@
 	(property "Reference" "A1"
 		(at 0 -27.5 0)
 		(layer "F.SilkS")
-		(uuid "4b4c5684-f955-458d-b3b6-44332183e00c")
+		(uuid "e7bdd919-1c41-4ecf-b122-ba53aac46f0f")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "RaspberryPi_Pico2_RP2350"
 		(at 0 27.5 0)
 		(layer "F.Fab")
-		(uuid "97502844-4076-4c7b-ba56-a1cbecf6deea")
+		(uuid "a53c7a0e-b068-4217-9ebc-d8e47cff8519")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a1495507-749e-4b63-a4dd-8e4763e38fa0")
+		(uuid "6d281342-287d-4225-8ac0-ccfec460a6ef")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "f227dfff-fe74-46e7-a110-0f4f18d40ffc")
+		(uuid "4ab3ebeb-2125-4e35-8e01-f56820962b72")
 		(effects
 			(font
 				(size 1.27 1.27)

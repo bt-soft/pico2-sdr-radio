@@ -494,8 +494,15 @@ s_sstv_mode *c_sstv_decoder::get_modes() { return &modes[0]; }
  * @param timeout Az időkorlát egész másodpercben.
  */
 void c_sstv_decoder::set_timeout_seconds(uint8_t timeout) { m_timeout = timeout * m_Fs; }
+
 /**
  * Be- vagy kikapcsolja a sorhosszon alapuló automatikus ferdeségkorrekciót.
  * @param enable Igaz esetén a dekóder igazítja a becsült sorhosszt.
  */
 void c_sstv_decoder::set_auto_slant_correction(bool enable) { m_auto_slant_correction = enable; }
+
+/**
+ * Visszaadja, hogy az automatikus ferdeségkorrekció engedélyezve van-e.
+ * @return Az automatikus ferdeségkorrekció engedélyezve van-e.
+ */
+bool c_sstv_decoder::get_auto_slant_correction() { return m_auto_slant_correction; }

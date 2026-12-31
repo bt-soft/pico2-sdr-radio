@@ -4,4 +4,6 @@
 	(lib (name "Pico-Sdr-Radio-Library") (type "KiCad") (uri "${KIPRJMOD}/Library.pretty/Pico-Sdr-Radio-Library.pretty") (options "") (descr ""))
 	(lib (name "Library") (type "KiCad") (uri "${KIPRJMOD}/Library.pretty/Library.pretty") (options "") (descr ""))
 	(lib (name "Library") (type "KiCad") (uri "${KIPRJMOD}/Library.pretty") (options "") (descr ""))
+	(lib (name "pico-sdr-radio-library") (type "KiCad") (uri "${KIPRJMOD}/pico-sdr-radio-library.pretty") (options "") (descr ""))
+	(lib (name "pico-sdr-radio-library") (type "KiCad") (uri "F:/Elektro/Pico/PlatformIO/pico-sdr-radio/KiCad/pico-sdr-radio-library.pretty") (options "") (descr ""))
 )
