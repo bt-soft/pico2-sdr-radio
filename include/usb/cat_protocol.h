@@ -4,7 +4,7 @@
 #include <cstdint>
 
 /**
- * Rögzített hosszúságú decimális CAT-mezőt alakít számmá felső határral.
+ * Rögzített hosszúságú decimális CAT-mezőt alakít át számmá, felső határral.
  * @param text A mező első karakterére mutató cím.
  * @param length A mező számjegyeinek száma.
  * @param maximum A megengedett legnagyobb érték.

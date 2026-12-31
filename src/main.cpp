@@ -15,13 +15,13 @@
 
 namespace {
 // A főciklus feladatainak ütemezési időközei; a hangolás minden körben lefut.
-constexpr uint32_t ui_interval_us = 100000;       // Felület, spektrum és hang: 100 ms.
-constexpr uint32_t cat_interval_us = 1000;        // CAT-parancsok feldolgozása: 1 ms.
-constexpr uint32_t buttons_interval_us = 50000;   // Gombok lekérdezése: 50 ms.
-constexpr uint32_t waterfall_interval_us = 50000; // Vízesésdiagram frissítése: 50 ms.
-constexpr uint32_t watchdog_timeout_ms = 2000;    // Ennyi időn belüli frissítés szükséges.
-constexpr uint alarm_number = 0;                  // Az alarm pool hardveres időzítőjének sorszáma.
-constexpr uint alarm_count = 16;                  // A poolban lefoglalható időzítők maximális száma.
+constexpr uint32_t UI_INTERVAL_US = 100000;       // Felület, spektrum és hang: 100 ms.
+constexpr uint32_t CAT_INTERVAL_US = 1000;        // CAT-parancsok feldolgozása: 1 ms.
+constexpr uint32_t BUTTONS_INTERVAL_US = 50000;   // Gombok lekérdezése: 50 ms.
+constexpr uint32_t WATERFALL_INTERVAL_US = 50000; // Vízesésdiagram frissítése: 50 ms.
+constexpr uint32_t WATCHDOG_TIMEOUT_MS = 2000;    // Ennyi időn belüli frissítés szükséges.
+constexpr uint ALARM_POOL_NUMBER = 0;             // Az alarm pool hardveres időzítőjének sorszáma.
+constexpr uint ALARM_POOL_COUNT = 16;             // A poolban lefoglalható időzítők maximális száma.
 } // namespace
 
 namespace {
@@ -44,7 +44,7 @@ uint32_t last_waterfall_update_ = 0;
 repeating_timer_t encoder_timer_{};
 
 /**
- * Időzítő-megszakításban mintavételezi a kezelőfelület forgójeladóját.
+ * Időzítő-megszakításban mintavételezi a rotary enkódert.
  * @param timer Az enkódert birtokló felületet tartalmazó időzítő.
  * @return Igaz, hogy az ismétlődő időzítés folytatódjon.
  */
@@ -92,7 +92,7 @@ void setup() {
     digitalWrite(PIN_LED_MODULE, HIGH);
 
     // A vevő időzített feladataihoz külön Pico SDK alarm poolt foglal.
-    alarm_pool_t *pool = alarm_pool_create(alarm_number, alarm_count);
+    alarm_pool_t *pool = alarm_pool_create(ALARM_POOL_NUMBER, ALARM_POOL_COUNT);
     if (pool == nullptr) {
         panic("Nem hozható létre az USB-időzítő");
     }
@@ -110,7 +110,7 @@ void setup() {
     }
 
     // Engedélyezzük a watchdogot.
-    watchdog_enable(watchdog_timeout_ms, true);
+    watchdog_enable(WATCHDOG_TIMEOUT_MS, true);
 
     // A release–acquire kapcsolat a létrehozott objektumokat is láthatóvá teszi.
     ready_.store(true, std::memory_order_release);
@@ -130,6 +130,8 @@ void loop() {
 
     // Frissítjük a watchdogot.
     watchdog_update();
+
+    // Bekapcsoláskor pittyen a buzzer.
     buzzer_update();
 
     // Frissítjük a diagnosztikai naplót.
@@ -140,7 +142,7 @@ void loop() {
 
     // Az előjel nélküli kivonás a 32 bites mikroszekundumos számláló
     // körbefordulásakor is helyes eltelt időt ad.
-    if (now - last_buttons_update_ > buttons_interval_us) {
+    if (now - last_buttons_update_ > BUTTONS_INTERVAL_US) {
         last_buttons_update_ = now;
         user_interface_->update_buttons();
     }
@@ -149,7 +151,7 @@ void loop() {
     receiver_->tune();
 
     // Frissítjük a felhasználói felületet az időzítési intervallum alapján.
-    if (now - last_ui_update_ > ui_interval_us) {
+    if (now - last_ui_update_ > UI_INTERVAL_US) {
         last_ui_update_ = now;
         user_interface_->do_ui();
         receiver_->get_spectrum(spectrum_, db_per_division_, zoom_);
@@ -157,13 +159,13 @@ void loop() {
     }
 
     // Frissítjük a CAT-parancsokat az időzítési intervallum alapján.
-    if (now - last_cat_update_ > cat_interval_us) {
+    if (now - last_cat_update_ > CAT_INTERVAL_US) {
         last_cat_update_ = now;
         process_cat_control(settings_, status_, *receiver_, user_interface_->get_settings());
     }
 
     // Frissítjük a vízesésdiagramot az időzítési intervallum alapján.
-    if (now - last_waterfall_update_ > waterfall_interval_us) {
+    if (now - last_waterfall_update_ > WATERFALL_INTERVAL_US) {
         last_waterfall_update_ = now;
         display_->update_spectrum(*receiver_, user_interface_->get_settings(), settings_, status_, spectrum_, db_per_division_, zoom_);
     }

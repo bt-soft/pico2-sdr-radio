@@ -409,6 +409,9 @@ static uint8_t u8x8_byte_pico_hw_i2c(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int,
     return 1;
 }
 
+/**
+ * Frissíti a kezelőfelület gombjainak állapotát és szükség esetén aktiválja a hangjelzést.
+ */
 void ui::update_buttons(void) {
     if (menu_button.update_state()) {
         buzzer_button();
@@ -421,9 +424,19 @@ void ui::update_buttons(void) {
     }
 }
 
-/** Időzítő-megszakításból frissíti a jeladó fázisainak állapotát. */
+/** Időzítő-megszakításból frissíti a rotary enkóder fázisainak állapotát. */
 void ui::service_encoder() { main_encoder.service(); }
 
+/** Konstruktor a kezelőfelület inicializálásához.
+ * @param settings_to_apply A vevőbeállításokat tartalmazó struktúra.
+ * @param status A vevő állapotát tartalmazó struktúra.
+ * @param receiver A vevőt reprezentáló objektum.
+ * @param spectrum A spektrum adatait tartalmazó tömb.
+ * @param audio A hangmintákat tartalmazó tömb.
+ * @param dB10 A spektrum függőleges skálája.
+ * @param zoom A spektrum megjelenítési nagyítása.
+ * @param waterfall_inst A vízesésdiagramot reprezentáló objektum.
+ */
 ui::ui(rx_settings &settings_to_apply, rx_status &status, rx &receiver, uint8_t *spectrum, uint8_t *audio, uint8_t &dB10, uint8_t &zoom,
        waterfall &waterfall_inst)
     : settings(default_settings), main_encoder(PIN_AB, PIN_B), menu_button(PIN_MENU), back_button(PIN_BACK), encoder_button(PIN_ENCODER_PUSH),

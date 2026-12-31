@@ -1,6 +1,9 @@
 /**
  * @file UsbBootloader.cpp
+ *
  * A TinyUSB CDC-portjain érkező 1200 bps-es feltöltési kérést kezeli.
+ * Ezzel lehetővé teszi, hogy a gazdagép 1200 bps-es resetkéréssel indítsa a BOOTSEL módot és
+ * a VS Code vagy más fejlesztői eszközök képesek legyenek a BOOTSEL módot aktiválni.
  */
 #include <pico/bootrom.h>
 #include <tusb.h>
@@ -11,6 +14,7 @@ struct cdc_upload_state {
     bool dtr = false;
 };
 
+// A CDC-portok állapotát tárolja a feltöltési reset kezeléséhez.
 cdc_upload_state cdc_states[CFG_TUD_CDC]{};
 
 /**
@@ -18,9 +22,7 @@ cdc_upload_state cdc_states[CFG_TUD_CDC]{};
  * @param interface_index A TinyUSB CDC-port sorszáma.
  */
 void reset_to_bootloader_if_requested(uint8_t interface_index) {
-    if (interface_index < CFG_TUD_CDC &&
-        cdc_states[interface_index].baud_rate == 1200 &&
-        !cdc_states[interface_index].dtr) {
+    if (interface_index < CFG_TUD_CDC && cdc_states[interface_index].baud_rate == 1200 && !cdc_states[interface_index].dtr) {
         reset_usb_boot(0, 0);
     }
 }
