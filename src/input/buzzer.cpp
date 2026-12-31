@@ -11,10 +11,10 @@
 #include "pinouts.h"
 
 namespace {
-constexpr uint32_t buzzer_frequency_hz = 2000;
-constexpr uint32_t startup_beep_duration_ms = 80;
-constexpr uint32_t button_beep_duration_ms = 15;
-constexpr float buzzer_clock_divider = 2.0f;
+constexpr uint32_t BUZZER_FREQUENCY_HZ = 2000;
+constexpr uint32_t STARTUP_BEEP_DURATION_MS = 80;
+constexpr uint32_t BUTTON_BEEP_DURATION_MS = 15;
+constexpr float BUZZER_CLOCK_DIVIDER = 2.0f;
 
 uint buzzer_slice;
 uint buzzer_channel;
@@ -46,10 +46,10 @@ void buzzer_init() {
     buzzer_slice = pwm_gpio_to_slice_num(PIN_BUZZER);
     buzzer_channel = pwm_gpio_to_channel(PIN_BUZZER);
 
-    const uint32_t pwm_clock_hz = static_cast<uint32_t>(clock_get_hz(clk_sys) / buzzer_clock_divider);
-    const uint16_t wrap = static_cast<uint16_t>(pwm_clock_hz / buzzer_frequency_hz - 1);
+    const uint32_t pwm_clock_hz = static_cast<uint32_t>(clock_get_hz(clk_sys) / BUZZER_CLOCK_DIVIDER);
+    const uint16_t wrap = static_cast<uint16_t>(pwm_clock_hz / BUZZER_FREQUENCY_HZ - 1);
     pwm_config config = pwm_get_default_config();
-    pwm_config_set_clkdiv(&config, buzzer_clock_divider);
+    pwm_config_set_clkdiv(&config, BUZZER_CLOCK_DIVIDER);
     pwm_config_set_wrap(&config, wrap);
     pwm_init(buzzer_slice, &config, false);
 
@@ -58,10 +58,10 @@ void buzzer_init() {
 }
 
 /** Elindítja az egyszeri bekapcsolási hangjelzést. */
-void buzzer_startup() { buzzer_start(startup_beep_duration_ms); }
+void buzzer_startup() { buzzer_start(STARTUP_BEEP_DURATION_MS); }
 
 /** Elindítja a rövid, gombnyomást visszajelző hangot. */
-void buzzer_button() { buzzer_start(button_beep_duration_ms); }
+void buzzer_button() { buzzer_start(BUTTON_BEEP_DURATION_MS); }
 
 /** Leállítja a hangjelzést, ha annak időtartama lejárt. */
 void buzzer_update() {

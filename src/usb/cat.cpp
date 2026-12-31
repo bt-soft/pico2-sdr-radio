@@ -15,11 +15,11 @@
 #include "settings.h"
 
 namespace {
-constexpr size_t cat_response_capacity = 256;
-constexpr size_t cat_buffer_capacity = 256;
-constexpr size_t cat_command_capacity = cat_buffer_capacity + 1;
+constexpr size_t CAT_RESPONSE_CAPACITY = 256;
+constexpr size_t CAT_BUFFER_CAPACITY = 256;
+constexpr size_t CAT_COMMAND_CAPACITY = CAT_BUFFER_CAPACITY + 1;
 
-char cat_response[cat_response_capacity];
+char cat_response[CAT_RESPONSE_CAPACITY];
 size_t cat_response_length = 0;
 size_t cat_response_sent = 0;
 char cat_vfo_receive = '0';
@@ -71,12 +71,12 @@ class CatInputBuffer {
      * Beolvassa a rendelkezésre álló USB CDC adatokat a körpufferbe.
      */
     void receive() {
-        const uint32_t free_bytes = cat_buffer_capacity - items_;
-        const uint32_t bytes_to_end = std::min(cat_buffer_capacity - write_index_, free_bytes);
+        const uint32_t free_bytes = CAT_BUFFER_CAPACITY - items_;
+        const uint32_t bytes_to_end = std::min(CAT_BUFFER_CAPACITY - write_index_, free_bytes);
         if (bytes_to_end > 0) {
             const uint32_t bytes_read = tud_cdc_read(buffer_ + write_index_, bytes_to_end);
             items_ += bytes_read;
-            write_index_ = (write_index_ + bytes_read) % cat_buffer_capacity;
+            write_index_ = (write_index_ + bytes_read) % CAT_BUFFER_CAPACITY;
         }
     }
 
@@ -86,12 +86,12 @@ class CatInputBuffer {
      * @param command_length A lezáró pontosvesszőt is tartalmazó parancshossz.
      * @return Igaz, ha egy teljes parancs kiemelésére került sor.
      */
-    bool take_command(char (&command)[cat_command_capacity], uint32_t &command_length) {
+    bool take_command(char (&command)[CAT_COMMAND_CAPACITY], uint32_t &command_length) {
         if (items_ == 0) {
             return false;
         }
 
-        const uint32_t bytes_to_end = std::min(items_, cat_buffer_capacity - read_index_);
+        const uint32_t bytes_to_end = std::min(items_, CAT_BUFFER_CAPACITY - read_index_);
         const uint32_t bytes_remaining = items_ - bytes_to_end;
         memcpy(command, buffer_ + read_index_, bytes_to_end);
         memcpy(command + bytes_to_end, buffer_, bytes_remaining);
@@ -107,7 +107,7 @@ class CatInputBuffer {
         }
 
         if (command_end == nullptr) {
-            if (items_ == cat_buffer_capacity) {
+            if (items_ == CAT_BUFFER_CAPACITY) {
                 items_ = 0;
                 read_index_ = 0;
                 write_index_ = 0;
@@ -124,7 +124,7 @@ class CatInputBuffer {
     }
 
   private:
-    char buffer_[cat_buffer_capacity]{};
+    char buffer_[CAT_BUFFER_CAPACITY]{};
     uint32_t read_index_ = 0;
     uint32_t write_index_ = 0;
     uint32_t items_ = 0;
@@ -135,7 +135,7 @@ class CatInputBuffer {
      * @param count A körpufferből törlendő bájtok száma.
      */
     void consume(uint32_t count) {
-        read_index_ = (read_index_ + count) % cat_buffer_capacity;
+        read_index_ = (read_index_ + count) % CAT_BUFFER_CAPACITY;
         items_ -= count;
     }
 };
@@ -147,7 +147,7 @@ struct FixedCommand {
 };
 
 /** Állandó válaszú CAT-parancsok tömbje. */
-constexpr FixedCommand fixed_commands[] = {
+constexpr FixedCommand FIXED_COMMANDS[] = {
     {"AI", "AI0;"},   {"ID", "ID020;"},   {"XT", "XT1;"},    {"RT", "RT1;"},      {"RC", "RC;"},          {"FL", "FL0;"},     {"PS", "PS1;"},
     {"VX", "VX0;"},   {"RS", "RS0;"},     {"AC", "AC010;"},  {"SL", "SL00;"},     {"SH", "SH00;"},        {"IS", "IS+0000;"}, {"PR", "PR0;"},
     {"NB", "NB0;"},   {"LK", "LK00;"},    {"MG", "MG000;"},  {"PL", "PL000000;"}, {"VD", "VD0000;"},      {"VG", "VG000;"},   {"BC", "BC0;"},
@@ -165,7 +165,7 @@ bool handle_fixed_command(const char *command, uint32_t command_length) {
     if (command_length != 3 || command[2] != ';') {
         return false;
     }
-    for (const FixedCommand &entry : fixed_commands) {
+    for (const FixedCommand &entry : FIXED_COMMANDS) {
         if (strncmp(command, entry.command, 2) == 0) {
             cat_reply("%s", entry.response);
             return true;
@@ -262,9 +262,9 @@ class CatCommandContext {
             cat_reply("FA%011lu;", settings_.channel.frequency);
             return;
         }
-        constexpr uint32_t max_cat_frequency_hz = 30000000;
+        constexpr uint32_t MAX_CAT_FREQUENCY_HZ = 30000000;
         uint32_t frequency_hz = 0;
-        if (parse_decimal_field(command + 2, command_length - 3, max_cat_frequency_hz, frequency_hz)) {
+        if (parse_decimal_field(command + 2, command_length - 3, MAX_CAT_FREQUENCY_HZ, frequency_hz)) {
             settings_.channel.frequency = frequency_hz;
             settings_changed_ = true;
         } else {
@@ -285,11 +285,11 @@ class CatCommandContext {
         receiver_.access(false);
         const float power_dbm = status_.signal_strength_dBm;
         receiver_.release();
-        constexpr float minimum_dbm = -127.0f;
-        constexpr float dbm_range = 114.0f;
-        constexpr float meter_maximum = 32.0f;
-        float power_scaled = 20.0f * ((power_dbm - minimum_dbm) / dbm_range);
-        power_scaled = std::min(meter_maximum, power_scaled);
+        constexpr float MINIMUM_DBM = -127.0f;
+        constexpr float DBM_RANGE = 114.0f;
+        constexpr float METER_MAXIMUM = 32.0f;
+        float power_scaled = 20.0f * ((power_dbm - MINIMUM_DBM) / DBM_RANGE);
+        power_scaled = std::min(METER_MAXIMUM, power_scaled);
         power_scaled = std::max(0.0f, power_scaled);
         cat_reply("SM%05X;", static_cast<uint16_t>(power_scaled));
     }
@@ -300,9 +300,9 @@ class CatCommandContext {
      * @param command_length A pontosvesszőt is tartalmazó parancshossz.
      */
     void handle_mode(const char *command, uint32_t command_length) {
-        constexpr char mode_translation[] = "551243";
+        constexpr char MODE_TRANSLATION[] = "551243";
         if (command[2] == ';') {
-            cat_reply("MD%c;", mode_translation[settings_.channel.mode]);
+            cat_reply("MD%c;", MODE_TRANSLATION[settings_.channel.mode]);
             return;
         }
         if (command_length != 4) {
@@ -341,9 +341,9 @@ class CatCommandContext {
      * @param command A nullával lezárt CAT-parancs.
      */
     void handle_if_query(const char *command) {
-        constexpr char mode_translation[] = "551243";
+        constexpr char MODE_TRANSLATION[] = "551243";
         if (command[2] == ';') {
-            cat_reply("IF%011lu     +0000000000%c%c00000 ;", settings_.channel.frequency, mode_translation[settings_.channel.mode], cat_vfo_receive);
+            cat_reply("IF%011lu     +0000000000%c%c00000 ;", settings_.channel.frequency, MODE_TRANSLATION[settings_.channel.mode], cat_vfo_receive);
         } else {
             cat_reply("?;");
         }
@@ -371,19 +371,19 @@ class CatCommandContext {
      * @param command_length A pontosvesszőt is tartalmazó parancshossz.
      */
     void handle_volume(const char *command, uint32_t command_length) {
-        constexpr uint32_t volume_scale = 24;
-        constexpr uint32_t max_cat_volume = 999;
-        constexpr uint32_t max_radio_volume = 9;
+        constexpr uint32_t VOLUME_SCALE = 24;
+        constexpr uint32_t MAX_CAT_VOLUME = 999;
+        constexpr uint32_t MAX_RADIO_VOLUME = 9;
         if (command_length == 4 && command[2] == '0' && command[3] == ';') {
             cat_reply("AG%03lu;", static_cast<uint32_t>(settings_.global.volume * 24));
             return;
         }
         uint32_t volume = 0;
-        if (command_length <= 4 || command[2] != '0' || !parse_decimal_field(command + 3, command_length - 4, max_cat_volume, volume)) {
+        if (command_length <= 4 || command[2] != '0' || !parse_decimal_field(command + 3, command_length - 4, MAX_CAT_VOLUME, volume)) {
             cat_reply("?;");
             return;
         }
-        settings_.global.volume = std::min(volume / volume_scale, max_radio_volume);
+        settings_.global.volume = std::min(volume / VOLUME_SCALE, MAX_RADIO_VOLUME);
         settings_changed_ = true;
     }
 
@@ -409,8 +409,8 @@ class CatCommandContext {
      * @param command_length A pontosvesszőt is tartalmazó parancshossz.
      */
     void handle_memory_upload(const char *command, uint32_t command_length) {
-        constexpr uint32_t zup_length = 135;
-        if (command_length != zup_length || command[134] != ';') {
+        constexpr uint32_t ZUP_LENGTH = 135;
+        if (command_length != ZUP_LENGTH || command[134] != ';') {
             cat_reply("?;");
             return;
         }
@@ -476,7 +476,7 @@ void process_cat_control(rx_settings &settings_to_apply, rx_status &status, rx &
 
     input_buffer.receive();
 
-    char command[cat_command_capacity];
+    char command[CAT_COMMAND_CAPACITY];
     uint32_t command_length = 0;
     if (!input_buffer.take_command(command, command_length)) {
         return;

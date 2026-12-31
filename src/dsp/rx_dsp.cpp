@@ -15,17 +15,17 @@
 static const int16_t deemph_taps[2][3] = {{14430, 14430, -3909}, {10571, 10571, -11626}};
 
 namespace {
-constexpr uint32_t iq_test_sample_rate_hz = adc_sample_rate / cic_decimation_rate;
-constexpr uint32_t iq_test_carrier_hz = 1500;
-constexpr uint32_t iq_test_modulation_hz = 1000;
-constexpr uint32_t iq_test_carrier_increment = (uint64_t{1} << 32) * iq_test_carrier_hz / iq_test_sample_rate_hz;
-constexpr uint32_t iq_test_modulation_increment = (uint64_t{1} << 32) * iq_test_modulation_hz / iq_test_sample_rate_hz;
-constexpr uint8_t iq_test_phase_shift = 21; // A 32 bites fázisból a 2048 elemű szinusztábla indexe.
-constexpr uint16_t iq_test_table_mask = 2047;
-constexpr uint16_t iq_test_quarter_period = 512;
-constexpr int32_t iq_test_amplitude = 12288;
-constexpr int32_t iq_test_modulation_divisor = 8;
-constexpr int32_t iq_test_sine_scale = 32768;
+constexpr uint32_t IQ_TEST_SAMPLE_RATE_HZ = adc_sample_rate / cic_decimation_rate;
+constexpr uint32_t IQ_TEST_CARRIER_HZ = 1500;
+constexpr uint32_t IQ_TEST_MODULATION_HZ = 1000;
+constexpr uint32_t IQ_TEST_CARRIER_INCREMENT = (uint64_t{1} << 32) * IQ_TEST_CARRIER_HZ / IQ_TEST_SAMPLE_RATE_HZ;
+constexpr uint32_t IQ_TEST_MODULATION_INCREMENT = (uint64_t{1} << 32) * IQ_TEST_MODULATION_HZ / IQ_TEST_SAMPLE_RATE_HZ;
+constexpr uint8_t IQ_TEST_PHASE_SHIFT = 21; // A 32 bites fázisból a 2048 elemű szinusztábla indexe.
+constexpr uint16_t IQ_TEST_TABLE_MASK = 2047;
+constexpr uint16_t IQ_TEST_QUARTER_PERIOD = 512;
+constexpr int32_t IQ_TEST_AMPLITUDE = 12288;
+constexpr int32_t IQ_TEST_MODULATION_DIVISOR = 8;
+constexpr int32_t IQ_TEST_SINE_SCALE = 32768;
 } // namespace
 
 /** Alkalmazza a deemphasis szűrőt a bemeneti mintára.
@@ -282,13 +282,13 @@ uint16_t __not_in_flash_func(rx_dsp::process_block)(uint16_t samples[], int16_t 
 
             if (iq_test_enabled) {
                 // A tesztjel a decimátor utáni alapsávba kerül, a tényleges LO-tól függetlenül.
-                const uint16_t carrier_index = iq_test_carrier_phase >> iq_test_phase_shift;
-                const uint16_t modulation_index = iq_test_modulation_phase >> iq_test_phase_shift;
-                const int32_t amplitude = iq_test_amplitude + sin_table[modulation_index] / iq_test_modulation_divisor;
-                i = amplitude * sin_table[(carrier_index + iq_test_quarter_period) & iq_test_table_mask] / iq_test_sine_scale;
-                q = amplitude * sin_table[carrier_index] / iq_test_sine_scale;
-                iq_test_carrier_phase += iq_test_carrier_increment;
-                iq_test_modulation_phase += iq_test_modulation_increment;
+                const uint16_t carrier_index = iq_test_carrier_phase >> IQ_TEST_PHASE_SHIFT;
+                const uint16_t modulation_index = iq_test_modulation_phase >> IQ_TEST_PHASE_SHIFT;
+                const int32_t amplitude = IQ_TEST_AMPLITUDE + sin_table[modulation_index] / IQ_TEST_MODULATION_DIVISOR;
+                i = amplitude * sin_table[(carrier_index + IQ_TEST_QUARTER_PERIOD) & IQ_TEST_TABLE_MASK] / IQ_TEST_SINE_SCALE;
+                q = amplitude * sin_table[carrier_index] / IQ_TEST_SINE_SCALE;
+                iq_test_carrier_phase += IQ_TEST_CARRIER_INCREMENT;
+                iq_test_modulation_phase += IQ_TEST_MODULATION_INCREMENT;
             }
 
             iq_imbalance_correction(i, q);

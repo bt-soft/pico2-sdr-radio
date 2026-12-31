@@ -20,10 +20,10 @@
 #include "utils.h"
 
 namespace {
-constexpr uint32_t si5351_crystal_hz = 25000000;
-constexpr uint8_t si5351_drive_8ma = 3;
-constexpr uint8_t si5351_load_10pf = 3;
-constexpr uint32_t si5351_retry_us = 1000000;
+constexpr uint32_t SI5351_CRYSTAL_HZ = 25000000;
+constexpr uint8_t SI5351_DRIVE_8MA = 3;
+constexpr uint8_t SI5351_LOAD_10PF = 3;
+constexpr uint32_t SI5351_RETRY_US = 1000000;
 } // namespace
 
 // Az USB felé továbbítandó hang- vagy I/Q minták körpuffere.
@@ -89,16 +89,16 @@ void rx::tune() {
             static uint32_t last_attempt_us = 0;
             static bool attempted = false;
             const uint32_t now = time_us_32();
-            if (attempted && now - last_attempt_us < si5351_retry_us) {
+            if (attempted && now - last_attempt_us < SI5351_RETRY_US) {
                 sem_release(&settings_semaphore);
                 return;
             }
             attempted = true;
             last_attempt_us = now;
-            external_nco_good = external_nco.initialise(i2c0, PIN_DISPLAY_SDA, PIN_DISPLAY_SCL, I2C_ADDRESS_SI5351, si5351_crystal_hz);
+            external_nco_good = external_nco.initialise(i2c0, PIN_DISPLAY_SDA, PIN_DISPLAY_SCL, I2C_ADDRESS_SI5351, SI5351_CRYSTAL_HZ);
             if (external_nco_good) {
-                external_nco.set_drive(si5351_drive_8ma);
-                external_nco.crystal_load(si5351_load_10pf);
+                external_nco.set_drive(SI5351_DRIVE_8MA);
+                external_nco.crystal_load(SI5351_LOAD_10PF);
                 external_nco_good = external_nco.healthy();
             }
             if (!external_nco_good) {

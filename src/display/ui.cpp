@@ -14,11 +14,11 @@
 #include "ui.h"
 
 namespace {
-constexpr uint8_t encoder_high_resolution_transitions = 2; // Nagy felbontás: két fázisátmenet egy lépés.
-constexpr uint8_t encoder_low_resolution_transitions = 4;  // Kis felbontás: négy fázisátmenet egy lépés.
-constexpr int32_t mode_count = 6;
-constexpr int32_t squelch_threshold_count = 13;
-constexpr int32_t volume_count = 10;
+constexpr uint8_t ENCODER_HIGH_RESOLUTION_TRANSITIONS = 2; // Nagy felbontás: két fázisátmenet egy lépés.
+constexpr uint8_t ENCODER_LOW_RESOLUTION_TRANSITIONS = 4;  // Kis felbontás: négy fázisátmenet egy lépés.
+constexpr int32_t MODE_COUNT = 6;
+constexpr int32_t SQUELCH_THRESHOLD_COUNT = 13;
+constexpr int32_t VOLUME_COUNT = 10;
 } // namespace
 
 /**
@@ -41,7 +41,7 @@ static uint8_t wrap_setting(uint8_t value, int32_t change, int32_t count) {
  * @return Az előjeles jeladóváltozás.
  */
 int32_t ui::get_encoder_change() {
-    const uint8_t transitions = settings.global.encoder_resolution ? encoder_high_resolution_transitions : encoder_low_resolution_transitions;
+    const uint8_t transitions = settings.global.encoder_resolution ? ENCODER_HIGH_RESOLUTION_TRANSITIONS : ENCODER_LOW_RESOLUTION_TRANSITIONS;
     if (!main_encoder.setStepsPerNotch(transitions)) {
         panic("Érvénytelen enkóderfelbontás");
     }
@@ -164,11 +164,11 @@ void ui::do_ui() {
 
             if (encoder_button.is_held()) {
                 if (menu_button.is_held()) {
-                    settings.channel.mode = wrap_setting(settings.channel.mode, encoder_change, mode_count);
+                    settings.channel.mode = wrap_setting(settings.channel.mode, encoder_change, MODE_COUNT);
                 } else if (back_button.is_held()) {
-                    settings.global.squelch_threshold = wrap_setting(settings.global.squelch_threshold, encoder_change, squelch_threshold_count);
+                    settings.global.squelch_threshold = wrap_setting(settings.global.squelch_threshold, encoder_change, SQUELCH_THRESHOLD_COUNT);
                 } else {
-                    settings.global.volume = wrap_setting(settings.global.volume, encoder_change, volume_count);
+                    settings.global.volume = wrap_setting(settings.global.volume, encoder_change, VOLUME_COUNT);
                 }
                 update_settings = true;
             } else {
@@ -293,15 +293,15 @@ void ui::do_ui() {
     receiver.release();
     bool overlay_changed = false;
     if (iq_test_enabled && ui_state == idle) {
-        constexpr uint8_t test_label_x = 83;
-        constexpr uint8_t test_label_width = 45;
-        constexpr uint8_t test_label_height = 10;
-        constexpr uint8_t test_label_baseline = 8;
+        constexpr uint8_t TEST_LABEL_X = 83;
+        constexpr uint8_t TEST_LABEL_WIDTH = 45;
+        constexpr uint8_t TEST_LABEL_HEIGHT = 10;
+        constexpr uint8_t TEST_LABEL_BASELINE = 8;
         u8g2_SetDrawColor(&u8g2, 0);
-        u8g2_DrawBox(&u8g2, test_label_x, 0, test_label_width, test_label_height);
+        u8g2_DrawBox(&u8g2, TEST_LABEL_X, 0, TEST_LABEL_WIDTH, TEST_LABEL_HEIGHT);
         u8g2_SetDrawColor(&u8g2, 1);
         u8g2_SetFont(&u8g2, u8g2_font_6x10_tf);
-        u8g2_DrawStr(&u8g2, test_label_x, test_label_baseline, "IQ TEST");
+        u8g2_DrawStr(&u8g2, TEST_LABEL_X, TEST_LABEL_BASELINE, "IQ TEST");
         overlay_changed = true;
     }
     if ((lo_out_of_range || lo_i2c_error) && ui_state != sleep) {

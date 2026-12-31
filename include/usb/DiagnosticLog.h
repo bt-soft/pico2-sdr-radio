@@ -78,14 +78,14 @@ class DiagnosticLog {
     DiagnosticLog(const DiagnosticLog &) = delete;            // Másolat tiltva a singleton mintához.
     DiagnosticLog &operator=(const DiagnosticLog &) = delete; // Hozzárendelés tiltva a singleton mintához.
 
-    static constexpr uint8_t cdc_interface = 1;     // A használt CDC interfész azonosítója.
-    static constexpr size_t transfer_capacity = 64; // Az USB átviteli puffer kapacitása bájtban.
+    static constexpr uint8_t CDC_INTERFACE = 1;     // A használt CDC interfész azonosítója.
+    static constexpr size_t TRANSFER_CAPACITY = 64; // Az USB átviteli puffer kapacitása bájtban.
 
     critical_section_t lock_{};              // A pufferhez való hozzáférés szinkronizálására.
     DiagnosticLogBuffer buffer_{};           // A tényleges naplópuffer.
     std::atomic<bool> ready_{false};         // Jelzi, hogy a naplózó készen áll-e.
     std::atomic<uint32_t> early_dropped_{0}; // Az előzetesen elveszett bájtok száma.
-    char transfer_[transfer_capacity]{};     // Az aktuális USB átviteli puffer.
+    char transfer_[TRANSFER_CAPACITY]{};     // Az aktuális USB átviteli puffer.
     size_t transfer_length_ = 0;             // Az átviteli pufferben lévő adatok hossza.
     size_t transfer_sent_ = 0;               // Az átviteli pufferből már elküldött bájtok száma.
 };

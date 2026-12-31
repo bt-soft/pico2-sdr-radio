@@ -38,9 +38,9 @@ constexpr bool parse_decimal_field(const char *text, size_t length, uint32_t max
  * @return Igaz, ha a mező nem üres és kizárólag hexadecimális számjegyekből áll.
  */
 constexpr bool parse_hex_field(const char *text, size_t length, uint32_t &value) {
-    constexpr size_t max_hex_digits = sizeof(uint32_t) * 2;
-    constexpr unsigned bits_per_hex_digit = 4;
-    if (length == 0 || length > max_hex_digits) {
+    constexpr size_t MAX_HEX_DIGITS = sizeof(uint32_t) * 2;
+    constexpr unsigned BITS_PER_HEX_DIGIT = 4;
+    if (length == 0 || length > MAX_HEX_DIGITS) {
         return false;
     }
     uint32_t parsed = 0;
@@ -56,7 +56,7 @@ constexpr bool parse_hex_field(const char *text, size_t length, uint32_t &value)
         } else {
             return false;
         }
-        parsed = (parsed << bits_per_hex_digit) | digit;
+        parsed = (parsed << BITS_PER_HEX_DIGIT) | digit;
     }
     value = parsed;
     return true;

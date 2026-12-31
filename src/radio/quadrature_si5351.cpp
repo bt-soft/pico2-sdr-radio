@@ -321,8 +321,8 @@ double quad_si5351::set_frequency_hz_low(uint32_t frequency_Hz) {
     // lehetővé teszi a két kimenet közötti félperiódusnyi fáziseltolást.
     uint32_t divider = 2 * ((600000000 + (2 * frequency_Hz)) / (2 * frequency_Hz));
     uint32_t rdiv = 1;
-    if (divider > si5351_max_multisynth_divider) {
-        rdiv = si5351_low_frequency_rdiv;
+    if (divider > SI5351_MAX_MULTISYNTH_DIVIDER) {
+        rdiv = SI5351_LOW_FREQUENCY_RDIV;
     }
     const uint32_t total_divider = si5351_low_total_divider(divider);
     divider = total_divider / rdiv;

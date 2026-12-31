@@ -13,7 +13,7 @@
  */
 class DiagnosticLogBuffer {
   public:
-    static constexpr size_t capacity = 1024;
+    static constexpr size_t CAPACITY = 1024;
 
     /**
      * A szabad hely erejéig hozzáfűzi az adatokat a pufferhez.
@@ -23,8 +23,8 @@ class DiagnosticLogBuffer {
      */
     constexpr size_t push(const char *data, size_t length) {
         size_t accepted = 0;
-        while (accepted < length && size_ < capacity) {
-            data_[(head_ + size_) % capacity] = data[accepted++];
+        while (accepted < length && size_ < CAPACITY) {
+            data_[(head_ + size_) % CAPACITY] = data[accepted++];
             ++size_;
         }
         addDropped(length - accepted);
@@ -41,7 +41,7 @@ class DiagnosticLogBuffer {
         size_t count = 0;
         while (count < maximum && size_ > 0) {
             destination[count++] = data_[head_];
-            head_ = (head_ + 1) % capacity;
+            head_ = (head_ + 1) % CAPACITY;
             --size_;
         }
         return count;
@@ -67,7 +67,7 @@ class DiagnosticLogBuffer {
     }
 
   private:
-    char data_[capacity]{}; // A puffer tárolója.
+    char data_[CAPACITY]{}; // A puffer tárolója.
     size_t head_ = 0;       // A puffer fejének indexe.
     size_t size_ = 0;       // A pufferben jelenleg tárolt bájtok száma.
     uint32_t dropped_ = 0;  // A telítődő hibaszámláló az elveszett bájtok számára.
