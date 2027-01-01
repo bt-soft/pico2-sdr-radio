@@ -5,4 +5,10 @@
 .vscode/ipch
 old_code
 */**/*-backups
-test
+test/*
+!test/rotary_encoder.cpp
+!test/iq_balance.cpp
+!test/support/
+test/support/*
+!test/support/rotary/
+*/**/*.lck

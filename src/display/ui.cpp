@@ -124,6 +124,8 @@ void ui::do_ui() {
     enum e_ui_state { SPLASH, IDLE, MENU, RECALL, SLEEP, MEMORY_SCANNER, FREQUENCY_SCANNER };
     static e_ui_state ui_state = SPLASH;
 
+    main_encoder.setAccelerationEnabled(ui_state == IDLE && !encoder_button.is_held() && settings.global.encoder_acceleration);
+
     bool update_settings = false;
     static bool view_changed = false;
 
@@ -165,6 +167,7 @@ void ui::do_ui() {
         }
 
         // A rotary-val frekvencia vagy gombkombinációval beállítás módosítható.
+        main_encoder.setAccelerationEnabled(ui_state == IDLE && !encoder_button.is_held() && settings.global.encoder_acceleration);
         int32_t encoder_change = get_encoder_change();
         if (encoder_change != 0) {
             display_time = time_us_32();
@@ -180,13 +183,13 @@ void ui::do_ui() {
                 update_settings = true;
             } else {
                 // A nyomva tartott gombok választják ki a hangolási sebességet.
-                int64_t change_hz = static_cast<int64_t>(encoder_change) * step_sizes[settings.channel.step];
+                int64_t change_hz = static_cast<int64_t>(encoder_change) * STEP_SIZES[settings.channel.step];
                 if (menu_button.is_held() && back_button.is_held()) {
                     change_hz *= 100;
                 } else if (menu_button.is_held()) {
                     change_hz *= 10;
                 } else if (back_button.is_held()) {
-                    change_hz = static_cast<int64_t>(encoder_change) * (step_sizes[settings.channel.step] / 10);
+                    change_hz = static_cast<int64_t>(encoder_change) * (STEP_SIZES[settings.channel.step] / 10);
                 }
 
                 // Sávhatár elérésekor a másik határon folytatódik a hangolás.
@@ -457,11 +460,11 @@ void ui::service_encoder() { main_encoder.service(); }
  */
 ui::ui(rx_settings &settings_to_apply, rx_status &status, rx &receiver, uint8_t *spectrum, uint8_t *audio, uint8_t &dB10, uint8_t &zoom,
        waterfall &waterfall_inst)
-    : settings(default_settings), main_encoder(PIN_AB, PIN_B), menu_button(PIN_MENU), back_button(PIN_BACK), encoder_button(PIN_ENCODER_PUSH),
+    : settings(DEFAULT_SETTINGS), main_encoder(PIN_AB, PIN_B), menu_button(PIN_MENU), back_button(PIN_BACK), encoder_button(PIN_ENCODER_PUSH),
       settings_to_apply(settings_to_apply), status(status), receiver(receiver), spectrum(spectrum), audio(audio), dB10(dB10), zoom(zoom),
       waterfall_inst(waterfall_inst) {
 
-    // A rotary enkóder gyorsítását letiltjuk.
+    // A gyorsítás csak a hangolási állapotban engedélyezhető.
     main_encoder.setAccelerationEnabled(false);
 
     // Inicializáljuk az OLED kijelzőt I2C-n keresztül.

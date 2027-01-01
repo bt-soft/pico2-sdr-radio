@@ -1,4 +1,6 @@
-/** @file rx_dsp.cpp
+/**
+ * @file rx_dsp.cpp
+ * @brief Az I/Q jel digitális szűrése, demodulálása és hangfeldolgozása.
  * Az I/Q jel digitális szűrése, demodulálása és hangfeldolgozása.
  */
 
@@ -11,6 +13,7 @@
 
 #include "cic_corrections.h"
 #include "fft_filter.h"
+#include "iq_balance.h"
 #include "iq_test_signal.h"
 #include "rx_definitions.h"
 #include "rx_dsp.h"
@@ -22,7 +25,9 @@ static const int16_t deemph_taps[2][3] = {{14430, 14430, -3909}, {10571, 10571, 
 namespace {
 constexpr int32_t Q15_ROUNDING_BIAS = 1 << 14; ///< A Q15-visszaskálázás fél-LSB-es kerekítési korrekciója.
 
-/** Egy komplex szorzás két, még visszaskálázás előtti akkumulátora. */
+/**
+ * Egy komplex szorzás két, még visszaskálázás előtti akkumulátora.
+ */
 struct s_iq_multiply_accumulator {
     int32_t i; ///< A valós komponens 32 bites, visszaskálázás előtti értéke.
     int32_t q; ///< A képzetes komponens 32 bites, visszaskálázás előtti értéke.
@@ -58,7 +63,9 @@ static inline s_iq_multiply_accumulator multiply_iq_accumulate(int16_t i, int16_
 }
 } // namespace
 
-/** Alkalmazza a deemphasis szűrőt a bemeneti mintára.
+/**
+ * Alkalmazza a deemphasis szűrőt a bemeneti mintára.
+ *
  * @param x A bemeneti minta.
  * @return A szűrt minta.
  */
@@ -88,11 +95,15 @@ int16_t __not_in_flash_func(rx_dsp::apply_deemphasis)(int16_t x) {
     return y;
 }
 
-/** Alkalmazza a magas hangszínszűrőt a bemeneti mintára.
+/**
+ * Alkalmazza a magas hangszínszűrőt a bemeneti mintára.
+ *
  * @param x A bemeneti minta.
  * @return A szűrt minta.
  */
 int16_t __not_in_flash_func(rx_dsp::apply_treble)(int16_t x) {
+
+    // Magas hangszínszűrő koefficiensek (treble filter taps)
     static const int32_t treble_taps[4][2][3] = {{{26363, -36747, 14207}, {16383, -19828, 7267}},
                                                  {{42359, -62303, 24741}, {16383, -18062, 6476}},
                                                  {{67860, -104422, 42534}, {16383, -16114, 5703}},
@@ -130,11 +141,15 @@ int16_t __not_in_flash_func(rx_dsp::apply_treble)(int16_t x) {
     return y << 1;
 }
 
-/** Alkalmazza a mély hangszínszűrőt a bemeneti mintára.
+/**
+ * Alkalmazza a mély hangszínszűrőt a bemeneti mintára.
+ *
  * @param x A bemeneti minta.
  * @return A szűrt minta.
  */
 int16_t __not_in_flash_func(rx_dsp::apply_bass)(int16_t x) {
+
+    // Mély hangszínszűrő koefficiensek (bass filter taps)
     static const int32_t bass_taps[4][2][3] = {{{16808, -30178, 13691}, {16383, -30248, 14045}},
                                                {{17253, -30437, 13616}, {16383, -30584, 14338}},
                                                {{17728, -30637, 13490}, {16383, -30876, 14596}},
@@ -171,7 +186,9 @@ int16_t __not_in_flash_func(rx_dsp::apply_bass)(int16_t x) {
     y1 = y;
     return y << 1;
 }
-/** Alkalmazza az impulzus blankert a bemeneti I/Q mintára.
+/**
+ * Alkalmazza az impulzus blankert a bemeneti I/Q mintára.
+ *
  * @param i Az I komponens referenciája.
  * @param q A Q komponens referenciája.
  * @param mag Az I/Q minta magnitúdója.
@@ -203,27 +220,9 @@ void __not_in_flash_func(rx_dsp::apply_impulse_blanker)(int16_t &i, int16_t &q, 
     }
 }
 
-/** Számítja az egész szám négyzetgyökét.
- * @param n A bemeneti szám.
- * @return A négyzetgyök.
- */
-static uint32_t __not_in_flash_func(intsqrt)(const uint32_t n) {
-    uint8_t shift = 32u;
-    shift += shift & 1; // round up to next multiple of 2
-
-    uint32_t result = 0;
-
-    do {
-        shift -= 2;
-        result <<= 1;                             // Előkészíti az eredmény következő bitjét.
-        result |= 1;                              // Az új bitet elsőként 1-re becsüli.
-        result ^= result * result > (n >> shift); // revert if guess too high
-    } while (shift != 0);
-
-    return result;
-}
-
-/** Alkalmazza az I/Q egyensúly korrekciót a bemeneti mintára.
+/**
+ * Alkalmazza az I/Q egyensúly korrekciót a bemeneti mintára.
+ *
  * @param i Az I komponens referenciája.
  * @param q A Q komponens referenciája.
  */
@@ -239,7 +238,7 @@ void inline rx_dsp::iq_imbalance_correction(int16_t &i, int16_t &q) {
         theta3 += ((q < 0) ? -q : q);
 
         static int32_t c1 = 0;
-        static int32_t c2 = 0;
+        static int32_t c2 = iq_balance::Q15_ONE;
         if (++index == 512) {
             static int64_t theta1_filtered = 0;
             static int64_t theta2_filtered = 0;
@@ -248,15 +247,8 @@ void inline rx_dsp::iq_imbalance_correction(int16_t &i, int16_t &q) {
             theta2_filtered = theta2_filtered - (theta2_filtered >> 5) + (theta2 >> 5);
             theta3_filtered = theta3_filtered - (theta3_filtered >> 5) + (theta3 >> 5);
 
-            // A négyzeteket 32 biten kezelhető tartományban tartja.
-            // Feltételezi, hogy az I és Q minták az int16_t teljes tartományát kihasználják.
-            // Az 512 minta összegzése 9 bit növekményt ad; a négyzetképzés után 18 bitet eltávolít.
-            const int64_t theta1_squared = (theta1_filtered * theta1_filtered) >> 18;
-            const int64_t theta2_squared = (theta2_filtered * theta2_filtered) >> 18;
-            const int64_t theta3_squared = (theta3_filtered * theta3_filtered) >> 18;
-
-            c1 = (theta1_filtered << 15) / theta2_filtered;
-            c2 = intsqrt(((theta3_squared - theta1_squared) << 30) / theta2_squared);
+            // Hiányzó jel vagy érvénytelen becslés mellett megőrzi az előző együtthatókat.
+            iq_balance::update_coefficients(theta1_filtered, theta2_filtered, theta3_filtered, c1, c2);
 
             theta1 = 0;
             theta2 = 0;
@@ -264,12 +256,16 @@ void inline rx_dsp::iq_imbalance_correction(int16_t &i, int16_t &q) {
             index = 0;
         }
 
-        q += ((int32_t)i * c1) >> 15;
-        i = ((int32_t)i * c2) >> 15;
+        const int32_t corrected_q = static_cast<int32_t>(q) + ((static_cast<int32_t>(i) * c1) >> 15);
+        const int32_t corrected_i = (static_cast<int32_t>(i) * c2) >> 15;
+        q = iq_balance::saturate_sample(corrected_q);
+        i = iq_balance::saturate_sample(corrected_i);
     }
 }
 
-/** Feldolgoz egy ADC blokkot, és előállítja a decimált I/Q mintákat.
+/**
+ * Feldolgoz egy ADC blokkot, és előállítja a decimált I/Q mintákat.
+ *
  * @param samples Az ADC minták tömbje.
  * @param audio_samples Az audio minták tömbje.
  * @param iq_samples Az I/Q minták gyűrűs puffere.
@@ -413,7 +409,10 @@ uint16_t __not_in_flash_func(rx_dsp::process_block)(uint16_t samples[], int16_t 
     return adc_block_size / decimation_rate;
 }
 
-/** Elvégzi a frekvenciaeltolást az I/Q mintán.
+/**
+ * Elvégzi a frekvenciaeltolást az I/Q mintán.
+ *
+ * A frekvenciaeltolás a globális `phase` és `frequency` változókat használja.
  * @param i Az I komponens referenciája.
  * @param q A Q komponens referenciája.
  * @note A frekvenciaeltolás a globális `phase` és `frequency` változókat használja.
@@ -434,7 +433,9 @@ void __not_in_flash_func(rx_dsp::frequency_shift)(int16_t &i, int16_t &q) {
     q = q_shifted;
 }
 
-/** Elvégzi a decimálást az I/Q mintán.
+/**
+ * Elvégzi a decimálást az I/Q mintán.
+ *
  * @param i Az I komponens referenciája.
  * @param q A Q komponens referenciája.
  * @return Igaz, ha a minta átment a decimáláson, hamis egyébként.
@@ -503,7 +504,9 @@ bool __not_in_flash_func(rx_dsp::decimate)(int16_t &i, int16_t &q) {
 #define AMSYNC_FILT_BITS (15)
 #define AMSYNC_FILT_ONE (32767)
 
-/**Lehetővé teszi az érték konvertálását az AMSYNC_PI tartományban.
+/**
+ * Lehetővé teszi az érték konvertálását az AMSYNC_PI tartományban.
+ *
  * @param x A konvertálandó érték.
  * @return A konvertált érték az AMSYNC_PI tartományban.
  */
@@ -516,12 +519,16 @@ inline int32_t wrap(int32_t x) {
     return x;
 }
 
-/** Visszaállítja az AMSYNC szinkronizáció állapotát.
+/**
+ * Visszaállítja az AMSYNC szinkronizáció állapotát.
+ *
  * @note Ezt a függvényt akkor kell meghívni, ha új szinkronizációt szeretnénk kezdeni.
  */
 void rx_dsp::amsync_reset(void) { amsync = {0}; }
 
-/** Demodulálja az I/Q mintát a megadott módban.
+/**
+ * Demodulálja az I/Q mintát a megadott módban.
+ *
  * @param i Az I komponens.
  * @param q A Q komponens.
  * @param magnitude Az I/Q minta magnitúdója.
@@ -541,6 +548,7 @@ int16_t __not_in_flash_func(rx_dsp::demodulate)(int16_t i, int16_t q, uint16_t m
         audio_dc = amplitude + (audio_dc - (audio_dc >> 5));
         // subtract DC component
         return amplitude - (audio_dc >> 5);
+
     } else if (mode == AMSYNC) {
         size_t idx = (amsync.phase_locked / AMSYNC_PHI_SCALE);
 
@@ -581,12 +589,15 @@ int16_t __not_in_flash_func(rx_dsp::demodulate)(int16_t i, int16_t q, uint16_t m
         audio_dc = synced_i + (audio_dc - (audio_dc >> 5));
         // subtract DC component
         return synced_i - (audio_dc >> 5);
+
     } else if (mode == FM) {
         return frequency;
+
     } else if (mode == LSB || mode == USB) {
         return i;
-    } else // A fennmaradó támogatott eset a CW mód.
-    {
+
+    } else {
+        // A fennmaradó támogatott eset a CW mód.
         cw_sidetone_phase += cw_sidetone_frequency_Hz * 2048 * decimation_rate / adc_sample_rate;
         const int16_t rotation_i = sin_table[(cw_sidetone_phase + 512u) & 0x7ffu];
         const int16_t rotation_q = -sin_table[cw_sidetone_phase & 0x7ffu];
@@ -594,7 +605,9 @@ int16_t __not_in_flash_func(rx_dsp::demodulate)(int16_t i, int16_t q, uint16_t m
         return sidetone.i >> 15;
     }
 }
-/** Alkalmazza a squelch-ot az audio mintára.
+/**
+ * Alkalmazza a squelch-ot az audio mintára.
+ *
  * @param audio A bemeneti audio minta.
  * @param signal_amplitude A jel amplitúdója.
  * @return A squelch-olt audio minta.
@@ -610,7 +623,9 @@ int16_t __not_in_flash_func(rx_dsp::squelch)(int16_t audio, int32_t signal_ampli
         return 0;
     }
 }
-/** Alkalmazza az automatikus erősítésvezérlést az audio mintára.
+/**
+ * Alkalmazza az automatikus erősítésvezérlést az audio mintára.
+ *
  * @param audio_in A bemeneti audio minta.
  * @return Az AGC-vel feldolgozott audio minta.
  */
@@ -682,7 +697,9 @@ int16_t __not_in_flash_func(rx_dsp::automatic_gain_control)(int16_t audio_in) {
 
     return audio;
 }
-/** Konstruktor az rx_dsp osztályhoz.
+/**
+ *  Konstruktor az rx_dsp osztályhoz.
+ *
  * Inicializálja az alapértelmezett állapotokat, frekvenciatáblákat és szinkronizációs mechanizmusokat.
  */
 rx_dsp::rx_dsp() {
@@ -725,17 +742,23 @@ rx_dsp::rx_dsp() {
     delayi3 = 0;
     delayq3 = 0;
 }
-/** Beállítja az automatikus notch szűrő állapotát.
+/**
+ * Beállítja az automatikus notch szűrő állapotát.
+ *
  * @param enable_auto_notch Igaz, ha engedélyezni kell az automatikus notch szűrőt, hamis egyébként.
  */
 void rx_dsp::set_auto_notch(bool enable_auto_notch) { filter_control.enable_auto_notch = enable_auto_notch; }
 
-/** Beállítja a spektrum simítás mértékét.
+/**
+ * Beállítja a spektrum simítás mértékét.
+ *
  * @param spectrum_smoothing A spektrum simítás mértéke.
  */
 void rx_dsp::set_spectrum_smoothing(uint8_t spectrum_smoothing) { filter_control.spectrum_smoothing = spectrum_smoothing; }
 
-/** Beállítja a zajcsökkentés paramétereit.
+/**
+ * Beállítja a zajcsökkentés paramétereit.
+ *
  * @param enable_noise_reduction Igaz, ha engedélyezni kell a zajcsökkentést, hamis egyébként.
  * @param noise_smoothing A zaj simításának mértéke.
  * @param noise_threshold A zajküszöb értéke.
@@ -746,12 +769,16 @@ void rx_dsp::set_noise_reduction(bool enable_noise_reduction, int8_t noise_smoot
     filter_control.noise_threshold = noise_threshold;
 }
 
-/** Beállítja a de-emfázis értékét.
+/**
+ * Beállítja a de-emfázis értékét.
+ *
  * @param deemph A de-emfázis értéke.
  */
 void rx_dsp::set_deemphasis(uint8_t deemph) { deemphasis = deemph; }
 
-/** Beállítja a magas hangszín értékét.
+/**
+ * Beállítja a magas hangszín értékét.
+ *
  * @param tr A magas hangszín értéke (0-4).
  */
 void rx_dsp::set_treble(uint8_t tr) {
@@ -761,7 +788,9 @@ void rx_dsp::set_treble(uint8_t tr) {
     treble = tr;
 }
 
-/** Beállítja a mély hangszín értékét.
+/**
+ * Beállítja a mély hangszín értékét.
+ *
  * @param bs A mély hangszín értéke (0-4).
  */
 void rx_dsp::set_bass(uint8_t bs) {
@@ -771,7 +800,9 @@ void rx_dsp::set_bass(uint8_t bs) {
     bass = bs;
 }
 
-/** Beállítja az impulzus küszöb értékét.
+/**
+ * Beállítja az impulzus küszöb értékét.
+ *
  * @param it Az impulzus küszöb értéke (0-6).
  */
 void rx_dsp::set_impulse_threshold(uint8_t it) {
@@ -781,11 +812,14 @@ void rx_dsp::set_impulse_threshold(uint8_t it) {
     impulse_threshold = it;
 }
 
-/** Beállítja az automatikus erősítésvezérlés (AGC) paramétereit.
+/**
+ * Beállítja az automatikus erősítésvezérlés (AGC) paramétereit.
+ *
  * @param agc_control Az AGC módja (0: gyors, 1: közepes, 2: lassú, 3: hosszú, egyéb: manuális).
  * @param agc_gain Az AGC erősítésének értéke.
  */
 void rx_dsp::set_agc_control(uint8_t agc_control, uint8_t agc_gain) {
+
     // Bemeneti mintavétel: 480 kHz; a két decimálási fokozat összesen 64-szeres.
     // Az AGC időállandóinak táblázata a 15 kHz körüli feldolgozási frekvenciára készült.
     // Mód        Lefutás (s)  Tényező  Felfutás (s)  Tényező  Tartás  Időzítő
@@ -827,7 +861,10 @@ void rx_dsp::set_agc_control(uint8_t agc_control, uint8_t agc_gain) {
             break;
     }
 }
-/** Beállítja a frekvenciaeltolást.
+
+/**
+ * Beállítja a frekvenciaeltolást.
+ *
  * @param offset_frequency Az eltolt frekvencia Hertzben.
  */
 void rx_dsp::set_frequency_offset_Hz(double offset_frequency) {
@@ -836,13 +873,16 @@ void rx_dsp::set_frequency_offset_Hz(double offset_frequency) {
     filter_control.fft_bin = offset_frequency / bin_width;
     frequency = ((double)(1ull << 32) * offset_frequency) * cic_decimation_rate / (adc_sample_rate);
 }
-/** Beállítja az üzemmódot és a sávszélességet.
+
+/**
+ * Beállítja az üzemmódot és a sávszélességet.
+ *
  * @param val Az üzemmód értéke (AM, AMS, LSB, USB, NFM, CW).
  * @param bw A sávszélesség értéke (0: very narrow, 1: narrow, 2: normal, 3: wide, 4: very wide).
  */
 void rx_dsp::set_mode(uint8_t val, uint8_t bw) {
     mode = val;
-    //                           AM AMS LSB USB NFM CW
+    //                       AM AMS LSB USB NFM CW
     uint8_t start_bins[6] = {0, 0, 3, 3, 0, 0};
 
     uint8_t stop_bins[5][6] = {{19, 19, 16, 16, 31, 0},  // very narrow
@@ -856,13 +896,17 @@ void rx_dsp::set_mode(uint8_t val, uint8_t bw) {
     filter_control.start_bin = start_bins[mode];
     filter_control.stop_bin = stop_bins[bw][mode];
 }
-/** Beállítja az IQ jelek cseréjét.
+
+/**
+ * Beállítja az IQ jelek cseréjét.
+ *
  * @param val Igaz, ha cserélni kell az IQ jeleket, hamis egyébként.
  */
 void rx_dsp::set_swap_iq(uint8_t val) { swap_iq = val; }
 
 /**
  * Beállítja a belső I/Q-tesztjel használatát a DSP következő blokkjaihoz.
+ *
  * @param enabled Igaz esetén a generált I/Q-jel kerül a szűrő bemenetére.
  */
 void rx_dsp::set_iq_test_enabled(bool enabled) {
@@ -873,17 +917,23 @@ void rx_dsp::set_iq_test_enabled(bool enabled) {
     iq_test_enabled = enabled;
 }
 
-/** Beállítja az IQ korrekciót.
+/**
+ * Beállítja az IQ korrekciót.
+ *
  * @param val Igaz, ha engedélyezni kell az IQ korrekciót, hamis egyébként.
  */
 void rx_dsp::set_iq_correction(uint8_t val) { iq_correction = val; }
 
-/** Beállítja a CW oldalsáv frekvenciáját Hertzben.
+/**
+ * Beállítja a CW oldalsáv frekvenciáját Hertzben.
+ *
  * @param val A CW oldalsáv frekvenciája Hertzben.
  */
 void rx_dsp::set_cw_sidetone_Hz(uint16_t val) { cw_sidetone_frequency_Hz = val; }
 
-/** Beállítja az erősítés kalibrációját dB-ben.
+/**
+ * Beállítja az erősítés kalibrációját dB-ben.
+ *
  * @param val Az erősítés kalibrációja dB-ben.
  */
 void rx_dsp::set_gain_cal_dB(uint16_t val) {
@@ -891,7 +941,9 @@ void rx_dsp::set_gain_cal_dB(uint16_t val) {
     s9_threshold = full_scale_signal_strength * powf(10.0f, (S9 - full_scale_dBm + amplifier_gain_dB) / 20.0f);
 }
 
-/** Beállítja a zajkaput.
+/**
+ * Beállítja a zajkaput.
+ *
  * @param threshold A zajkapu küszöbértéke (0-12).
  * @param timeout A zajkapu időkorlátja (0-7).
  */
@@ -916,7 +968,10 @@ void rx_dsp::set_squelch(uint8_t threshold, uint8_t timeout) {
     squelch_threshold = thresholds[threshold];
     squelch_timeout_ms = timeouts[timeout];
 }
-/** Visszaadja a jel erősségét dBm-ben.
+
+/**
+ * Visszaadja a jel erősségét dBm-ben.
+ *
  * @return A jel erőssége dBm-ben.
  */
 int16_t rx_dsp::get_signal_strength_dBm() {
@@ -926,24 +981,33 @@ int16_t rx_dsp::get_signal_strength_dBm() {
     const float signal_strength_dBFS = 20.0 * log10f((float)signal_amplitude / full_scale_signal_strength);
     return roundf(full_scale_dBm - amplifier_gain_dB + signal_strength_dBFS);
 }
-/** Visszaadja a szűrő konfigurációját.
+
+/**
+ * Visszaadja a szűrő konfigurációját.
+ *
  * @return A szűrő konfigurációja.
  */
 s_filter_control rx_dsp::get_filter_config() { return capture_filter_control; }
 
-/** Visszaadja a frekvencia bin indexét.
+/**
+ * Visszaadja a frekvencia bin indexét.
+ *
  * @param bin A bin indexe.
  * @return A frekvencia bin indexe.
  */
 static inline int8_t freq_bin(uint8_t bin) { return bin > 127 ? bin - 256 : bin; }
 
-/** Visszaadja az FFT shiftelt bin indexet.
+/**
+ * Visszaadja az FFT shiftelt bin indexet.
+ *
  * @param bin A bin indexe.
  * @return Az FFT shiftelt bin indexe.
  */
 static inline uint8_t fft_shift(uint8_t bin) { return bin ^ 0x80; }
 
-/** Visszaadja a spektrumot.
+/**
+ * Visszaadja a spektrumot.
+ *
  * @param spectrum A spektrum tömbje (256 elem).
  * @param dB10 A 10 dB-nek megfelelő lépések száma.
  * @param zoom A zoom faktor.
@@ -999,7 +1063,9 @@ void rx_dsp::get_spectrum(uint8_t spectrum[], uint8_t &dB10, uint8_t zoom) {
     dB10 = 256 / (2 * logf(max / min));
 }
 
-/** Kiszámítja két audio jel korrelációját.
+/**
+ * Kiszámítja két audio jel korrelációját.
+ *
  * @param a Az első audio jel (128 elem).
  * @param b A második audio jel (128 elem).
  * @return A maximális korreláció eltolása.
@@ -1022,7 +1088,9 @@ static uint16_t __time_critical_func(audio_correlate)(int16_t a[128], int16_t b[
     return s_argmax;
 }
 
-/** Kiszámítja az audio capture tömböt.
+/**
+ *  Kiszámítja az audio capture tömböt.
+ *
  * @param audio A kimeneti audio tömb (128 elem).
  */
 void rx_dsp::get_audio_capture(uint8_t audio[]) {
@@ -1048,7 +1116,10 @@ void rx_dsp::get_audio_capture(uint8_t audio[]) {
         prev_audio[i] = audio_in[i];
     }
 }
-/** Visszaadja az I/Q puffer szintjét.
+
+/**
+ *  Visszaadja az I/Q puffer szintjét.
+ *
  * @return Az I/Q puffer szintje.
  */
 uint32_t rx_dsp::get_iq_buffer_level() { return queue_get_level(&data_queue); }
@@ -1056,6 +1127,7 @@ uint32_t rx_dsp::get_iq_buffer_level() { return queue_get_level(&data_queue); }
 /**
  * Megpróbálja kivenni és szétválasztani a dekódolók következő I/Q mintapárját.
  * Üres sor esetén a kimeneti változókat nem módosítja.
+ *
  * @param i A sikeres kiolvasáskor átadott I komponens.
  * @param q A sikeres kiolvasáskor átadott Q komponens.
  * @return Igaz, ha sikerült mintapárt kivenni a sorból.
@@ -1070,7 +1142,9 @@ bool rx_dsp::get_raw_data(int16_t &i, int16_t &q) {
     return true;
 }
 
-/** Visszaadja a hangolási eltérést Hz-ben.
+/**
+ *  Visszaadja a hangolási eltérést Hz-ben.
+ *
  * @return A hangolási eltérés Hz-ben.
  */
 float rx_dsp::get_tuning_offset_Hz() {

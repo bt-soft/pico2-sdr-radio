@@ -80,10 +80,14 @@ class RotaryEncoder {
     const uint8_t pinBTN;
     const bool pinsActive;
     volatile int16_t delta;
+    volatile int32_t acceleratedDelta;
+    volatile int8_t transitionRemainder;
     volatile int16_t last;
-    uint8_t steps;
-    volatile uint16_t acceleration;
-    bool accelerationEnabled;
+    volatile uint8_t steps;
+    volatile bool accelerationEnabled;
+    uint32_t lastStepTime;
+    int8_t lastStepDirection;
+    bool hasLastStep;
 #if ENC_DECODER != ENC_NORMAL
     static const int8_t table[16];
 #endif
@@ -97,6 +101,12 @@ class RotaryEncoder {
      * Tekergetés állapot lekérdezése
      */
     int16_t getValue(void);
+    /**
+     * Egy fázisátmenetet teljes lépéssé alakít, és szükség esetén gyorsítja.
+     * @param direction Az átmenet előjeles iránya.
+     * @param now Az aktuális idő milliszekundumban.
+     */
+    void recordTransition(int8_t direction, uint32_t now);
     /**
      * Gomb állapot lekérdezése
      */
@@ -126,16 +136,17 @@ class RotaryEncoder {
     bool setStepsPerNotch(uint8_t stepsPerNotch);
 
     /**
-     * Gyorsulás engedélyezése/letiltása
+     * Megszakításbiztosan engedélyezi vagy tiltja a lépések gyorsítását.
+     * Módváltáskor a korábbi sebességet elfelejti.
+     * @param enabled Igaz esetén a teljes lépéseket sebesség szerint szorozza.
      */
-    void setAccelerationEnabled(const bool &enabled) {
-        accelerationEnabled = enabled;
-        if (accelerationEnabled == false) {
-            acceleration = 0;
-        }
-    }
+    void setAccelerationEnabled(bool enabled);
 
-    const bool getAccelerationEnabled() { return accelerationEnabled; }
+    /**
+     * Lekérdezi, hogy engedélyezett-e a sebességfüggő léptetés.
+     * @return Igaz, ha a gyorsítás engedélyezett.
+     */
+    bool getAccelerationEnabled() const { return accelerationEnabled; }
 
     /**
      * Dupla kattintás engedélyezése/letiltása

@@ -76,7 +76,7 @@ bool ui::memory_store(bool &ok) {
 
     // A forgójeladóval a mentési memóriahelyek között lehet lépkedni.
     const int32_t min = 0;
-    const int32_t max = num_chans - 1;
+    const int32_t max = NUM_CHANS - 1;
     static int32_t select = 0;
     static char name[17];
 
@@ -155,7 +155,7 @@ bool ui::memory_store(bool &ok) {
 bool ui::memory_recall(bool &ok) {
     // A forgójeladóval a memóriahelyek között lehet lépkedni.
     const int32_t min = 0;
-    const int32_t max = num_chans - 1;
+    const int32_t max = NUM_CHANS - 1;
     static int32_t select = 0;
     static s_channel_settings stored_settings;
     bool load_and_update_display = false;
@@ -169,7 +169,7 @@ bool ui::memory_recall(bool &ok) {
 
         // Üres memóriahelyeket átugorva keres érvényes csatornát.
         load_and_update_display = true;
-        for (uint16_t i = 0; i < num_chans; i++) {
+        for (uint16_t i = 0; i < NUM_CHANS; i++) {
             memory_channel = get_channel(select);
             if (memory_channel.channel.frequency != 0)
                 break;
@@ -185,7 +185,7 @@ bool ui::memory_recall(bool &ok) {
         load_and_update_display = encoder_position != 0;
 
         // A forgójeladó irányába haladva átugorja az üres memóriahelyeket.
-        for (uint16_t i = 0; i < num_chans; i++) {
+        for (uint16_t i = 0; i < NUM_CHANS; i++) {
             memory_channel = get_channel(select);
             if (memory_channel.channel.frequency != 0)
                 break;
@@ -284,7 +284,7 @@ bool ui::memory_recall(bool &ok) {
  */
 bool ui::memory_scan(bool &ok) {
     const int32_t min = 0;
-    const int32_t max = num_chans - 1;
+    const int32_t max = NUM_CHANS - 1;
     static int32_t select = 0;
     static s_channel_settings stored_settings;
     bool load = false;
@@ -302,7 +302,7 @@ bool ui::memory_scan(bool &ok) {
         stored_settings = settings.channel;
 
         // Üres memóriahelyeket átugorva keres érvényes csatornát.
-        for (uint16_t i = 0; i < num_chans; i++) {
+        for (uint16_t i = 0; i < NUM_CHANS; i++) {
             if (get_channel(select).channel.frequency != 0)
                 break;
             select++;
@@ -366,7 +366,7 @@ bool ui::memory_scan(bool &ok) {
                 direction = scan_speed > 0 ? 1 : -1;
 
             // A kiválasztott irányban átugorja az üres memóriahelyeket.
-            for (uint16_t i = 0; i < num_chans; i++) {
+            for (uint16_t i = 0; i < NUM_CHANS; i++) {
                 select += direction;
                 if (select < min)
                     select = max;
@@ -576,7 +576,7 @@ bool ui::frequency_scan(bool &ok) {
                 direction = scan_speed > 0 ? 1 : -1;
 
             // A frekvenciát a beállított lépésközzel módosítja.
-            settings.channel.frequency += direction * step_sizes[settings.channel.step];
+            settings.channel.frequency += direction * STEP_SIZES[settings.channel.step];
 
             if (settings.channel.frequency > settings.channel.max_frequency)
                 settings.channel.frequency = settings.channel.min_frequency;
@@ -615,7 +615,7 @@ bool ui::frequency_scan(bool &ok) {
         display_clear();
         display_print_str("Scanner");
 
-        const char *p = steps[settings.channel.step];
+        const char *p = STEPS[settings.channel.step];
         uint16_t x_center = (display_get_x() + 120 - 24) / 2;
         display_set_xy(x_center - 6 * strlen(p) / 2, 0);
         display_print_str(p, 1);

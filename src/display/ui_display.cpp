@@ -282,8 +282,8 @@ void ui::renderpage_original(rx_status &status, rx &receiver) {
 
     // Hangolási lépésköz
     u8g2_SetFont(&u8g2, u8g2_font_7x14_tf);
-    w = u8g2_GetStrWidth(&u8g2, steps[settings.channel.step]);
-    u8g2_DrawStr(&u8g2, 127 - w, 42, steps[settings.channel.step]);
+    w = u8g2_GetStrWidth(&u8g2, STEPS[settings.channel.step]);
+    u8g2_DrawStr(&u8g2, 127 - w, 42, STEPS[settings.channel.step]);
 
     int8_t power_s = dBm_to_S(power_dBm);
     const uint16_t seg_w = 8;
@@ -552,9 +552,10 @@ void ui::draw_analogmeter(uint16_t startx, uint16_t starty, uint16_t width, int1
 
         // Skálaív.
         for (int degrees = deg_min; degrees <= deg_max; degrees++) {
-            oled_graphics_draw_pixel(&disp, (startx + width / 2) + radius * cos(M_PI * degrees / 180), (starty + radius) - radius * sin(M_PI * degrees / 180), 1);
+            oled_graphics_draw_pixel(&disp, (startx + width / 2) + radius * cos(M_PI * degrees / 180), (starty + radius) - radius * sin(M_PI * degrees / 180),
+                                     1);
             oled_graphics_draw_pixel(&disp, (startx + width / 2) + (1 + radius) * cos(M_PI * degrees / 180),
-                               (starty + radius) - (1 + radius) * sin(M_PI * degrees / 180), 1);
+                                     (starty + radius) - (1 + radius) * sin(M_PI * degrees / 180), 1);
         }
 
         // Osztások és feliratok.
@@ -563,7 +564,7 @@ void ui::draw_analogmeter(uint16_t startx, uint16_t starty, uint16_t width, int1
                 const float degrees = numticks > 1 ? deg_max - deg_range * i / (numticks - 1) : deg_max;
                 for (int8_t l = -TICK_LEN; l <= +TICK_LEN; l++) {
                     oled_graphics_draw_pixel(&disp, (startx + width / 2) + (radius + l) * cos(M_PI * degrees / 180),
-                                       (starty + radius) - (radius + l) * sin(M_PI * degrees / 180), 1);
+                                             (starty + radius) - (radius + l) * sin(M_PI * degrees / 180), 1);
                 }
                 if ((labels) && (strlen(labels[i]))) {
                     display_set_xy((startx + width / 2) + (radius + 6) * cos(M_PI * degrees / 180) - 2 * strlen(labels[i]),

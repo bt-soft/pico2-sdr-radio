@@ -28,7 +28,7 @@ bool ui::configuration_menu(bool &ok) {
     // Menüelem kiválasztása.
     if (ui_state == select_menu_item) {
         if (menu_entry("HW Config",
-                       "Display\nTimeout#Reverse\nEncoder#Encoder\nResolution#Swap IQ#Gain Cal#Freq Cal#Flip "
+                       "Display\nTimeout#Reverse\nEncoder#Encoder\nResolution#Encoder\nAccel#Swap IQ#Gain Cal#Freq Cal#Flip "
                        "OLED#Display\nContrast#TFT\nSettings#TFT\nColour#TFT\nInvert#Bands#IF Mode#IF\nFrequency#USB\nUpload#Watchdog\nTest#Beep#",
                        &menu_selection, ok)) {
             if (ok) {
@@ -48,7 +48,7 @@ bool ui::configuration_menu(bool &ok) {
     else if (ui_state == menu_item_active) {
         bool done = false;
         bool changed = false;
-        const uint8_t menu_items[] = {1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21};
+        const uint8_t menu_items[] = {1, 3, 4, 22, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21};
         switch (menu_items[menu_selection]) {
             case 1:
                 done = enumerate_entry("Display\nTimeout", "Never#5s#10s#15s#30s#1 min#2m#4m#", settings.global.display_timeout, ok, changed);
@@ -72,6 +72,10 @@ bool ui::configuration_menu(bool &ok) {
                 }
                 break;
             }
+
+            case 22:
+                done = bit_entry("Encoder\nAccel", "Off#On#", settings.global.encoder_acceleration, ok);
+                break;
 
             case 5:
                 done = bit_entry("Swap IQ", "Off#On#", settings.global.swap_iq, ok);
@@ -186,11 +190,11 @@ bool ui::configuration_menu(bool &ok) {
                 break;
         }
         if (done) {
-            menu_selection = 0;
             ui_state = select_menu_item;
             if (handle_rotary_confirmation(ok)) {
                 return false;
             }
+            menu_selection = 0;
             return true;
         }
     }
@@ -244,11 +248,11 @@ bool ui::noise_menu(bool &ok) {
                 break;
         }
         if (done) {
-            menu_selection = 0;
             ui_state = select_menu_item;
             if (handle_rotary_confirmation(ok)) {
                 return false;
             }
+            menu_selection = 0;
             return true;
         }
     }
@@ -381,7 +385,7 @@ bool ui::main_menu(bool &ok) {
             case 21:
                 done = enumerate_entry("Frequency\nStep", "10Hz#50Hz#100Hz#500Hz#1kHz#5kHz#6.25kHz#9kHz#10kHz#12.5kHz#25kHz#50kHz#100kHz#",
                                        settings.channel.step, ok, changed);
-                settings.channel.frequency -= settings.channel.frequency % step_sizes[settings.channel.step];
+                settings.channel.frequency -= settings.channel.frequency % STEP_SIZES[settings.channel.step];
                 break;
             case 22:
                 done = number_entry("CW Tone\nFrequency", "%iHz", 1, 30, 100, settings.global.cw_sidetone, ok, changed);
@@ -404,11 +408,11 @@ bool ui::main_menu(bool &ok) {
                 break;
         }
         if (done) {
-            menu_selection = 0;
             ui_state = select_menu_item;
             if (handle_rotary_confirmation(ok)) {
                 return false;
             }
+            menu_selection = 0;
             return true;
         }
     }
@@ -459,11 +463,11 @@ bool ui::spectrum_menu(bool &ok) {
                 break;
         }
         if (done) {
-            menu_selection = 0;
             ui_state = select_menu_item;
             if (handle_rotary_confirmation(ok)) {
                 return false;
             }
+            menu_selection = 0;
             return true;
         }
     }
@@ -525,11 +529,11 @@ bool ui::bands_menu(bool &ok) {
                 break;
         }
         if (done) {
-            menu_selection = 0;
             ui_state = select_menu_item;
             if (handle_rotary_confirmation(ok)) {
                 return false;
             }
+            menu_selection = 0;
             return true;
         }
     }

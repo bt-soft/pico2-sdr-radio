@@ -35,11 +35,20 @@
 #define ENC_HOLDTIME 1200       // a gomb lenyomva tartásának jelentése 1.2s után
 
 // ----------------------------------------------------------------------------
-// Gyorsulás konfiguráció (1000Hz-es ::service() hívásokhoz)
-// #define ENC_ACCEL_TOP 3072  // max. gyorsulás: *12 (val >> 8)
-#define ENC_ACCEL_TOP 6400 // max. gyorsulás: *25 (val >> 8)
-#define ENC_ACCEL_INC 50   // gyorsulás növelése
-#define ENC_ACCEL_DEC 2    // lassítás mértéke
+// A teljes enkóderlépések közötti idő küszöbei
+constexpr uint32_t ENCODER_ACCEL_VERY_FAST_MS = 20;
+constexpr uint32_t ENCODER_ACCEL_FAST_MS = 50;
+constexpr uint32_t ENCODER_ACCEL_MEDIUM_MS = 120;
+// Az enkóderlépések hangolható szorzói.
+constexpr int32_t ENCODER_ACCEL_VERY_FAST_FACTOR = 100;
+constexpr int32_t ENCODER_ACCEL_FAST_FACTOR = 20;
+constexpr int32_t ENCODER_ACCEL_MEDIUM_FACTOR = 5;
+constexpr int32_t ENCODER_ACCEL_SLOW_FACTOR = 1;
+
+static_assert(ENCODER_ACCEL_VERY_FAST_MS < ENCODER_ACCEL_FAST_MS && ENCODER_ACCEL_FAST_MS < ENCODER_ACCEL_MEDIUM_MS,
+              "Az enkóder gyorsítási időhatárainak növekvő sorrendben kell lenniük");
+static_assert(ENCODER_ACCEL_VERY_FAST_FACTOR > 0 && ENCODER_ACCEL_FAST_FACTOR > 0 && ENCODER_ACCEL_MEDIUM_FACTOR > 0 && ENCODER_ACCEL_SLOW_FACTOR > 0,
+              "Az enkóder gyorsítási szorzóinak pozitívnak kell lenniük");
 
 // ----------------------------------------------------------------------------
 
@@ -57,8 +66,8 @@ const int8_t RotaryEncoder::table[16] __attribute__((__progmem__)) = {0, 1, -1, 
  * Konstruktor
  */
 RotaryEncoder::RotaryEncoder(uint8_t A, uint8_t B, uint8_t BTN, uint8_t stepsPerNotch, bool pinsActive)
-    : pinA(A), pinB(B), pinBTN(BTN), steps(stepsPerNotch), pinsActive(pinsActive), doubleClickEnabled(true), accelerationEnabled(true), delta(0), last(0),
-      acceleration(0), buttonState(ButtonState::Open) {
+    : pinA(A), pinB(B), pinBTN(BTN), pinsActive(pinsActive), delta(0), acceleratedDelta(0), transitionRemainder(0), last(0), steps(stepsPerNotch),
+      accelerationEnabled(false), lastStepTime(0), lastStepDirection(0), hasLastStep(false), buttonState(ButtonState::Open), doubleClickEnabled(true) {
 
     uint8_t mode = (pinsActive == LOW) ? INPUT_PULLUP : INPUT;
     pinMode(pinA, mode);
@@ -80,15 +89,7 @@ RotaryEncoder::RotaryEncoder(uint8_t A, uint8_t B, uint8_t BTN, uint8_t stepsPer
  * Megszakításból hívogatjuk 1msec-enként
  */
 void RotaryEncoder::service() {
-    bool moved = false;
     unsigned long now = millis();
-
-    if (accelerationEnabled) { // lassítás minden ciklusban
-        acceleration -= ENC_ACCEL_DEC;
-        if (acceleration & 0x8000) { // MSB be van állítva, túlcsordulás kezelése
-            acceleration = 0;
-        }
-    }
 
 #if ENC_DECODER == ENC_FLAKY
     last = (last << 2) & 0x0F;
@@ -103,9 +104,7 @@ void RotaryEncoder::service() {
 
     int8_t tbl = static_cast<int8_t>(pgm_read_byte(&table[last]));
     if (tbl) {
-        const int32_t next = static_cast<int32_t>(delta) + tbl;
-        delta = static_cast<int16_t>(constrain(next, INT16_MIN, INT16_MAX));
-        moved = true;
+        recordTransition(tbl, static_cast<uint32_t>(now));
     }
 #elif ENC_DECODER == ENC_NORMAL
     int8_t curr = 0;
@@ -122,20 +121,11 @@ void RotaryEncoder::service() {
 
     if (diff & 1) { // 0. bit = lépés
         last = curr;
-        const int32_t next = static_cast<int32_t>(delta) + (diff & 2) - 1;
-        delta = static_cast<int16_t>(constrain(next, INT16_MIN, INT16_MAX));
-        moved = true;
+        recordTransition((diff & 2) - 1, static_cast<uint32_t>(now));
     }
 #else
 #error "Hiba: definiáld az ENC_DECODER-t ENC_NORMAL-ra vagy ENC_FLAKY-re"
 #endif
-
-    if (accelerationEnabled && moved) {
-        // növeli a gyorsítót, ha az enkóder el lett mozdítva
-        if (acceleration <= (ENC_ACCEL_TOP - ENC_ACCEL_INC)) {
-            acceleration += ENC_ACCEL_INC;
-        }
-    }
 
     // gomb kezelése
     if (pinBTN != NO_BUTTON                               // csak akkor ellenőrizzük a gombot, ha megadtuk a lábát
@@ -189,8 +179,67 @@ bool RotaryEncoder::setStepsPerNotch(uint8_t stepsPerNotch) {
     if (stepsPerNotch != 1 && stepsPerNotch != 2 && stepsPerNotch != 4) {
         return false;
     }
-    steps = stepsPerNotch;
+    const uint32_t interrupt_state = save_and_disable_interrupts();
+    if (steps != stepsPerNotch) {
+        steps = stepsPerNotch;
+        transitionRemainder = 0;
+        hasLastStep = false;
+    }
+    restore_interrupts(interrupt_state);
     return true;
+}
+
+/**
+ * Az átmenetekből teljes lépéseket képez, és a lépések idejéből számít szorzót.
+ * @param direction Az átmenet előjeles iránya.
+ * @param now Az aktuális idő milliszekundumban.
+ */
+void RotaryEncoder::recordTransition(int8_t direction, uint32_t now) {
+    transitionRemainder += direction;
+    const int8_t transitionsPerStep = (steps == 2 || steps == 4) ? steps : 1;
+    if (transitionRemainder > -transitionsPerStep && transitionRemainder < transitionsPerStep) {
+        return;
+    }
+
+    const int8_t stepDirection = transitionRemainder > 0 ? 1 : -1;
+    transitionRemainder = 0;
+    int32_t factor = ENCODER_ACCEL_SLOW_FACTOR;
+
+    // A gyorsítási szorzót számítjuk az előző lépések ideje alapján.
+    if (accelerationEnabled) {
+        if (hasLastStep && lastStepDirection == stepDirection) {
+            const uint32_t elapsed = now - lastStepTime;
+            if (elapsed < ENCODER_ACCEL_VERY_FAST_MS) {
+                factor = ENCODER_ACCEL_VERY_FAST_FACTOR;
+            } else if (elapsed < ENCODER_ACCEL_FAST_MS) {
+                factor = ENCODER_ACCEL_FAST_FACTOR;
+            } else if (elapsed < ENCODER_ACCEL_MEDIUM_MS) {
+                factor = ENCODER_ACCEL_MEDIUM_FACTOR;
+            }
+        }
+        lastStepTime = now;
+        lastStepDirection = stepDirection;
+        hasLastStep = true;
+    }
+
+    const int32_t next = static_cast<int32_t>(delta) + stepDirection;
+    delta = static_cast<int16_t>(constrain(next, INT16_MIN, INT16_MAX));
+    const int64_t nextAccelerated = static_cast<int64_t>(acceleratedDelta) + stepDirection * factor;
+    acceleratedDelta = static_cast<int32_t>(constrain(nextAccelerated, INT32_MIN, INT32_MAX));
+}
+
+/**
+ * Megszakításbiztosan váltja a gyorsítást, és új sebességmérést kezd.
+ * @param enabled Igaz esetén a lépések sebességfüggő szorzót kapnak.
+ */
+void RotaryEncoder::setAccelerationEnabled(bool enabled) {
+    const uint32_t interrupt_state = save_and_disable_interrupts();
+    if (accelerationEnabled != enabled) {
+        accelerationEnabled = enabled;
+        hasLastStep = false;
+        acceleratedDelta = delta;
+    }
+    restore_interrupts(interrupt_state);
 }
 
 /**
@@ -199,16 +248,12 @@ bool RotaryEncoder::setStepsPerNotch(uint8_t stepsPerNotch) {
  */
 int16_t RotaryEncoder::getValue(void) {
     const uint32_t interrupt_state = save_and_disable_interrupts();
-    const int16_t transitions = delta;
-    const uint16_t current_acceleration = acceleration;
-    const bool accelerate = accelerationEnabled;
-    const uint8_t transitions_per_step = (steps == 2 || steps == 4) ? steps : 1;
-    delta = transitions % transitions_per_step;
+    const int32_t value = accelerationEnabled ? acceleratedDelta : delta;
+    delta = 0;
+    acceleratedDelta = 0;
     restore_interrupts(interrupt_state);
 
-    const int32_t value = transitions / transitions_per_step;
-    const int32_t factor = accelerate ? 1 + (current_acceleration >> 8) : 1;
-    return static_cast<int16_t>(constrain(value * factor, INT16_MIN, INT16_MAX));
+    return static_cast<int16_t>(constrain(value, INT16_MIN, INT16_MAX));
 }
 
 #ifndef WITHOUT_BUTTON

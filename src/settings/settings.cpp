@@ -30,7 +30,7 @@ void apply_settings_to_rx(rx &receiver, rx_settings &rx_settings, s_settings &se
     rx_settings.volume = settings.global.volume;
     rx_settings.squelch_threshold = settings.global.squelch_threshold;
     rx_settings.squelch_timeout = settings.global.squelch_timeout;
-    rx_settings.step_Hz = step_sizes[settings.channel.step];
+    rx_settings.step_Hz = STEP_SIZES[settings.channel.step];
     rx_settings.cw_sidetone_Hz = settings.global.cw_sidetone * 100;
     rx_settings.gain_cal = settings.global.gain_cal;
     rx_settings.suspend = suspend;
@@ -66,7 +66,7 @@ void apply_settings_to_rx(rx &receiver, rx_settings &rx_settings, s_settings &se
  * @return A kiolvasott beállítás és a nullával lezárt címke.
  */
 s_memory_channel get_channel(uint16_t channel_number) {
-    static_assert(sizeof(s_memory_channel) < memory_chan_size * 4);
+    static_assert(sizeof(s_memory_channel) < MEMORY_CHAN_SIZE * 4);
     s_memory_channel memory_channel;
     memcpy(&memory_channel.channel, radio_memory[channel_number], sizeof(s_memory_channel));
     memory_channel.label[16] = 0; // A 16 karakteres név lezárása.
@@ -82,18 +82,18 @@ s_memory_channel get_channel(uint16_t channel_number) {
  * @param rx_settings A vevőnek átadott, közös beállítások.
  */
 void memory_store_channel(s_memory_channel memory_channel, uint16_t channel_number, s_settings &settings, rx &receiver, rx_settings &rx_settings) {
-    static_assert(sizeof(s_memory_channel) < memory_chan_size * 4);
+    static_assert(sizeof(s_memory_channel) < MEMORY_CHAN_SIZE * 4);
 
     // Meghatározzuk a csatornát tartalmazó szektort és a szektoron belüli indexet.
-    const uint32_t num_channels_per_sector = FLASH_SECTOR_SIZE / (sizeof(int) * memory_chan_size);
+    const uint32_t num_channels_per_sector = FLASH_SECTOR_SIZE / (sizeof(int) * MEMORY_CHAN_SIZE);
     const uint32_t first_channel_in_sector = num_channels_per_sector * (channel_number / num_channels_per_sector);
     const uint32_t channel_offset_in_sector = channel_number % num_channels_per_sector;
 
     // A módosítás előtt a szektor összes csatornáját RAM-ba másoljuk.
-    static uint32_t sector_copy[num_channels_per_sector][memory_chan_size];
+    static uint32_t sector_copy[num_channels_per_sector][MEMORY_CHAN_SIZE];
     for (uint16_t channel = 0; channel < num_channels_per_sector; channel++) {
-        for (uint16_t location = 0; location < memory_chan_size; location++) {
-            if (channel + first_channel_in_sector < num_chans) {
+        for (uint16_t location = 0; location < MEMORY_CHAN_SIZE; location++) {
+            if (channel + first_channel_in_sector < NUM_CHANS) {
                 sector_copy[channel][location] = radio_memory[channel + first_channel_in_sector][location];
             }
         }
@@ -127,7 +127,7 @@ void memory_store_channel(s_memory_channel memory_channel, uint16_t channel_numb
 void autosave_restore_settings(s_settings &settings) {
 
     // A mentési helynek be kell fogadnia a teljes beállításstruktúrát.
-    static_assert(sizeof(s_settings) < autosave_chan_size * 4);
+    static_assert(sizeof(s_settings) < AUTOSAVE_CHAN_SIZE * 4);
 
     uint16_t latest_channel = 0xffff;
     for (uint16_t i = 0; i < 512; i++) {
@@ -138,7 +138,7 @@ void autosave_restore_settings(s_settings &settings) {
     }
 
     if (latest_channel == 0xffff) {
-        settings = default_settings;
+        settings = DEFAULT_SETTINGS;
     } else {
         memcpy(&settings, autosave_memory[latest_channel], sizeof(s_settings));
     }
@@ -153,10 +153,10 @@ void autosave_restore_settings(s_settings &settings) {
 void autosave_store_settings(s_settings settings, rx &receiver, rx_settings &rx_settings) {
 
     // A mentési helynek be kell fogadnia a teljes beállításstruktúrát.
-    static_assert(sizeof(s_settings) < autosave_chan_size * 4);
+    static_assert(sizeof(s_settings) < AUTOSAVE_CHAN_SIZE * 4);
 
     // A beállításokat a flashszavaknak megfelelő RAM-tömbbe másoljuk.
-    uint32_t data_to_save[autosave_chan_size] = {0xffffffff};
+    uint32_t data_to_save[AUTOSAVE_CHAN_SIZE] = {0xffffffff};
     memcpy(data_to_save, &settings, sizeof(s_settings));
 
     // Az 512 mentési hely váltogatása ritkítja a teljes terület törlését.
@@ -182,7 +182,7 @@ void autosave_store_settings(s_settings settings, rx &receiver, rx_settings &rx_
         rp2040.idleOtherCore();
         const uint32_t ints = save_and_disable_interrupts();
 
-        flash_range_erase(flash_address, sizeof(int) * autosave_chan_size * 512);
+        flash_range_erase(flash_address, sizeof(int) * AUTOSAVE_CHAN_SIZE * 512);
 
         restore_interrupts(ints);
         rp2040.resumeOtherCore();
@@ -190,22 +190,22 @@ void autosave_store_settings(s_settings settings, rx &receiver, rx_settings &rx_
     }
 
     // Meghatározzuk a célhelyet tartalmazó szektort és a szektoron belüli indexet.
-    const uint32_t num_channels_per_sector = FLASH_SECTOR_SIZE / (sizeof(int) * autosave_chan_size);
+    const uint32_t num_channels_per_sector = FLASH_SECTOR_SIZE / (sizeof(int) * AUTOSAVE_CHAN_SIZE);
     const uint32_t first_channel_in_sector = num_channels_per_sector * (empty_channel / num_channels_per_sector);
     const uint32_t channel_offset_in_sector = empty_channel % num_channels_per_sector;
 
     // A meglévő szektort a módosításhoz RAM-ba másoljuk.
-    static uint32_t sector_copy[num_channels_per_sector][autosave_chan_size];
+    static uint32_t sector_copy[num_channels_per_sector][AUTOSAVE_CHAN_SIZE];
     for (uint16_t channel = 0; channel < num_channels_per_sector; channel++) {
-        for (uint16_t location = 0; location < autosave_chan_size; location++) {
-            if (channel + first_channel_in_sector < num_chans) {
+        for (uint16_t location = 0; location < AUTOSAVE_CHAN_SIZE; location++) {
+            if (channel + first_channel_in_sector < NUM_CHANS) {
                 sector_copy[channel][location] = autosave_memory[channel + first_channel_in_sector][location];
             }
         }
     }
 
     // A kiválasztott helyet a mentendő adatokkal töltjük fel.
-    for (uint8_t i = 0; i < autosave_chan_size; i++) {
+    for (uint8_t i = 0; i < AUTOSAVE_CHAN_SIZE; i++) {
         sector_copy[channel_offset_in_sector][i] = data_to_save[i];
     }
 

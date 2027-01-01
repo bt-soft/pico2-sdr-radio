@@ -421,7 +421,7 @@ class CatCommandContext {
             return;
         }
         uint32_t channel_number = 0;
-        if (!parse_hex_field(&command[3], 3, channel_number) || channel_number >= num_chans) {
+        if (!parse_hex_field(&command[3], 3, channel_number) || channel_number >= NUM_CHANS) {
             cat_reply("?;");
             return;
         }
@@ -449,7 +449,7 @@ class CatCommandContext {
             return;
         }
         uint32_t channel_number = 0;
-        if (!parse_hex_field(&command[3], 3, channel_number) || channel_number >= num_chans) {
+        if (!parse_hex_field(&command[3], 3, channel_number) || channel_number >= NUM_CHANS) {
             cat_reply("?;");
             return;
         }

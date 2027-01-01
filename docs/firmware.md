@@ -112,12 +112,28 @@ felhúzókat is figyelembe kell venni.
 
 A forgójeladó két fázisát egy 1 ms-os időzítő mintavételezi. A menüben
 beállítható az irány és a lépésenkénti 2 vagy 4 fázisátmenetes felbontás;
-a megfelelő érték az alkalmazott jeladótól függ. A gyorsítás a korábbi
-hangolási viselkedés megtartásához ki van kapcsolva. A jeladó nyomógombját
+a megfelelő érték az alkalmazott jeladótól függ. A `HW Config` menü
+`Encoder Accel` pontja kapcsolja a hangolási gyorsítást, amely
+alapértelmezésben ki van kapcsolva. A beállítás a többi beállítással együtt
+mentődik; a menüben, a pásztázásnál és a nyomva tartott forgójeladóval
+állított hangerőnél, üzemmódnál vagy zajzárnál nincs gyorsítás.
+A jeladó nyomógombját
 külön gombkezelő figyeli, így a rövid és a 250 ms-os hosszú nyomás a korábbi
 módon működik. Az irányt és a felbontást a tényleges hardveren kell ellenőrizni.
+Menüértéknek a forgójeladó gombjával történő elfogadása után ugyanaz a
+menüpont marad kijelölve, ahonnan az értékszerkesztőt megnyitottuk.
 Az időzítő megszakítása más megszakítások és flashműveletek miatt késhet,
 ezért gyors forgatásnál a lépésérzékelést is szükséges a hardveren kipróbálni.
+
+A gyorsítás a teljes enkóderlépések közötti időből számol: legalább 120 ms
+esetén 1×, 50–120 ms között 5×, 20–50 ms között 20×, 20 ms alatt 100× a
+hangolási lépés. A pontos 120, 50 és 20 ms a lassabb kategóriába tartozik.
+Az első lépés és az irányváltás utáni első lépés 1× szorzót kap. A
+sebességhatárok és szorzók a `src/input/RotaryEncoder.cpp` elején lévő
+`ENCODER_ACCEL_*` konstansokban hangolhatók. A nyomva tartott menü- és
+vissza gomb meglévő hangolási szorzói továbbra is érvényesek, és a
+gyorsítással összeszorzódnak. A sávhatárok meglévő átfordulási viselkedése
+változatlan. A tényleges kezelhetőséget hardveren kell ellenőrizni.
 
 ### Belső I/Q-tesztjel
 
@@ -142,6 +158,12 @@ bevágószűrő vagy a zajcsökkentés gyengítheti a tesztjelet.
 Az ADC, az analóg bemenet, a keverő és maga a CIC-decimátor ezzel nem
 ellenőrizhető; a vétel visszaállításához kapcsoljuk ki az **IQ Test** pontot.
 A tesztjel és a kimenetek működését valódi hardveren még ellenőrizni kell.
+
+Az **IQ Correction** az I/Q-egyensúlyt adaptívan korrigálja. A becslés
+kezdetéig egységnyi erősítést alkalmaz, és túl gyenge vagy érvénytelen
+becslésnél megtartja az előző érvényes együtthatókat. A korrigált mintákat
+a 16 bites tartományra korlátozza. A tükörjel-elnyomást és a beállás
+viselkedését még valódi hardveren ellenőrizni kell.
 
 Az LO-t kizárólag a 25 MHz-es kvarccal működő Si5351A szolgáltatja. Az elfogadott
 **LO-frekvencia** 50 kHz és 30,020 MHz között van, beleértve a határokat. Ez
@@ -216,6 +238,21 @@ sorrendjét és túlcsordulását vizsgálják. A túl hosszú
 CAT-parancsok végét a firmware a pontosvesszőig eldobja. A tesztek nem
 helyettesítik a készülék,
 az USB-audió, a CAT és a flashmemória hardveres tesztelését.
+
+Az enkóder sebességhatárainak, irányváltásának, összevont lépéseinek és
+gyorsításkapcsolójának regressziós tesztje natív C++ fordítóval futtatható:
+
+```powershell
+g++ -std=c++14 -Wall -Wextra -I test\support\rotary -I include\input test\rotary_encoder.cpp src\input\RotaryEncoder.cpp -o .pio\rotary_encoder_test.exe
+if ($LASTEXITCODE -eq 0) { .\.pio\rotary_encoder_test.exe }
+```
+
+Az I/Q-korrekció együtthatóinak és mintakorlátozásának regressziós tesztje:
+
+```powershell
+g++ -std=c++14 -Wall -Wextra -I include\dsp test\iq_balance.cpp -o .pio\iq_balance_test.exe
+if ($LASTEXITCODE -eq 0) { .\.pio\iq_balance_test.exe }
+```
 
 A belső I/Q-tesztjel és az FFT-szűrés regressziós tesztje natív C++17-es
 GCC-fordítóval külön futtatható. A teszt a CORDIC amplitúdóbecslést és az
