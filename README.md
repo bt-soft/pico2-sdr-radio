@@ -68,6 +68,9 @@ szól.
 | Spectrum Zoom | 1–4 | A megjelenített spektrum nagyításának beállítása. |
 | Spectrum Smoothing | 1–4 | A spektrum időbeli simításának beállítása. |
 
+A TFT spektrumképének vízszintes segédvonalai rögzített helyen vannak. A spektrum
+továbbra is automatikusan skálázódik, ezért a vonalak nem állandó dB-osztásokat jelölnek.
+
 ### HW Config almenü
 
 | Menüpont | Értékek / művelet | Jelentés |

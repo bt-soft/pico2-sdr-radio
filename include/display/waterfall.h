@@ -23,10 +23,9 @@ class waterfall {
      * @param settings A vevő aktív beállításai.
      * @param status A vevő aktuális állapota.
      * @param spectrum A megjelenítendő spektrum mintái.
-     * @param dB10 A spektrum amplitúdóskálája.
      * @param zoom A spektrum nagyítása.
      */
-    void update_spectrum(rx &receiver, s_settings &ui_settings, rx_settings &settings, rx_status &status, uint8_t spectrum[], uint8_t dB10, uint8_t zoom);
+    void update_spectrum(rx &receiver, s_settings &ui_settings, rx_settings &settings, rx_status &status, uint8_t spectrum[], uint8_t zoom);
     /**
      * Inicializálja vagy kikapcsolja a TFT-t a kiválasztott nézetnek megfelelően.
      * @param settings A kikapcsolást vagy forgatást megadó beállítás.

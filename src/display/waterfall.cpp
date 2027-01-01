@@ -105,6 +105,8 @@ const uint16_t waterfall_x = 4u;
 const uint16_t waterfall_y = 157u;
 const uint16_t num_cols = 256u;
 const uint16_t scope_height = 80u;
+const uint16_t scope_grid_divisions = 4u;
+const uint16_t scope_grid_spacing = scope_height / scope_grid_divisions;
 const uint16_t scope_x = 4u;
 const uint16_t scope_y = 61u;
 const uint16_t dial_width = 320u;
@@ -258,8 +260,7 @@ int waterfall::dBm_to_S(float power_dBm) {
     return (power_s);
 }
 
-void waterfall::update_spectrum(rx &receiver, s_settings &ui_settings, rx_settings &settings, rx_status &status, uint8_t spectrum[], uint8_t dB10,
-                                uint8_t zoom) {
+void waterfall::update_spectrum(rx &receiver, s_settings &ui_settings, rx_settings &settings, rx_status &status, uint8_t spectrum[], uint8_t zoom) {
     if (!enabled)
         return;
     if (!power_state)
@@ -411,7 +412,7 @@ void waterfall::update_spectrum(rx &receiver, s_settings &ui_settings, rx_settin
         uint16_t scope_row_colour = heatmap((uint16_t)scope_row * 256 / scope_height, false, false);
         uint16_t scope_row_colour_passband = heatmap((uint16_t)scope_row * 256 / scope_height, true, false);
         uint16_t scope_row_colour_cursor = heatmap((uint16_t)scope_row * 256 / scope_height, true, true);
-        const bool row_is_tick = (scope_row % (scope_height * dB10 / 270)) == 0;
+        const bool row_is_tick = (scope_row % scope_grid_spacing) == 0;
 
         // A hullámforma egy sorát rajzolja ki.
         for (uint16_t scope_col = 0; scope_col < num_cols; ++scope_col) {

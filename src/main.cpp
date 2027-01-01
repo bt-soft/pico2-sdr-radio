@@ -171,7 +171,7 @@ void loop() {
     // Frissítjük a vízesésdiagramot az időzítési intervallum alapján.
     if (now - last_waterfall_update_ > WATERFALL_INTERVAL_US) {
         last_waterfall_update_ = now;
-        display_->update_spectrum(*receiver_, user_interface_->get_settings(), settings_, status_, spectrum_, db_per_division_, zoom_);
+        display_->update_spectrum(*receiver_, user_interface_->get_settings(), settings_, status_, spectrum_, zoom_);
     }
 }
 
