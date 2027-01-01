@@ -323,7 +323,7 @@ void waterfall::update_spectrum(rx &receiver, s_settings &ui_settings, rx_settin
 
         char buffer[9];
         snprintf(buffer, 9, "%4.0fdBm", filtered_power);
-        display->drawString(233, 31, font_16x12, buffer, COLOUR_GREEN, COLOUR_BLACK);
+        display->drawString(233, 31, font_16x12, buffer, COLOUR_GREENYELLOW, COLOUR_BLACK);
     }
 
     // Kirajzolja a vevő állapotát.
@@ -476,7 +476,7 @@ void waterfall::update_spectrum(rx &receiver, s_settings &ui_settings, rx_settin
     if (lastMHz != MHz || lastkHz != kHz || lastHz != Hz || refresh) {
         char buffer[20];
         snprintf(buffer, 20, "%02lu:%03lu:%03lu", MHz, kHz, Hz);
-        display->drawString(3, 31, font_seven_segment_25x15, buffer, COLOUR_RED, COLOUR_BLACK);
+        display->drawString(3, 31, font_seven_segment_25x15, buffer, COLOUR_ORANGE, COLOUR_BLACK);
         lastMHz = MHz;
         lastkHz = kHz;
         lastHz = Hz;
