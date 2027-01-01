@@ -128,8 +128,14 @@ a visszalépés megtartja a korábbi állapotot.
 
 A generátor a CIC-decimátor után, a további I/Q-feldolgozás és FFT-szűrés előtt
 1500 Hz-es komplex vivőt és arra 1000 Hz-es amplitúdómodulációt ad. A teszt
-az Si5351 frekvenciaeltolását megkerüli, ezért a jel a helyi oszcillátor nélkül
-is használható; az Si5351 hiányát jelző hibaüzenet ettől még megmarad.
+vivőszintje a korábbi érték nyolcada: így a fixpontos FFT a tesztjelen nem
+csordul túl. A moduláció mélysége változatlan. Az általános FFT más, nagyobb
+bemenő jeleknél továbbra is túlcsordulhat; a tesztjel szintjének csökkentése
+ezt a korlátot nem szünteti meg.
+
+Az IQ-teszt az Si5351 frekvenciaeltolását megkerüli, ezért a jel a helyi
+oszcillátor nélkül is használható; az Si5351 hiányát jelző hibaüzenet ettől még
+megmarad.
 AM módban, normál vagy szélesebb sávszélességgel és nyitott zajzárral
 1000 Hz-es hang várható a PWM- és USB-hangkimeneten. Az automatikus
 bevágószűrő vagy a zajcsökkentés gyengítheti a tesztjelet.
@@ -210,6 +216,17 @@ sorrendjét és túlcsordulását vizsgálják. A túl hosszú
 CAT-parancsok végét a firmware a pontosvesszőig eldobja. A tesztek nem
 helyettesítik a készülék,
 az USB-audió, a CAT és a flashmemória hardveres tesztelését.
+
+A belső I/Q-tesztjel és az FFT-szűrés regressziós tesztje natív C++17-es
+GCC-fordítóval külön futtatható. A teszt a CORDIC amplitúdóbecslést és az
+AM-demoduláció egyenkomponens-eltávolításának képletét is használja; a második
+és harmadik felharmonikus legalább 40 dB-es elnyomását ellenőrzi. Nem teszteli
+az AGC-t vagy a fizikai hangkimeneteket.
+
+```powershell
+g++ -std=c++17 -O2 -DSIMULATION -I test\support -I lib\FixedFft\src -I include\dsp -I include\util -I include\radio test\iq_test_audio.cpp lib\FixedFft\src\fft.cpp src\dsp\fft_filter.cpp src\dsp\cic_corrections.cpp src\dsp\noise_reduction.cpp src\util\utils.cpp -o .pio\iq_test_audio.exe
+if ($LASTEXITCODE -eq 0) { .\.pio\iq_test_audio.exe }
+```
 
 ## Függőségek és korlátok
 

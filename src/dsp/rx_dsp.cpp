@@ -11,6 +11,7 @@
 
 #include "cic_corrections.h"
 #include "fft_filter.h"
+#include "iq_test_signal.h"
 #include "rx_definitions.h"
 #include "rx_dsp.h"
 #include "utils.h"
@@ -19,17 +20,6 @@
 static const int16_t deemph_taps[2][3] = {{14430, 14430, -3909}, {10571, 10571, -11626}};
 
 namespace {
-constexpr uint32_t IQ_TEST_SAMPLE_RATE_HZ = adc_sample_rate / cic_decimation_rate;
-constexpr uint32_t IQ_TEST_CARRIER_HZ = 1500;
-constexpr uint32_t IQ_TEST_MODULATION_HZ = 1000;
-constexpr uint32_t IQ_TEST_CARRIER_INCREMENT = (uint64_t{1} << 32) * IQ_TEST_CARRIER_HZ / IQ_TEST_SAMPLE_RATE_HZ;
-constexpr uint32_t IQ_TEST_MODULATION_INCREMENT = (uint64_t{1} << 32) * IQ_TEST_MODULATION_HZ / IQ_TEST_SAMPLE_RATE_HZ;
-constexpr uint8_t IQ_TEST_PHASE_SHIFT = 21; // A 32 bites fázisból a 2048 elemű szinusztábla indexe.
-constexpr uint16_t IQ_TEST_TABLE_MASK = 2047;
-constexpr uint16_t IQ_TEST_QUARTER_PERIOD = 512;
-constexpr int32_t IQ_TEST_AMPLITUDE = 12288;
-constexpr int32_t IQ_TEST_MODULATION_DIVISOR = 8;
-constexpr int32_t IQ_TEST_SINE_SCALE = 32768;
 constexpr int32_t Q15_ROUNDING_BIAS = 1 << 14; ///< A Q15-visszaskálázás fél-LSB-es kerekítési korrekciója.
 
 /** Egy komplex szorzás két, még visszaskálázás előtti akkumulátora. */
@@ -54,13 +44,11 @@ struct s_iq_multiply_accumulator {
  * @warning A szorzótényezők legyenek a szinusztábla Q15-tartományában
  * (-32767..32767), hogy a 32 bites szorzatösszegek ne lépjék túl a tartományukat.
  */
-static inline s_iq_multiply_accumulator multiply_iq_accumulate(int16_t i, int16_t q, int16_t multiplier_i, int16_t multiplier_q,
-                                                               int32_t accumulator) {
+static inline s_iq_multiply_accumulator multiply_iq_accumulate(int16_t i, int16_t q, int16_t multiplier_i, int16_t multiplier_q, int32_t accumulator) {
 #if defined(__ARM_FEATURE_DSP)
     // A csomagolt szavak alsó fele az I, felső fele a Q komponens.
     const uint32_t packed_iq = (static_cast<uint32_t>(static_cast<uint16_t>(q)) << 16u) | static_cast<uint16_t>(i);
-    const uint32_t packed_multiplier =
-        (static_cast<uint32_t>(static_cast<uint16_t>(multiplier_q)) << 16u) | static_cast<uint16_t>(multiplier_i);
+    const uint32_t packed_multiplier = (static_cast<uint32_t>(static_cast<uint16_t>(multiplier_q)) << 16u) | static_cast<uint16_t>(multiplier_i);
     return {__smlsd(static_cast<int16x2_t>(packed_iq), static_cast<int16x2_t>(packed_multiplier), accumulator),
             __smladx(static_cast<int16x2_t>(packed_iq), static_cast<int16x2_t>(packed_multiplier), accumulator)};
 #else
@@ -324,13 +312,7 @@ uint16_t __not_in_flash_func(rx_dsp::process_block)(uint16_t samples[], int16_t 
 
             if (iq_test_enabled) {
                 // A tesztjel a decimátor utáni alapsávba kerül, a tényleges LO-tól függetlenül.
-                const uint16_t carrier_index = iq_test_carrier_phase >> IQ_TEST_PHASE_SHIFT;
-                const uint16_t modulation_index = iq_test_modulation_phase >> IQ_TEST_PHASE_SHIFT;
-                const int32_t amplitude = IQ_TEST_AMPLITUDE + sin_table[modulation_index] / IQ_TEST_MODULATION_DIVISOR;
-                i = amplitude * sin_table[(carrier_index + IQ_TEST_QUARTER_PERIOD) & IQ_TEST_TABLE_MASK] / IQ_TEST_SINE_SCALE;
-                q = amplitude * sin_table[carrier_index] / IQ_TEST_SINE_SCALE;
-                iq_test_carrier_phase += IQ_TEST_CARRIER_INCREMENT;
-                iq_test_modulation_phase += IQ_TEST_MODULATION_INCREMENT;
+                iq_test_signal::generate(iq_test_carrier_phase, iq_test_modulation_phase, i, q);
             }
 
             iq_imbalance_correction(i, q);
@@ -521,6 +503,10 @@ bool __not_in_flash_func(rx_dsp::decimate)(int16_t &i, int16_t &q) {
 #define AMSYNC_FILT_BITS (15)
 #define AMSYNC_FILT_ONE (32767)
 
+/**Lehetővé teszi az érték konvertálását az AMSYNC_PI tartományban.
+ * @param x A konvertálandó érték.
+ * @return A konvertált érték az AMSYNC_PI tartományban.
+ */
 inline int32_t wrap(int32_t x) {
     if (x > AMSYNC_PI) {
         x = -AMSYNC_PI + (x % AMSYNC_PI);
