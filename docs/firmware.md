@@ -36,6 +36,17 @@ Az önálló komponensek saját PlatformIO-könyvtárba kerültek:
 | `lib/FixedFft` | Fixpontos Fourier-transzformáció |
 | `lib/Cordic` | Komplex minta CORDIC amplitúdó- és fázisszámítása |
 
+## Pico 2-es DSP-gyorsítás
+
+A `rpipico2` PlatformIO-cél a Cortex-M33 magot, annak egypontosságú FPU-ját és
+DSP-kiterjesztését választja ki; a firmware fordításakor ezek a képességek
+engedélyezve vannak. A fixpontos I/Q-komplex szorzás a frekvenciaeltolásban,
+az AM-szinkron demodulátor fázisdetektorában és a CW-oldaltónusnál az ARM ACLE
+`__smlsd` és `__smladx` utasításait használja, ha a célfordító jelzi a DSP
+kiterjesztést. Más célprocesszoron ugyanaz a számítás skaláris egész
+műveletekre esik vissza. A Q15-visszaskálázás kerekítési korrekciója és a
+demoduláció meglévő fixpontos formátuma változatlan marad.
+
 Az USB konfigurációját továbbra is az `include/usb/tusb_config.h` adja:
 a TinyUSB saját forrásainak ezt és a `lib/UsbAudio/src` alatt található
 USB-leírófejlécet is el kell érniük, ezért mindkettő szerepel a fordítási

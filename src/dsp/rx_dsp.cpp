@@ -5,6 +5,10 @@
 #include <algorithm>
 #include <pico/stdlib.h>
 
+#if defined(__ARM_FEATURE_DSP)
+#include <arm_acle.h>
+#endif
+
 #include "cic_corrections.h"
 #include "fft_filter.h"
 #include "rx_definitions.h"
@@ -26,6 +30,44 @@ constexpr uint16_t IQ_TEST_QUARTER_PERIOD = 512;
 constexpr int32_t IQ_TEST_AMPLITUDE = 12288;
 constexpr int32_t IQ_TEST_MODULATION_DIVISOR = 8;
 constexpr int32_t IQ_TEST_SINE_SCALE = 32768;
+constexpr int32_t Q15_ROUNDING_BIAS = 1 << 14; ///< A Q15-visszaskálázás fél-LSB-es kerekítési korrekciója.
+
+/** Egy komplex szorzás két, még visszaskálázás előtti akkumulátora. */
+struct s_iq_multiply_accumulator {
+    int32_t i; ///< A valós komponens 32 bites, visszaskálázás előtti értéke.
+    int32_t q; ///< A képzetes komponens 32 bites, visszaskálázás előtti értéke.
+};
+
+/**
+ * Két előjeles 16 bites I/Q pár komplex szorzatát 32 bites akkumulátorokban
+ * számítja ki. ARMv8-M DSP-kiterjesztés esetén egy-egy két fél-szavas
+ * szorzás-összegző utasítással dolgozik; más célprocesszoron azonos egész
+ * számtani műveletekre esik vissza.
+ *
+ * @param i Az első tényező valós, előjeles 16 bites komponense.
+ * @param q Az első tényező képzetes, előjeles 16 bites komponense.
+ * @param multiplier_i A második tényező valós, előjeles 16 bites komponense.
+ * @param multiplier_q A második tényező képzetes, előjeles 16 bites komponense.
+ * @param accumulator Mindkét kimeneti szorzatösszeghez hozzáadandó 32 bites
+ * előjelhelyes korrekció, például a fixpontos kerekítési bias.
+ * @return A valós és képzetes szorzatösszeg visszaskálázás előtti értéke.
+ * @warning A szorzótényezők legyenek a szinusztábla Q15-tartományában
+ * (-32767..32767), hogy a 32 bites szorzatösszegek ne lépjék túl a tartományukat.
+ */
+static inline s_iq_multiply_accumulator multiply_iq_accumulate(int16_t i, int16_t q, int16_t multiplier_i, int16_t multiplier_q,
+                                                               int32_t accumulator) {
+#if defined(__ARM_FEATURE_DSP)
+    // A csomagolt szavak alsó fele az I, felső fele a Q komponens.
+    const uint32_t packed_iq = (static_cast<uint32_t>(static_cast<uint16_t>(q)) << 16u) | static_cast<uint16_t>(i);
+    const uint32_t packed_multiplier =
+        (static_cast<uint32_t>(static_cast<uint16_t>(multiplier_q)) << 16u) | static_cast<uint16_t>(multiplier_i);
+    return {__smlsd(static_cast<int16x2_t>(packed_iq), static_cast<int16x2_t>(packed_multiplier), accumulator),
+            __smladx(static_cast<int16x2_t>(packed_iq), static_cast<int16x2_t>(packed_multiplier), accumulator)};
+#else
+    return {static_cast<int32_t>(i) * multiplier_i - static_cast<int32_t>(q) * multiplier_q + accumulator,
+            static_cast<int32_t>(i) * multiplier_q + static_cast<int32_t>(q) * multiplier_i + accumulator};
+#endif
+}
 } // namespace
 
 /** Alkalmazza a deemphasis szűrőt a bemeneti mintára.
@@ -401,10 +443,10 @@ void __not_in_flash_func(rx_dsp::frequency_shift)(int16_t &i, int16_t &q) {
     const int16_t rotation_q = -sin_table[scaled_phase];
 
     phase += frequency;
-    // A tört bitek levágása torzítást okozhat, de hatékonyabb a decimálás után korrigálni.
-    int32_t bias = (1 << 14);
-    const int16_t i_shifted = (((int32_t)i * rotation_i) - ((int32_t)q * rotation_q) + bias) >> 15;
-    const int16_t q_shifted = (((int32_t)q * rotation_i) + ((int32_t)i * rotation_q) + bias) >> 15;
+    // A kerekítési bias megtartja az eredeti Q15-visszaskálázás viselkedését.
+    const s_iq_multiply_accumulator shifted = multiply_iq_accumulate(i, q, rotation_i, rotation_q, Q15_ROUNDING_BIAS);
+    const int16_t i_shifted = shifted.i >> 15;
+    const int16_t q_shifted = shifted.q >> 15;
 
     i = i_shifted;
     q = q_shifted;
@@ -521,12 +563,13 @@ int16_t __not_in_flash_func(rx_dsp::demodulate)(int16_t i, int16_t q, uint16_t m
         }
 
         // VCO
-        const int32_t vco_i = sin_table[(idx + 512u) & 0x7ffu];
-        const int32_t vco_q = sin_table[idx & 0x7ffu];
+        const int16_t vco_i = sin_table[(idx + 512u) & 0x7ffu];
+        const int16_t vco_q = sin_table[idx & 0x7ffu];
 
         // Phase Detector
-        const int16_t synced_i = (i * vco_i + q * vco_q) >> AMSYNC_BASE_FRACTION_BITS;
-        const int16_t synced_q = (-i * vco_q + q * vco_i) >> AMSYNC_BASE_FRACTION_BITS;
+        const s_iq_multiply_accumulator synced = multiply_iq_accumulate(i, q, vco_i, -vco_q, 0);
+        const int16_t synced_i = synced.i >> AMSYNC_BASE_FRACTION_BITS;
+        const int16_t synced_q = synced.q >> AMSYNC_BASE_FRACTION_BITS;
 
         int16_t phi;
         uint16_t mag;
@@ -561,7 +604,8 @@ int16_t __not_in_flash_func(rx_dsp::demodulate)(int16_t i, int16_t q, uint16_t m
         cw_sidetone_phase += cw_sidetone_frequency_Hz * 2048 * decimation_rate / adc_sample_rate;
         const int16_t rotation_i = sin_table[(cw_sidetone_phase + 512u) & 0x7ffu];
         const int16_t rotation_q = -sin_table[cw_sidetone_phase & 0x7ffu];
-        return ((i * rotation_i) - (q * rotation_q)) >> 15;
+        const s_iq_multiply_accumulator sidetone = multiply_iq_accumulate(i, q, rotation_i, rotation_q, 0);
+        return sidetone.i >> 15;
     }
 }
 /** Alkalmazza a squelch-ot az audio mintára.
