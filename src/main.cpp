@@ -99,7 +99,9 @@ void setup() {
 
     // Visszaállítjuk a felület állapotát.
     user_interface_->autorestore();
-    buzzer_startup();
+    if (!user_interface_->get_settings().global.beep_disabled) {
+        buzzer_startup();
+    }
 
     // A főciklustól függetlenül, az első mag időzítőjével történik a mintavételezés.
     if (!alarm_pool_add_repeating_timer_ms(pool, -ROTARY_ENCODER_RECOMMENDED_SERVICE_INTERVAL_MSEC, encoder_timer_callback, user_interface_, &encoder_timer_)) {

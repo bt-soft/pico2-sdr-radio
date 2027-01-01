@@ -197,7 +197,10 @@ bool ui::memory_recall(bool &ok) {
         }
 
         // A megerősítés elfogadja a kiválasztott memóriahelyet.
-        if (encoder_button.is_pressed() || menu_button.is_pressed()) {
+        const bool encoder_confirmed = encoder_button.is_pressed();
+        const bool menu_confirmed = menu_button.is_pressed();
+        if (encoder_confirmed || menu_confirmed) {
+            rotary_confirmation_pending = encoder_confirmed && !menu_confirmed;
             ok = true;
             state = idle;
             return true;

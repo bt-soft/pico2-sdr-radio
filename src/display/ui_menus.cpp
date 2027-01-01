@@ -29,7 +29,7 @@ bool ui::configuration_menu(bool &ok) {
     if (ui_state == select_menu_item) {
         if (menu_entry("HW Config",
                        "Display\nTimeout#Reverse\nEncoder#Encoder\nResolution#Swap IQ#Gain Cal#Freq Cal#Flip "
-                       "OLED#Display\nContrast#TFT\nSettings#TFT\nColour#TFT\nInvert#Bands#IF Mode#IF\nFrequency#USB\nUpload#Watchdog\nTest#",
+                       "OLED#Display\nContrast#TFT\nSettings#TFT\nColour#TFT\nInvert#Bands#IF Mode#IF\nFrequency#USB\nUpload#Watchdog\nTest#Beep#",
                        &menu_selection, ok)) {
             if (ok) {
                 // A megerősítő gomb után a kiválasztott menüpont szerkesztése következik.
@@ -48,7 +48,7 @@ bool ui::configuration_menu(bool &ok) {
     else if (ui_state == menu_item_active) {
         bool done = false;
         bool changed = false;
-        const uint8_t menu_items[] = {1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 19, 20};
+        const uint8_t menu_items[] = {1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21};
         switch (menu_items[menu_selection]) {
             case 1:
                 done = enumerate_entry("Display\nTimeout", "Never#5s#10s#15s#30s#1 min#2m#4m#", settings.global.display_timeout, ok, changed);
@@ -148,7 +148,7 @@ bool ui::configuration_menu(bool &ok) {
                 break;
 
             case 16:
-                done = enumerate_entry("IF\nMode", "Lower#Upper#Auto (upper)#", settings.global.if_mode, ok, changed);
+                done = enumerate_entry("IF\nMode", "Lower#Upper#Auto upper#", settings.global.if_mode, ok, changed);
                 if (changed)
                     apply_settings(false);
                 break;
@@ -181,10 +181,16 @@ bool ui::configuration_menu(bool &ok) {
                 }
                 break;
             }
+            case 21:
+                done = bit_entry("Beep", "On#Off#", settings.global.beep_disabled, ok);
+                break;
         }
         if (done) {
             menu_selection = 0;
             ui_state = select_menu_item;
+            if (handle_rotary_confirmation(ok)) {
+                return false;
+            }
             return true;
         }
     }
@@ -240,6 +246,9 @@ bool ui::noise_menu(bool &ok) {
         if (done) {
             menu_selection = 0;
             ui_state = select_menu_item;
+            if (handle_rotary_confirmation(ok)) {
+                return false;
+            }
             return true;
         }
     }
@@ -397,6 +406,9 @@ bool ui::main_menu(bool &ok) {
         if (done) {
             menu_selection = 0;
             ui_state = select_menu_item;
+            if (handle_rotary_confirmation(ok)) {
+                return false;
+            }
             return true;
         }
     }
@@ -449,6 +461,9 @@ bool ui::spectrum_menu(bool &ok) {
         if (done) {
             menu_selection = 0;
             ui_state = select_menu_item;
+            if (handle_rotary_confirmation(ok)) {
+                return false;
+            }
             return true;
         }
     }
@@ -512,6 +527,9 @@ bool ui::bands_menu(bool &ok) {
         if (done) {
             menu_selection = 0;
             ui_state = select_menu_item;
+            if (handle_rotary_confirmation(ok)) {
+                return false;
+            }
             return true;
         }
     }

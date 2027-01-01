@@ -117,6 +117,9 @@ bool ui::do_splash() {
 ////////////////////////////////////////////////////////////////////////////////
 void ui::do_ui() {
 
+    display_updates_deferred = true;
+    display_update_pending = false;
+
     // A kezelőfelület állapotai.
     enum e_ui_state { SPLASH, IDLE, MENU, RECALL, SLEEP, MEMORY_SCANNER, FREQUENCY_SCANNER };
     static e_ui_state ui_state = SPLASH;
@@ -244,6 +247,7 @@ void ui::do_ui() {
     else if (ui_state == RECALL) {
         bool ok = false;
         if (ui::memory_recall(ok)) {
+            consume_rotary_confirmation();
             ui_state = IDLE;
             update_settings = ok;
             display_time = time_us_32();
@@ -317,7 +321,10 @@ void ui::do_ui() {
         u8g2_DrawStr(&u8g2, 0, 63, lo_i2c_error ? "SI5351 I2C ERROR" : "SI5351 LO RANGE ERROR");
         overlay_changed = true;
     }
-    if (overlay_changed) {
+    const bool should_update_display = display_update_pending || overlay_changed;
+    display_updates_deferred = false;
+    display_update_pending = false;
+    if (should_update_display) {
         display_show();
     }
 }
@@ -419,13 +426,19 @@ static uint8_t u8x8_byte_pico_hw_i2c(u8x8_t *u8x8, uint8_t msg, uint8_t arg_int,
  */
 void ui::update_buttons(void) {
     if (menu_button.update_state()) {
-        buzzer_button();
+        if (!settings.global.beep_disabled) {
+            buzzer_button();
+        }
     }
     if (back_button.update_state()) {
-        buzzer_button();
+        if (!settings.global.beep_disabled) {
+            buzzer_button();
+        }
     }
     if (encoder_button.update_state()) {
-        buzzer_button();
+        if (!settings.global.beep_disabled) {
+            buzzer_button();
+        }
     }
 }
 

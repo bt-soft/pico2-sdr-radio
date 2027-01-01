@@ -13,6 +13,50 @@
 #include "ui.h"
 
 /**
+ * Elfogadja a szerkesztett értéket, és megkülönbözteti a rotary gombját a menügombtól.
+ * @param ok A megerősítés eredménye.
+ * @return Igaz, ha valamelyik megerősítő gombot megnyomták.
+ */
+bool ui::confirm_entry(bool &ok) {
+    const bool menu_confirmed = menu_button.is_pressed();
+    const bool encoder_confirmed = encoder_button.is_pressed();
+    if (!menu_confirmed && !encoder_confirmed) {
+        return false;
+    }
+
+    rotary_confirmation_pending = encoder_confirmed && !menu_confirmed;
+    ok = true;
+    return true;
+}
+
+/**
+ * Lekérdezi és törli a rotary gombos értékelfogadás jelzőjét.
+ * @return Igaz, ha a rotary gombja fogadta el az értéket.
+ */
+bool ui::consume_rotary_confirmation() {
+    const bool confirmed = rotary_confirmation_pending;
+    rotary_confirmation_pending = false;
+    return confirmed;
+}
+
+/**
+ * Rotary-gombos megerősítéskor alkalmazza és elmenti az elfogadott értéket.
+ * @param accepted Igaz, ha az értéket elfogadták, nem pedig megszakították.
+ * @return Igaz, ha a rotary gombjával történt megerősítés.
+ */
+bool ui::handle_rotary_confirmation(bool accepted) {
+    if (!consume_rotary_confirmation()) {
+        return false;
+    }
+
+    if (accepted) {
+        apply_settings(false);
+        autosave();
+    }
+    return true;
+}
+
+/**
  * Kirajzolja a # jellel elválasztott lehetőségek közül a kiválasztott elemet.
  * Két rövid opciónál egymás mellett jeleníti meg őket.
  * @param options A # jellel elválasztott feliratok nullával lezárt szövege.
@@ -158,8 +202,7 @@ bool ui::enumerate_entry(const char title[], const char options[], uint8_t &valu
         value = encoder_position;
 
         // A megerősítő gomb elfogadja a kijelölt értéket.
-        if (menu_button.is_pressed() || encoder_button.is_pressed()) {
-            ok = true;
+        if (confirm_entry(ok)) {
             state = idle;
             return true;
         }
@@ -250,8 +293,7 @@ bool ui::number_entry(const char title[], const char format[], int16_t min, int1
         value = encoder;
 
         // A megerősítő gomb elfogadja az új értéket.
-        if (menu_button.is_pressed() || encoder_button.is_pressed()) {
-            ok = true;
+        if (confirm_entry(ok)) {
             state = idle;
             return true;
         }
@@ -307,7 +349,12 @@ int ui::string_entry(char string[], bool &ok, bool &del) {
         if (encoder_position)
             draw_display = true;
 
-        if (menu_button.is_pressed() || encoder_button.is_pressed()) {
+        const bool menu_confirmed = menu_button.is_pressed();
+        const bool encoder_confirmed = encoder_button.is_pressed();
+        if (menu_confirmed || encoder_confirmed) {
+            if (encoder_confirmed && !menu_confirmed && (position == 16 || position == 18 || position == 19)) {
+                rotary_confirmation_pending = true;
+            }
             if (position == 16) // A név elfogadása.
             {
                 ok = true;
@@ -428,9 +475,12 @@ bool ui::frequency_entry(const char title[], uint32_t &which_setting, bool &ok) 
         // A kijelölt számjegy pozícióját lépteti.
         control_encoder(digit, 0, 9);
 
-        if (menu_button.is_pressed() || encoder_button.is_pressed()) {
+        const bool menu_confirmed = menu_button.is_pressed();
+        const bool encoder_confirmed = encoder_button.is_pressed();
+        if (menu_confirmed || encoder_confirmed) {
             if (digit == 8) // A frekvencia elfogadása.
             {
+                rotary_confirmation_pending = encoder_confirmed && !menu_confirmed;
 
                 // A számjegyekből újra egész hertzértéket állít össze.
                 uint32_t digit_val = 10000000;
@@ -452,6 +502,7 @@ bool ui::frequency_entry(const char title[], uint32_t &which_setting, bool &ok) 
 
             // A mentés nélküli kilépés választása.
             else if (digit == 9) {
+                rotary_confirmation_pending = encoder_confirmed && !menu_confirmed;
                 state = idle;
                 ok = false;
                 return true;

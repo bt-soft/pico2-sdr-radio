@@ -76,6 +76,9 @@ class ui {
     uint16_t cursor_y = 0;            // A szövegkurzor függőleges pozíciója pixelben.
     uint32_t display_time = 0;        // A kijelző időtúllépésének kezdete, mikroszekundumban.
     uint32_t display_timeout_max = 0; // A megengedett inaktivitás mikroszekundumban; nulla esetén nincs időtúllépés.
+    bool display_updates_deferred = false; // Igaz esetén a képernyőfrissítést a főciklus végéig halasztjuk.
+    bool display_update_pending = false;   // Jelzi, hogy a rajzolási ciklus módosította a képpuffert.
+    bool rotary_confirmation_pending = false; // Jelzi, hogy a rotary gombja elfogadott egy menüértéket.
 
     // Örökölt, jelenleg nem használt automatikus frekvenciamentési állapot.
     bool frequency_autosave_pending = false;
@@ -97,6 +100,26 @@ class ui {
     u8g2_t u8g2;                    // Az OLED vezérlője és képpufferének tulajdonosa.
 
     // Rotary.
+    /**
+     * Elfogadja az értéket, és megjegyzi, ha az elfogadás a rotary gombjával történt.
+     * @param ok A megerősítés eredménye.
+     * @return Igaz, ha valamelyik megerősítő gombot megnyomták.
+     */
+    bool confirm_entry(bool &ok);
+
+    /**
+     * Lekérdezi és törli a rotary gombos értékelfogadás jelzőjét.
+     * @return Igaz, ha a rotary gombja fogadta el az értéket.
+     */
+    bool consume_rotary_confirmation();
+
+    /**
+     * Rotary-gombos megerősítéskor alkalmazza és elmenti az elfogadott értéket.
+     * @param accepted Igaz, ha az értéket elfogadták, nem pedig megszakították.
+     * @return Igaz, ha a rotary gombjával történt megerősítés.
+     */
+    bool handle_rotary_confirmation(bool accepted);
+
     /**
      * Kiolvassa az összegyűlt elmozdulást a rotary beállított felbontásával és irányával.
      * @return Az előjeles lépésszám.

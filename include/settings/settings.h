@@ -85,7 +85,7 @@ struct s_global_settings {
     bool encoder_resolution;
     bool swap_iq;
     bool flip_oled;
-    bool oled_type; // Fenntartott mező a korábban mentett beállítások formátumához.
+    bool beep_disabled; // A korábban fenntartott mező tárolja, hogy ki legyen-e kapcsolva a hangjelzés.
     bool enable_test_tone;
     bool tx_modulation;
     bool enable_external_nco;
@@ -108,58 +108,58 @@ const s_settings default_settings = {{
                                          2,        // Sávszélesség: normál.
                                      },
                                      {
-                                         5,    // volume
-                                         10,   // cw_sidetone = 1000Hz
-                                         0,    // squelch_threshold
-                                         0,    // squelch_timeout = never
-                                         2,    // spectrum_zoom
-                                         0,    // deemphasis
-                                         0,    // regmode
-                                         0,    // display_timeout = never
-                                         15,   // display_contrast = 255
-                                         5,    // tft_rotation
-                                         1,    // tft_colour
-                                         0,    // tft_invert
-                                         0,    // tft_driver
-                                         62,   // gain_cal
-                                         0,    // ppm
-                                         0x02, // band1
-                                         0x04, // band2
-                                         0x08, // band3
-                                         0x10, // band4
-                                         0x20, // band5
-                                         0x40, // band6
-                                         0x80, // band7
-                                         0x00, // pwm_min
-                                         0x55, // pwm_max
-                                         10,   // test_tone_frequency
-                                         0,    // cw_paddle;
-                                         0,    // cw_speed;
-                                         0,    // mic_gain;
-                                         0,    // pwm_threshold;
-                                         45,   // if_frequency_hz_over_100 = 4500Hz
-                                         2,    // if_mode = nearest
-                                         2,    // noise_estimation very_fast, fast, normal, slow, very_slow
-                                         0,    // noise_threshold normal, high, very_high
-                                         0,    // view
-                                         1,    // spectrum_smoothing
-                                         0,    // treble
-                                         0,    // bass
-                                         0,    // aux_view
-                                         2,    // tuning_option
-                                         0,    // impulse blanker threshold
-                                         0,    // usb_stream
-                                         0,    // enable_auto_notch
-                                         0,    // iq_correction
-                                         0,    // enable_noise_reduction
-                                         0,    // reverse_encoder
-                                         0,    // encoder_resolution
-                                         0,    // swap_iq
-                                         0,    // flip_oled
-                                         0,    // oled_type: a mentési formátum miatt fenntartva.
-                                         0,    // enable_test_tone
-                                         0,    // tx_modulation
-                                         1,    // enable_external_nco
+                                         5,    // volume -> hangerő (0 = némítva, 10 = max)
+                                         10,   // cw_sidetone = 1000Hz -> CW mellékhang (0 = ki, 10 = 1000Hz)
+                                         0,    // squelch_threshold -> zajkapu küszöbérték (0 = ki, 10 = max)
+                                         0,    // squelch_timeout = never -> zajkapu időkorlát (0 = soha, 10 = max)
+                                         2,    // spectrum_zoom -> spektrum nagyítás (0 = min, 10 = max)
+                                         0,    // deemphasis -> 0 = ki, 1 = be
+                                         0,    // regmode -> 0 = normál, 1 = speciális
+                                         0,    // display_timeout = never -> kijelző időkorlát (0 = soha, 10 = max)
+                                         15,   // display_contrast = 255 -> kijelző kontraszt (0 = min, 255 = max)
+                                         5,    // tft_rotation -> TFT forgatás (0 = normál, 1 = 90, 2 = 180, 3 = 270)
+                                         1,    // tft_colour -> TFT szín (0 = monokróm, 1 = színes)
+                                         0,    // tft_invert -> TFT invertálás (0 = normál, 1 = invertált)
+                                         0,    // tft_driver -> TFT meghajtó (0 = alapértelmezett, 1 = alternatív)
+                                         62,   // gain_cal -> erősítés kalibrációs értéke
+                                         0,    // ppm -> részenkénti millió korrekció
+                                         0x02, // band1 -> 1. frekvenciasáv
+                                         0x04, // band2 -> 2. frekvenciasáv
+                                         0x08, // band3 -> 3. frekvenciasáv
+                                         0x10, // band4 -> 4. frekvenciasáv
+                                         0x20, // band5 -> 5. frekvenciasáv
+                                         0x40, // band6 -> 6. frekvenciasáv
+                                         0x80, // band7 -> 7. frekvenciasáv
+                                         0x00, // pwm_min -> PWM minimum értéke
+                                         0x55, // pwm_max -> PWM maximum értéke
+                                         10,   // test_tone_frequency -> teszthang frekvenciája Hz-ben
+                                         0,    // cw_paddle -> CW billentyű (0 = ki, 1 = be)
+                                         0,    // cw_speed -> CW sebessége (0 = lassú, 1 = közepes, 2 = gyors)
+                                         0,    // mic_gain -> mikrofon erősítés szintje
+                                         0,    // pwm_threshold -> PWM jel küszöbértéke
+                                         45,   // if_frequency_hz_over_100 = 4500Hz -> köztes frekvencia 100-zal osztva
+                                         2,    // if_mode -> köztes frekvencia mód (pl. legközelebbi)
+                                         2,    // noise_estimation -> zajbecslés sebessége (nagyon_gyors, gyors, normál, lassú, nagyon_lassú)
+                                         0,    // noise_threshold -> zajküszöb (normál, magas, nagyon_magas)
+                                         0,    // view -> kijelző nézet módja
+                                         1,    // spectrum_smoothing -> spektrum simítás szintje
+                                         0,    // treble -> magas hang beállítás szintje
+                                         0,    // bass -> mély hang beállítás szintje
+                                         0,    // aux_view -> segéd nézet módja
+                                         2,    // tuning_option -> hangolási módszer kiválasztása
+                                         0,    // impulse blanker threshold -> impulzus elnyomó küszöbértéke
+                                         0,    // usb_stream -> USB streaming mód (0 = ki, 1 = be)
+                                         0,    // enable_auto_notch -> automatikus notch engedélyezése (0 = ki, 1 = be)
+                                         0,    // iq_correction -> IQ korrekció (0 = ki, 1 = be)
+                                         0,    // enable_noise_reduction -> zajcsökkentés engedélyezése (0 = ki, 1 = be)
+                                         1,    // reverse_encoder -> enkóder irányának megfordítása (0 = normál, 1 = fordított)
+                                         1,    // encoder_resolution -> enkóder felbontása (0 = alapértelmezett, 1 = magas, 2 = alacsony)
+                                         0,    // swap_iq -> IQ jel csere mód (0 = normál, 1 = cserélt)
+                                         0,    // flip_oled -> OLED kijelző forgatás mód (0 = normál, 1 = fordított)
+                                         0,    // beep_disabled -> hangjelzés (0 = be, 1 = ki); a mentési méret változatlan marad
+                                         0,    // enable_test_tone -> teszt hang engedélyezése (0 = ki, 1 = be)
+                                         0,    // tx_modulation -> TX moduláció mód (0 = ki, 1 = be)
+                                         1,    // enable_external_nco -> külső NCO engedélyezése (0 = ki, 1 = be)
                                      }};
 
 /** Egy flashben tárolható csatorna és legfeljebb 16 karakteres címkéje. */

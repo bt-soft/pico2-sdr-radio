@@ -209,6 +209,11 @@ void ui::display_draw_volume(uint8_t v, uint8_t x) {
 }
 
 void ui::display_show() {
+    if (display_updates_deferred) {
+        display_update_pending = true;
+        return;
+    }
+
 // Hibakereséshez a képpuffer soros kimenetre is kiíratható.
 #if 0
   const uint16_t w = u8g2_GetDisplayWidth(&u8g2);
