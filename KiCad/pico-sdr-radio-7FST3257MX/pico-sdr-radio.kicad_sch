@@ -8406,7 +8406,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "00d4e33d-ce75-4707-9bca-913c48ad1c3c")
-		(property "Reference" "C7"
+		(property "Reference" "C2"
 			(at 39.37 64.516 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8467,7 +8467,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C7")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -8484,7 +8484,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "078eb6a0-3878-4221-a8be-ca240c5bf96e")
-		(property "Reference" "R3"
+		(property "Reference" "R1"
 			(at 51.4985 53.4035 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8545,7 +8545,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R3")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -8562,7 +8562,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09bb7daf-c8fe-458d-95fe-957f7f82de32")
-		(property "Reference" "C15"
+		(property "Reference" "C11"
 			(at 155.956 52.324 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8623,7 +8623,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C15")
+					(reference "C11")
 					(unit 1)
 				)
 			)
@@ -8721,7 +8721,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0fb3ba52-af8a-4651-b095-cc2353608f8c")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR06"
 			(at 68.58 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -8781,7 +8781,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR051")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -8798,7 +8798,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0fcf328e-dc8f-4863-ae73-8e2605ac220f")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR024"
 			(at 181.61 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -8858,7 +8858,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR046")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -8876,7 +8876,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "12a2572e-bdc0-4e0c-9f3b-90cafbb7df84")
-		(property "Reference" "U4"
+		(property "Reference" "U2"
 			(at 182.88 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8956,7 +8956,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U4")
+					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -8973,7 +8973,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "14cd2078-609c-4c80-a012-cfea94053bf6")
-		(property "Reference" "C20"
+		(property "Reference" "C18"
 			(at 212.598 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9034,7 +9034,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C20")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -9052,7 +9052,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "168358c3-7ec7-4356-9677-fe859a5fccce")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR021"
 			(at 148.59 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -9112,7 +9112,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR017")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -9130,7 +9130,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "16880532-a116-4ca5-8ffe-5b6b45cb77e2")
-		(property "Reference" "U7"
+		(property "Reference" "U3"
 			(at 219.71 176.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9230,7 +9230,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U7")
+					(reference "U3")
 					(unit 1)
 				)
 			)
@@ -9247,7 +9247,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1cc19c6b-5736-4e56-b89e-6e2891c83ce3")
-		(property "Reference" "R6"
+		(property "Reference" "R5"
 			(at 165.608 73.406 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9308,7 +9308,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R6")
+					(reference "R5")
 					(unit 1)
 				)
 			)
@@ -9326,7 +9326,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1e7ab90b-3c87-4c95-b2ad-2659ce3c47b4")
-		(property "Reference" "Q3"
+		(property "Reference" "Q1"
 			(at 393.7 134.6199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9396,7 +9396,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "Q3")
+					(reference "Q1")
 					(unit 1)
 				)
 			)
@@ -9414,7 +9414,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1f43a9e3-30f2-4cf3-8558-bfcb05961abe")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR042"
 			(at 381 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -9474,7 +9474,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR031")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -9491,7 +9491,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "209939f4-646a-4a17-ae37-54603a8ca834")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR08"
 			(at 86.36 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -9551,7 +9551,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR058")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -9569,7 +9569,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "26e861a0-1021-45c0-8854-c61926f9974a")
-		(property "Reference" "J6"
+		(property "Reference" "J3"
 			(at 396.24 180.3399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9636,7 +9636,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "J6")
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -9654,7 +9654,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "310438bc-341e-46d1-b454-6b5d3000a34d")
-		(property "Reference" "J5"
+		(property "Reference" "J2"
 			(at 238.76 251.4599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9721,7 +9721,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "J5")
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -9738,7 +9738,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "34f53d97-6519-4160-a20b-b96e9f6d53f3")
-		(property "Reference" "C19"
+		(property "Reference" "C17"
 			(at 211.328 118.872 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9799,7 +9799,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C19")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -9816,7 +9816,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "35367c78-f880-4611-9812-3cf978f354db")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR027"
 			(at 185.42 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -9876,7 +9876,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR047")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -9894,7 +9894,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "35e3a4f6-10b6-4a6d-9866-64eff09bc42e")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR030"
 			(at 209.55 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -9954,7 +9954,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR040")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -9971,7 +9971,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "398ffbb2-f0dc-451f-8e08-56f7c55acb0a")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR045"
 			(at 389.89 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -10031,7 +10031,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR044")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -10048,7 +10048,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b502b4b-13f5-4b8a-abc2-3acf4438df07")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR038"
 			(at 290.83 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10108,7 +10108,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR019")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -10125,7 +10125,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3b7ffbe9-64f2-4753-a4f4-207455ebf0ac")
-		(property "Reference" "C18"
+		(property "Reference" "C15"
 			(at 186.944 89.662 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10186,7 +10186,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C18")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -10203,7 +10203,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "428dcec4-bde5-48fa-a1a5-de945c8e7daf")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR026"
 			(at 177.8 283.21 0)
 			(hide yes)
 			(show_name no)
@@ -10263,7 +10263,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR033")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -10280,7 +10280,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "42d5416a-7a84-405c-893d-44c1bf861e12")
-		(property "Reference" "C12"
+		(property "Reference" "C8"
 			(at 142.494 81.788 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10341,7 +10341,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C12")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -10358,7 +10358,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "43666c58-bec2-4583-8f8b-4203d22b4b9a")
-		(property "Reference" "#PWR035"
+		(property "Reference" "#PWR046"
 			(at 391.16 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10418,7 +10418,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR035")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -10435,7 +10435,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45aff9b2-f790-4f65-8635-a22ad1d0c062")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR043"
 			(at 381 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -10495,7 +10495,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR011")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -10512,7 +10512,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "47c7f5ff-7379-4946-8552-3d66bde0fdcc")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR015"
 			(at 118.11 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -10572,7 +10572,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR056")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -10589,7 +10589,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "481bf826-231a-407c-972a-aadb4bd3bc7c")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR05"
 			(at 55.88 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -10649,7 +10649,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR013")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
@@ -10667,7 +10667,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4d26f125-ccd9-45a0-9e79-80329963ac31")
-		(property "Reference" "U5"
+		(property "Reference" "U1"
 			(at 58.0233 146.05 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10746,7 +10746,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U5")
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -10763,7 +10763,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4f632418-bc77-49a1-827f-6f89b4a9030c")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR07"
 			(at 68.58 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -10823,7 +10823,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR054")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -10840,7 +10840,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "515814fc-a679-4e7f-a823-0e2648d328b4")
-		(property "Reference" "C26"
+		(property "Reference" "C19"
 			(at 210.82 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10904,7 +10904,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C26")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -10921,8 +10921,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5e23097e-bb59-4b0d-aa9a-74cfc54f127d")
-		(property "Reference" "C5"
-			(at 181.864 269.494 0)
+		(property "Reference" "C16"
+			(at 183.134 268.986 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10982,7 +10982,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C5")
+					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -11081,7 +11081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6194d49f-b487-4198-965e-256b430007fa")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR016"
 			(at 125.73 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -11141,7 +11141,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR039")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -11236,7 +11236,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "65015fc4-4018-44d3-97ca-5d21938f0d0c")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR031"
 			(at 218.44 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -11296,7 +11296,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR043")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -11313,7 +11313,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "671adbaf-232e-48ef-b287-fdf4d3a53222")
-		(property "Reference" "R1"
+		(property "Reference" "R2"
 			(at 145.288 253.492 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11374,7 +11374,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R1")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -11392,7 +11392,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6d6b8c2e-79a8-4777-920f-0d88bef4f121")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR032"
 			(at 218.44 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -11452,7 +11452,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR041")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -11469,7 +11469,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "70f5d8fa-cc65-4c8b-a78b-cad265879e83")
-		(property "Reference" "R2"
+		(property "Reference" "R3"
 			(at 145.542 268.732 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11530,7 +11530,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R2")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -11547,7 +11547,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7133dab1-41b0-48e8-bcce-e34595587ad2")
-		(property "Reference" "C30"
+		(property "Reference" "C4"
 			(at 74.676 35.814 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11608,7 +11608,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C30")
+					(reference "C4")
 					(unit 1)
 				)
 			)
@@ -11626,7 +11626,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "71847797-fed4-4ece-af6f-01e97784763c")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR03"
 			(at 48.26 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -11637,7 +11637,7 @@
 				)
 			)
 		)
-		(property "Value" "+Vref"
+		(property "Value" "+Vmid"
 			(at 48.26 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11686,7 +11686,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR02")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -11703,7 +11703,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "724fcbe0-ced8-48af-bfd7-10629467fd2b")
-		(property "Reference" "R12"
+		(property "Reference" "R10"
 			(at 198.12 111.07 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11764,7 +11764,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R12")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -11782,7 +11782,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "736b842d-059f-450d-85b4-6045b52a187a")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR01"
 			(at 30.48 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -11842,7 +11842,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR04")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -11983,7 +11983,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "749e8823-14a8-4b55-bc18-9e330fd8b73f")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR028"
 			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -12043,7 +12043,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR010")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -12060,7 +12060,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74e96d2a-c37d-418a-923d-701b66172a61")
-		(property "Reference" "C14"
+		(property "Reference" "C12"
 			(at 156.21 99.822 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12121,7 +12121,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C14")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -12138,7 +12138,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "784fb6f6-a2c4-41ff-8203-f06b1d3d1529")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR017"
 			(at 148.59 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -12198,7 +12198,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR05")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -12215,7 +12215,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "786d5ab3-b2d0-4f4c-ad98-5c761b1a6ec8")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR011"
 			(at 104.14 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -12275,7 +12275,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR053")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -12293,7 +12293,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "79402c1f-cdde-4b1c-b0f1-5b60d73164e6")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR04"
 			(at 55.88 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -12353,7 +12353,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR014")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -12370,7 +12370,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "838192b8-8dfe-49cf-80d4-f3a2d93a356d")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR02"
 			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -12430,7 +12430,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR048")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -12447,7 +12447,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "893e0ea2-38d8-4628-897b-133a0d589de2")
-		(property "Reference" "#PWR021"
+		(property "Reference" "#PWR040"
 			(at 323.85 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -12507,7 +12507,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR021")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -12524,7 +12524,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "89a7ed6a-a2d0-483a-a59f-57dec9a6205c")
-		(property "Reference" "R13"
+		(property "Reference" "R12"
 			(at 372.872 176.276 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12585,7 +12585,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R13")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -12602,7 +12602,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8d543949-24b3-47fb-91ae-8aa4a512edc3")
-		(property "Reference" "C10"
+		(property "Reference" "C7"
 			(at 142.24 63.246 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12663,7 +12663,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C10")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -12681,7 +12681,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ddd1f9b-a9b6-467e-8d6f-d4e06fd5a412")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR025"
 			(at 177.8 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -12692,7 +12692,7 @@
 				)
 			)
 		)
-		(property "Value" "+Vref"
+		(property "Value" "+Vmid"
 			(at 177.8 242.57 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12741,7 +12741,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR01")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -12759,7 +12759,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8e99bab1-3067-4163-8325-092da176dc11")
-		(property "Reference" "U8"
+		(property "Reference" "U4"
 			(at 278.13 162.5599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12829,7 +12829,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U8")
+					(reference "U4")
 					(unit 1)
 				)
 			)
@@ -12846,7 +12846,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9136b40d-e854-49e3-a0ad-e671c1807b4b")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR019"
 			(at 148.59 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -12906,7 +12906,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR07")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -12923,7 +12923,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "934418b8-01db-47e8-a6e3-32003ba1ac16")
-		(property "Reference" "R8"
+		(property "Reference" "R7"
 			(at 165.1 121.158 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12984,7 +12984,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R8")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -13001,7 +13001,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94c0f0c1-1da7-48a0-b99b-3ba23c456ac8")
-		(property "Reference" "C16"
+		(property "Reference" "C22"
 			(at 373.634 186.436 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13062,7 +13062,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C16")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -13080,7 +13080,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9969e44b-18f0-4f84-87c4-10d68e6c794c")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR033"
 			(at 227.33 275.59 0)
 			(hide yes)
 			(show_name no)
@@ -13140,7 +13140,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR042")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -13157,7 +13157,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9a183e10-1dd2-4aa5-823e-f9397cc40665")
-		(property "Reference" "R7"
+		(property "Reference" "R6"
 			(at 164.592 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13218,7 +13218,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R7")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -13235,7 +13235,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9af64808-08e8-4d69-bd77-26cb7c21b8ea")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR013"
 			(at 109.22 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -13295,7 +13295,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR026")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -13312,7 +13312,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9bcf21c9-f41f-4abc-8823-bd0ed28967d5")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR041"
 			(at 383.54 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13373,7 +13373,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR030")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -13390,7 +13390,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9e3e4b5c-e180-4180-896d-d4e83c983758")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR044"
 			(at 388.62 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13450,7 +13450,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR012")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -13468,7 +13468,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a1ade373-ce08-4f7a-a18e-42cebf475128")
-		(property "Reference" "R14"
+		(property "Reference" "R13"
 			(at 377.19 129.54 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13530,7 +13530,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R14")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -13547,7 +13547,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a317865a-a03a-4e2c-9f7d-803e47542135")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR034"
 			(at 256.54 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -13607,7 +13607,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR050")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -13624,7 +13624,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a908ddaf-272e-4c0b-a6bc-017bdb4a0567")
-		(property "Reference" "R9"
+		(property "Reference" "R8"
 			(at 182.88 53.92 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13685,7 +13685,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R9")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -13782,7 +13782,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "adaafd5e-e82a-467b-94c8-187fd72ada0e")
-		(property "Reference" "C27"
+		(property "Reference" "C3"
 			(at 45.466 138.684 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13843,7 +13843,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C27")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -13860,7 +13860,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "af961098-653d-4b3a-a3f4-b89f6202d3ca")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR023"
 			(at 162.56 283.21 0)
 			(hide yes)
 			(show_name no)
@@ -13920,7 +13920,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR016")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -13937,7 +13937,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "afd15ce6-d874-4ea5-b66a-b42e35c371bd")
-		(property "Reference" "C24"
+		(property "Reference" "C6"
 			(at 115.316 246.126 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13998,7 +13998,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C24")
+					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -14015,7 +14015,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b1988d63-9559-45ca-83cd-5665fb8dfa5b")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR029"
 			(at 207.01 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -14075,7 +14075,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR09")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -14092,7 +14092,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b2efe420-5940-429c-aef7-8aec809972d2")
-		(property "Reference" "R5"
+		(property "Reference" "R4"
 			(at 165.608 53.848 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14153,7 +14153,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R5")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -14170,7 +14170,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b59f520e-9bbc-4520-90dc-2ad28593e71d")
-		(property "Reference" "C17"
+		(property "Reference" "C14"
 			(at 186.944 43.688 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14231,7 +14231,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C17")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -14249,7 +14249,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b6bf9545-b9d8-4f17-af41-53b50bd74dfa")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR047"
 			(at 391.16 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -14309,7 +14309,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR036")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -14513,7 +14513,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b77f2c3d-a6bb-47e6-8d8d-a80b0d117e4e")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR037"
 			(at 285.75 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -14573,7 +14573,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR045")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -14590,7 +14590,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c299f5a7-b9fe-40a9-a510-e8b8adf994e0")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR09"
 			(at 83.82 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -14650,7 +14650,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR055")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -14667,7 +14667,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c5c64532-f22e-4c2e-84cf-a0ba8cc97229")
-		(property "Reference" "C29"
+		(property "Reference" "C5"
 			(at 111.506 35.814 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14728,7 +14728,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C29")
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -14746,7 +14746,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c96ce195-1b7d-46d7-b4fb-0471455726a7")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR012"
 			(at 109.22 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -14806,7 +14806,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR032")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -14824,7 +14824,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cd2b9897-cc6f-43eb-b7e1-9d12c5dcac9e")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR010"
 			(at 104.14 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -14884,7 +14884,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR052")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -14902,7 +14902,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cd7535f3-52ce-423b-b138-aa6c5c6fb2d2")
-		(property "Reference" "U4"
+		(property "Reference" "U2"
 			(at 182.88 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14982,7 +14982,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U4")
+					(reference "U2")
 					(unit 2)
 				)
 			)
@@ -14999,7 +14999,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cefa84b3-8b85-43a2-86e6-969ab5a42c67")
-		(property "Reference" "C13"
+		(property "Reference" "C10"
 			(at 143.002 129.794 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15060,7 +15060,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C13")
+					(reference "C10")
 					(unit 1)
 				)
 			)
@@ -15078,7 +15078,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d053086e-3557-4e07-9e3c-e3ba737e050d")
-		(property "Reference" "U4"
+		(property "Reference" "U2"
 			(at 107.95 262.8899 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15160,7 +15160,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U4")
+					(reference "U2")
 					(unit 3)
 				)
 			)
@@ -15178,7 +15178,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d127ad85-ab55-4585-b18d-e69c3a13c175")
-		(property "Reference" "#PWR022"
+		(property "Reference" "#PWR048"
 			(at 400.05 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -15238,7 +15238,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR022")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -15255,7 +15255,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d72d48e1-ce2a-4264-be20-479934b11234")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR014"
 			(at 123.19 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -15315,7 +15315,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR057")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -15332,7 +15332,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8cc5b70-c0fe-4c68-b40d-7cd635ca6762")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR022"
 			(at 148.59 283.21 0)
 			(hide yes)
 			(show_name no)
@@ -15392,7 +15392,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR015")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -15409,7 +15409,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dc7575a2-0fa8-4cc0-8d0c-c75d0ae30fbb")
-		(property "Reference" "R10"
+		(property "Reference" "R9"
 			(at 184.15 99.822 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15470,7 +15470,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "R10")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -15612,7 +15612,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "de48c1de-1d61-4357-a309-4ed29f645f01")
-		(property "Reference" "C9"
+		(property "Reference" "C21"
 			(at 362.331 173.99 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15674,7 +15674,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C9")
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -15692,7 +15692,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e3212e26-b74f-4b03-9fe7-d8890d5dacb0")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR039"
 			(at 300.99 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -15752,7 +15752,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR018")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -15770,7 +15770,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e67b5d53-5716-4a4c-9fd2-3f8dccfd3294")
-		(property "Reference" "C8"
+		(property "Reference" "C13"
 			(at 166.37 268.3509 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15834,7 +15834,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C8")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -15851,7 +15851,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e7e86cc5-8cee-447e-950e-0697954c3765")
-		(property "Reference" "C11"
+		(property "Reference" "C9"
 			(at 143.51 112.776 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15912,7 +15912,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C11")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -15930,7 +15930,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e9ee002a-8526-4f4d-a75a-c1747c067d07")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR035"
 			(at 248.92 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -15991,7 +15991,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR020")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -16008,7 +16008,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ec8b7023-15e1-4bd2-9de2-4a08bb7ae58e")
-		(property "Reference" "C25"
+		(property "Reference" "C20"
 			(at 219.71 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16072,7 +16072,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "C25")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -16090,7 +16090,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "eda62189-5c3c-477c-a3f0-e6bd8bafc8ad")
-		(property "Reference" "U9"
+		(property "Reference" "U5"
 			(at 303.1333 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16268,7 +16268,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "U9")
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -16285,7 +16285,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f54bf602-da5c-48cc-b84c-75a065eb00a9")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR018"
 			(at 148.59 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -16345,7 +16345,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR06")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -16442,7 +16442,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f8eb38b5-9606-4646-93dc-472b2e0547f4")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR036"
 			(at 259.08 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -16502,7 +16502,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR049")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -16599,7 +16599,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fdd88153-427c-479b-8f65-a9d1db8300f8")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR020"
 			(at 148.59 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -16659,7 +16659,7 @@
 		(instances
 			(project "pico-sdr-radio"
 				(path "/90edb46a-2d2a-42b0-bb08-073f22c19640"
-					(reference "#PWR08")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)

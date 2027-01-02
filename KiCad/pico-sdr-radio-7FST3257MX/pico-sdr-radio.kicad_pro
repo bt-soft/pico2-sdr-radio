@@ -28,7 +28,28 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "power_pin_not_driven|1778000|2476500|fad06d45-3696-4edc-a340-11a43f6e04dc|00000000-0000-0000-0000-000000000000|/90edb46a-2d2a-42b0-bb08-073f22c19640|/90edb46a-2d2a-42b0-bb08-073f22c19640|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|2184400|2476500|bbfb94bf-0c5d-4107-9247-f143501a0428|00000000-0000-0000-0000-000000000000|/90edb46a-2d2a-42b0-bb08-073f22c19640|/90edb46a-2d2a-42b0-bb08-073f22c19640|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|304800|787400|2219eadb-42f5-4e57-bcc2-cd4931bb7ec2|00000000-0000-0000-0000-000000000000|/90edb46a-2d2a-42b0-bb08-073f22c19640|/90edb46a-2d2a-42b0-bb08-073f22c19640|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|3911600|1130300|708e64bb-c459-45e0-bf6e-c4fa7db06de5|00000000-0000-0000-0000-000000000000|/90edb46a-2d2a-42b0-bb08-073f22c19640|/90edb46a-2d2a-42b0-bb08-073f22c19640|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|482600|381000|923f68b8-4d68-4b57-bfcd-d79e38ae7c35|00000000-0000-0000-0000-000000000000|/90edb46a-2d2a-42b0-bb08-073f22c19640|/90edb46a-2d2a-42b0-bb08-073f22c19640|",
+        ""
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -340,54 +361,114 @@
           "show": true
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "DNP",
           "name": "${DNP}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Exclude from BOM",
           "name": "${EXCLUDE_FROM_BOM}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Exclude from Board",
           "name": "${EXCLUDE_FROM_BOARD}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Exclude from Simulation",
           "name": "${EXCLUDE_FROM_SIM}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Exclude from Position Files",
           "name": "${EXCLUDE_FROM_POS_FILES}",
-          "show": true
+          "show": false
         },
         {
-          "group_by": true,
+          "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": true
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MF",
+          "name": "MF",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MP",
+          "name": "MP",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Package",
+          "name": "Package",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Price",
+          "name": "Price",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "SnapEDA_Link",
+          "name": "SnapEDA_Link",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Description_1",
+          "name": "Description_1",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Leírás",
+          "name": "Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Check_prices",
+          "name": "Check_prices",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Availability",
+          "name": "Availability",
+          "show": false
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
-      "sort_field": "Referencia"
+      "sort_field": "Reference"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -430,7 +511,7 @@
         "uuid": "90edb46a-2d2a-42b0-bb08-073f22c19640"
       }
     ],
-    "used_designators": "#PWR1-58,A1,BZ1,C1,C5,C7-30,DS1,J1-2,J4-7,JP1,JP4-5,Q3,R1-3,R5-14,SW1-3,U1-11,Y1",
+    "used_designators": "#PWR1-58,A1,BZ1,C1-30,DS1,J1-7,JP1,JP4-5,K1-2,Q1,Q3,R1-14,SW1-3,U1-11,Y1",
     "variants": []
   },
   "sheets": [
