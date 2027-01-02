@@ -5,10 +5,11 @@
 	(uuid "71abe917-5e3a-4e7b-b644-575842794c4f")
 	(paper "A3")
 	(title_block
-		(title "Pi-Pico RX SDR (0-30 MHz)")
+		(title "Pi-Pico RX SDR (50kHz - 30 MHz)")
 		(date "2026-12-28")
 		(rev "V0.0.1")
 		(company "BT-Soft")
+		(comment 1 "2x FST3257MX version")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6022"
