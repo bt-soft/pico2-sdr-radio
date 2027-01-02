@@ -239,6 +239,40 @@ CAT-parancsok végét a firmware a pontosvesszőig eldobja. A tesztek nem
 helyettesítik a készülék,
 az USB-audió, a CAT és a flashmemória hardveres tesztelését.
 
+### Előre beállított rádiócsatornák generálása
+
+Az előre beállított csatornák olvasható forrása a
+[`data/memory_channels.csv`](../data/memory_channels.csv). A PlatformIO a
+[`platformio.ini`](../platformio.ini) `extra_scripts` beállítása alapján a
+fordítás előtt lefuttatja a
+[`scripts/generate_memory.py`](../scripts/generate_memory.py) szkriptet.
+Ez a CSV-ből előállítja a flashbe kerülő nyers adatokat tartalmazó
+[`src/settings/memory-generated.cpp`](../src/settings/memory-generated.cpp) fájlt.
+**A generált fájlt ne szerkeszd kézzel:** a következő build felülírja; a
+csatornákat a CSV-ben módosítsd.
+
+A CSV fejlécét és 512 sorát meg kell tartani; az `index` értékei egyedileg
+fedjék le a 0–511 tartományt. A mezők jelentése:
+
+| Mező | Jelentés |
+|---|---|
+| `index` | Memóriahely száma |
+| `frequency` | Vételi frekvencia Hz-ben |
+| `max_frequency`, `min_frequency` | Felső és alsó sávhatár Hz-ben |
+| `mode` | Üzemmód: `AM`, `AMS`, `LSB`, `USB`, `FM` vagy `CW` |
+| `agc_setting`, `agc_gain` | AGC-beállítás és kézi erősítés numerikus értéke |
+| `step` | Hangolási lépés indexe az [`STEP_SIZES`](../include/settings/settings.h) táblázatban, nem a lépés mérete Hz-ben |
+| `bandwidth` | Sávszélesség numerikus beállítása |
+| `label` | Csatornanév; legfeljebb 16 Latin-1 bájt |
+
+Például az első adatsor a 198 kHz-es, AM üzemmódú `All Bands` memóriahelyet
+írja le. Az üres memóriahelyeket is a CSV tartalmazza; ezeknél a frekvencia
+nulla. A szkript ellenőrzi többek között az indexeket, az üzemmódot és a
+címke hosszát, majd csatornánként 16 darab 32 bites szót generál.
+
+Az új beállítások a generált firmware-be kerülnek. A készüléken, használat
+közben mentett csatornák a flashben tárolódnak, nem íródnak vissza a CSV-be.
+
 Az enkóder sebességhatárainak, irányváltásának, összevont lépéseinek és
 gyorsításkapcsolójának regressziós tesztje natív C++ fordítóval futtatható:
 

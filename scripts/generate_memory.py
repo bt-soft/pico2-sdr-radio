@@ -8,6 +8,7 @@ AGC-beállításai, hangolási lépése, sávszélessége és címkéje szerepel
 from __future__ import annotations
 
 import argparse
+from ast import Import
 import csv
 import re
 import struct
@@ -226,15 +227,17 @@ def write_csv(output_path: Path, channels: list[list[str]]) -> None:
 
 def write_memory_cpp(output_path: Path, channels: list[list[str]]) -> None:
     """
-    A CSV sorokból előállítja a flashcímre illeszkedő memory.cpp tömböt.
+    A CSV sorokból előállítja a flashcímre illeszkedő memory-generated.cpp tömböt.
 
     @param output_path A generált C++ forrás elérési útja.
     @param channels Pontosan ellenőrzött olvasható csatornasorok.
     """
     lines = [
         "/**",
-        " * @file memory.cpp",
-        " * @brief A build során a memory_channels.csv fájlból előállított rádiómemória.",
+        " * @file memory-generated.cpp",
+        " *",
+        " * @brief A build során a data/memory_channels.csv fájlból generált rádió csatorna memória.",
+        " * @note A csatornalista buildtime generált kód, nem kézzel szerkesztendő!!",
         " */",
         "",
         "#include <pico.h>",
@@ -242,7 +245,7 @@ def write_memory_cpp(output_path: Path, channels: list[list[str]]) -> None:
         '#include "memory.h"',
         "",
         "const uint32_t __in_flash() __attribute__((aligned(4096))) "
-        "radio_memory[512][16] = {",
+        "RADIO_MEMORY[512][16] = {",
     ]
 
     for row in channels:
@@ -272,7 +275,7 @@ def main() -> None:
         return
 
     csv_path = project_root / "data" / "memory_channels.csv"
-    output_path = project_root / "src" / "settings" / "memory.cpp"
+    output_path = project_root / "src" / "settings" / "memory-generated.cpp"
     write_memory_cpp(output_path, read_channels(csv_path))
 
 
@@ -284,5 +287,5 @@ except NameError:
 else:
     project_root = find_project_root()
     csv_path = project_root / "data" / "memory_channels.csv"
-    output_path = project_root / "src" / "settings" / "memory.cpp"
+    output_path = project_root / "src" / "settings" / "memory-generated.cpp"
     write_memory_cpp(output_path, read_channels(csv_path))

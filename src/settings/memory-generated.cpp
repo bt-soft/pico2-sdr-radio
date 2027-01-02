@@ -1,13 +1,15 @@
 /**
- * @file memory.cpp
- * @brief A build során a memory_channels.csv fájlból előállított rádiómemória.
+ * @file memory-generated.cpp
+ *
+ * @brief A build során a data/memory_channels.csv fájlból generált rádió csatorna memória.
+ * @note A csatornalista buildtime generált kód, nem kézzel szerkesztendő!!
  */
 
 #include <pico.h>
 
 #include "memory.h"
 
-const uint32_t __in_flash() __attribute__((aligned(4096))) radio_memory[512][16] = {
+const uint32_t __in_flash() __attribute__((aligned(4096))) RADIO_MEMORY[512][16] = {
     {198000, 30000000, 0, 67764992, 2, 543976513, 1684955458, 538976371, 538976288, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295},
     {1413000, 1602000, 531000, 118096640, 2, 1109415757, 1684107122, 1953718627, 538976288, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295},
     {198000, 279000, 153000, 67764992, 2, 1109415756, 1684107122, 1953718627, 538976288, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295},

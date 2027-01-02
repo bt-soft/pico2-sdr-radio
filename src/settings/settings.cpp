@@ -68,7 +68,7 @@ void apply_settings_to_rx(rx &receiver, rx_settings &rx_settings, s_settings &se
 s_memory_channel get_channel(uint16_t channel_number) {
     static_assert(sizeof(s_memory_channel) < MEMORY_CHAN_SIZE * 4);
     s_memory_channel memory_channel;
-    memcpy(&memory_channel.channel, radio_memory[channel_number], sizeof(s_memory_channel));
+    memcpy(&memory_channel.channel, RADIO_MEMORY[channel_number], sizeof(s_memory_channel));
     memory_channel.label[16] = 0; // A 16 karakteres név lezárása.
     return memory_channel;
 }
@@ -94,7 +94,7 @@ void memory_store_channel(s_memory_channel memory_channel, uint16_t channel_numb
     for (uint16_t channel = 0; channel < num_channels_per_sector; channel++) {
         for (uint16_t location = 0; location < MEMORY_CHAN_SIZE; location++) {
             if (channel + first_channel_in_sector < NUM_CHANS) {
-                sector_copy[channel][location] = radio_memory[channel + first_channel_in_sector][location];
+                sector_copy[channel][location] = RADIO_MEMORY[channel + first_channel_in_sector][location];
             }
         }
     }
@@ -103,7 +103,7 @@ void memory_store_channel(s_memory_channel memory_channel, uint16_t channel_numb
     memcpy(sector_copy[channel_offset_in_sector], &memory_channel, sizeof(s_memory_channel));
 
     // Az XIP-cím helyett a flash elejéhez viszonyított eltolás szükséges.
-    const uint32_t address = (uint32_t)&(radio_memory[first_channel_in_sector]);
+    const uint32_t address = (uint32_t)&(RADIO_MEMORY[first_channel_in_sector]);
     const uint32_t flash_address = address - XIP_BASE;
 
     // Flashművelet alatt a másik mag és a megszakítások nem futtathatnak flashkódot.
